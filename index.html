@@ -2275,8 +2275,14 @@
       var m = usdEnDigits_(shamsi).match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
       if (!m) return null;
       var g = jalaliToGregorian_(+m[1], +m[2], +m[3]);
-      var from = usdRateOn_(usdIso_(g.y, g.m, g.d)), to = usdLatest_();
-      if (!from || !to || !from.rate) return null;
+      var iso = usdIso_(g.y, g.m, g.d), to = usdLatest_();
+      if (!to || !to.rate) return null;
+      // قیمتی که امروز (ساعت تهران) ثبت شده با نرخ همین لحظه ثبت شده؛ رشد دلارش صفر است
+      // (قبلاً با نرخ پایانی دیروز مقایسه می‌شد و تازه‌ترین قیمت هم مثلاً +۲٫۱٪ نارنجی می‌شد)
+      var todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tehran' });
+      if (iso >= todayIso) return { pct: 0, level: 0, from: to, to: to };
+      var from = usdRateOn_(iso);
+      if (!from || !from.rate) return null;
       var raw = (to.rate / from.rate - 1) * 100;
       // رنگ از درصد گرد نشده (۲٫۹۷٪ نارنجی است نه قرمز)؛ نمایش با یک رقم اعشار
       var pct = Math.round(raw * 10) / 10;
