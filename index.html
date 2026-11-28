@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261128150038">
+  <meta name="x-build" content="20261128150233">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261128150038" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261128150233" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -696,7 +696,8 @@
     .home-prices { background: var(--navy); color: #fff; border-color: var(--gold); }
     .home-prices .count { color: #f3e2b8; }
     body[data-prices-only="1"] #back-fab { display: none !important; }
-    body[data-prices-only="1"] .screen:not(#screen-prices):not(#screen-uploader) { display: none !important; }
+    body[data-prices-only="1"] .screen:not(#screen-prices):not(#screen-uploader):not(#screen-finder) { display: none !important; }
+    body[data-prices-only="1"]:has(#screen-finder.active) #back-fab { display: block !important; }
     /* ===== آپلود لیست قیمت (Uploader.js؛ صفحهٔ UploaderApp.html در قاب جدا تا CSS/JS دو اپ قاطی نشود) ===== */
     .home-upload { background: #fff4d6; color: #4a3208; border-color: var(--gold); }
     #screen-uploader.active { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
@@ -705,6 +706,58 @@
     #up-loading { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; font-weight: 700; background: #f8fafc; text-align: center; padding: 16px; }
     body[data-prices-only="1"]:has(#screen-uploader.active) #back-fab { display: block !important; }
     .pu-upload-all { width: 100%; padding: 11px 12px; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+
+    /* Price Finder (1405/09/07) */
+    .home-finder { background: #e6f4f1; color: #0b3b33; border-color: #0f766e; position: relative; }
+    .fd-badge { position: absolute; top: -7px; left: -7px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; line-height: 24px; text-align: center; box-shadow: 0 2px 6px rgba(220,38,38,.35); }
+    .fd-badge[hidden] { display: none; }
+    .pu-finder { position: relative; width: 100%; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; background: #e6f4f1; border-color: #0f766e; color: #0b3b33; }
+    .fd-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .fd-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid #f1f5f9; font-size: 13px; }
+    .fd-row:first-of-type { border-top: 0; }
+    .fd-row input[type=number] { width: 70px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; text-align: center; }
+    .fd-switch { position: relative; width: 44px; height: 24px; flex: none; }
+    .fd-switch input { opacity: 0; width: 0; height: 0; }
+    .fd-switch span { position: absolute; inset: 0; background: #cbd5e1; border-radius: 12px; transition: .2s; cursor: pointer; }
+    .fd-switch span::after { content: ''; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: .2s; }
+    .fd-switch input:checked + span { background: #0f766e; }
+    .fd-switch input:checked + span::after { right: 23px; }
+    .fd-sub { color: var(--muted); font-size: 11px; font-weight: 400; }
+    .fd-ch { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 0; border-top: 1px solid #f1f5f9; }
+    .fd-ch:first-of-type { border-top: 0; }
+    .fd-ch-name { font-weight: 800; font-size: 13px; color: var(--navy); }
+    .fd-ch-name .fd-plat { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 8px; background: #f1f5f9; color: #334155; margin-inline-start: 6px; }
+    .fd-ch-meta { grid-column: 1 / -1; font-size: 11px; color: var(--muted); direction: rtl; }
+    .fd-ch-meta b { color: #334155; font-weight: 700; }
+    .fd-ch-acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .fd-ch.off .fd-ch-name { opacity: .5; }
+    .fd-mini { border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .fd-mini.danger { color: #b91c1c; border-color: #fecaca; }
+    .fd-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fd-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .fd-form label.wide { grid-column: 1 / -1; }
+    .fd-form input, .fd-form select { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-family: inherit; font-size: 13px; background: #fff; color: var(--navy); }
+    .fd-form .fd-acts { grid-column: 1 / -1; display: flex; gap: 8px; }
+    .fd-form .fd-acts .btn { flex: 1; }
+    .fd-find { border-top: 1px solid #f1f5f9; padding: 10px 0; }
+    .fd-find:first-of-type { border-top: 0; }
+    .fd-find-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fd-find-title { font-weight: 800; font-size: 13px; color: var(--navy); }
+    .fd-find-time { font-size: 11px; color: var(--muted); direction: rtl; }
+    .fd-st { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
+    .fd-st.done { background: #dcfce7; color: #166534; }
+    .fd-st.review { background: #fef3c7; color: #92400e; }
+    .fd-st.error { background: #fee2e2; color: #991b1b; }
+    .fd-st.queued { background: #e0f2fe; color: #075985; }
+    .fd-st.muted { background: #f1f5f9; color: #64748b; }
+    .fd-nums { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .fd-nums span { font-size: 11px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px 8px; color: #334155; }
+    .fd-nums span b { color: var(--navy); }
+    .fd-note { font-size: 11px; color: #475569; margin-top: 6px; line-height: 1.7; }
+    .fd-find a { font-size: 11px; color: #0f766e; font-weight: 700; text-decoration: none; }
+    .fd-find.fresh { background: linear-gradient(90deg, transparent, #f0fdfa); }
+    .fd-info { font-size: 12px; color: var(--muted); line-height: 1.8; }
     .pu-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .pu-tab { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; text-align: right; font-family: inherit; color: var(--navy); cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
     .pu-tab.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
@@ -912,6 +965,11 @@
         <button class="home-btn home-upload" type="button" onclick="openUploader(null)">
           آپلود لیست قیمت
           <span class="count">خواندن عکس لیست و ثبت در شیت All</span>
+        </button>
+        <button class="home-btn home-finder" type="button" onclick="openPriceFinder()">
+          Price Finder
+          <span class="count" id="fd-home-sub">پایش خودکار کانال‌های قیمت (تلگرام، ایتا، روبیکا، واتساپ)</span>
+          <span class="fd-badge" id="fd-badge-home" hidden></span>
         </button>
         <button class="home-btn home-pkg" type="button" onclick="openPackages()">
           پکیج‌ها
@@ -1340,6 +1398,7 @@
     </div>
     <div class="wrap">
       <button class="pu-btn pu-up pu-upload-all" type="button" onclick="openUploader(null)">آپلود عکس لیست قیمت</button>
+      <button class="pu-btn pu-finder" type="button" onclick="openPriceFinder()">Price Finder — لیست‌های پیدا‌شده از کانال‌ها<span class="fd-badge" id="fd-badge-prices" hidden></span></button>
       <div class="pu-tabs">
         <button class="pu-tab on" id="pu-tab-daily" type="button" onclick="puShowTab('daily')">
           <span class="t-row"><span class="t-name">روزانه</span><span class="t-count" id="pu-cnt-daily">—</span></span>
@@ -1355,6 +1414,41 @@
       <div id="pu-daily"><div class="empty">در حال بارگذاری...</div></div>
       <div id="pu-weekly" style="display:none"></div>
       <button class="btn btn-ghost" type="button" style="width:100%;margin-top:4px" onclick="loadPriceUpdate()">بازخوانی</button>
+    </div>
+  </section>
+
+  <section id="screen-finder" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <h1>Price Finder</h1>
+          <div class="meta" id="fd-meta">پایش خودکار کانال‌های لیست قیمت</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="fd-card">
+        <h3>تنظیمات <span class="fd-sub" id="fd-last-run"></span></h3>
+        <div class="fd-row"><div>پایش خودکار هر ۱۰ دقیقه<div class="fd-sub">با روشن شدن، تریگر زمانی نصب می‌شود</div></div><label class="fd-switch"><input type="checkbox" id="fd-enabled" onchange="fdSaveSettings({ enabled: this.checked })"><span></span></label></div>
+        <div class="fd-row"><div>ثبت خودکار در شیت All<div class="fd-sub">خاموش: فقط گزارش و ذخیره در «عکس‌های بررسی»</div></div><label class="fd-switch"><input type="checkbox" id="fd-auto" onchange="fdSaveSettings({ autoCommit: this.checked })"><span></span></label></div>
+        <div class="fd-row"><div>سقف تغییر قیمت برای ثبت خودکار<div class="fd-sub">ردیف با تغییر بیشتر ثبت نمی‌شود و «نیاز به بررسی» می‌گیرد</div></div><div><input type="number" id="fd-jump" min="1" max="500" onchange="fdSaveSettings({ jumpLimit: this.value })"> ٪</div></div>
+        <div class="fd-row"><div>اعلان تلگرام<div class="fd-sub" id="fd-notify-hint">فقط برای مدیر و مسئول به‌روزرسانی قیمت</div></div><button class="fd-mini" type="button" onclick="fdEnableNotify()">فعال‌سازی</button></div>
+        <div class="fd-row"><button class="btn btn-main" type="button" style="flex:1" id="fd-run" onclick="fdRunNow()">بررسی همهٔ کانال‌ها الآن</button><a class="fd-mini" id="fd-sheet-link" target="_blank" rel="noopener" style="text-decoration:none">شیت</a></div>
+      </div>
+      <div class="fd-card">
+        <h3>یافته‌های اخیر <span class="fd-sub" id="fd-fresh"></span></h3>
+        <div id="fd-finds"><div class="empty">در حال بارگذاری...</div></div>
+      </div>
+      <div class="fd-card">
+        <h3>کانال‌ها <button class="fd-mini" type="button" onclick="fdEdit(0)">+ افزودن کانال</button></h3>
+        <div id="fd-form-wrap" hidden></div>
+        <div id="fd-channels"></div>
+      </div>
+      <div class="fd-card fd-info">
+        <b>روبیکا و واتساپ</b> پیش‌نمایش عمومی ندارند و پایش خودکارشان ممکن نیست: پست را به ربات تلگرام هخامنش فوروارد یا Share کنید (از گوشی مدیر یا مسئول قیمت). همین‌طور هر عکس یا PDF که مستقیم به ربات بفرستید خودکار آپلود می‌شود؛ برای نسبت دادن به یک کانال در کپشن بنویسید «کانال: نام تأمین‌کننده». PDFهای کانال تلگرام هم از پیش‌نمایش وب دانلودشدنی نیستند و همین راه را دارند.<br>
+        <b>واحد و مالیات</b> اگر «خودکار» باشد به ترتیب از: تنظیم کانال ← مقایسه با قیمت‌های قبلی همان کلیدها در All ← نوشتهٔ لیست (ریال / تومان / بدون مالیات…) ← آخرین لیست همان کانال. اگر قطعی نشود، چیزی ثبت نمی‌شود و فایل در «عکس‌های بررسی» آپلودر می‌ماند.
+      </div>
     </div>
   </section>
 
@@ -2773,6 +2867,7 @@
       else if (id === 'screen-uploader') closeUploader();
       else if (id === 'screen-tables') ptLeave();
       else if (id === 'screen-do-tables') doLeave();
+      else if (id === 'screen-finder' && puPricesOnly()) openPriceUpdate();
       else showHome();
     }
 
@@ -3928,6 +4023,149 @@
       var s = String(v == null ? '' : v).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
         .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[,،٬\s]/g, '');
       return /^\d+$/.test(s) ? Number(s) : NaN;
+    }
+
+    // ---------- Price Finder (1405/09/07؛ PriceFinder.js) ----------
+    var fdState = { board: null, loading: false, editRow: null };
+    function fdRole() { return puPricesOnly() ? 'prices' : 'manager'; }
+    function openPriceFinder() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-finder');
+      if (fdState.board) fdRender();
+      fdLoad(true);
+    }
+    function fdLoad(markSeen) {
+      if (fdState.loading) return Promise.resolve();
+      fdState.loading = true;
+      return runGas('getPriceFinderBoard', { role: fdRole(), markSeen: !!markSeen }).then(function (b) {
+        fdState.loading = false;
+        fdState.board = b;
+        fdRender();
+        if (markSeen) fdSetBadge(0);
+      }).catch(function (err) {
+        fdState.loading = false;
+        document.getElementById('fd-finds').innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری نشد') + '</div>';
+      });
+    }
+    function fdSetBadge(n, last) {
+      ['fd-badge-home', 'fd-badge-prices'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.hidden = !(n > 0);
+        el.textContent = puFa(n > 99 ? '99+' : n);
+      });
+      var sub = document.getElementById('fd-home-sub');
+      if (sub && n > 0 && last) sub.textContent = 'لیست تازه: ' + last;
+    }
+    function fdPollBadge() {
+      runGas('getPriceFinderBadge', { role: fdRole() }).then(function (b) {
+        var active = document.querySelector('.screen.active');
+        if (active && active.id === 'screen-finder') return;
+        if (b) fdSetBadge(b.fresh || 0, b.last || '');
+      }).catch(function () {});
+    }
+    function fdStClass(st) {
+      return st === 'ثبت شد' ? 'done' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : 'muted';
+    }
+    function fdRender() {
+      var b = fdState.board;
+      if (!b) return;
+      document.getElementById('fd-enabled').checked = !!b.enabled;
+      document.getElementById('fd-auto').checked = !!(b.settings && b.settings.autoCommit);
+      document.getElementById('fd-jump').value = (b.settings && b.settings.jumpLimit) || 35;
+      document.getElementById('fd-last-run').textContent = b.lastRun || '';
+      var link = document.getElementById('fd-sheet-link');
+      if (link) { link.href = b.sheetUrl || '#'; link.style.display = puPricesOnly() ? 'none' : ''; }
+      document.getElementById('fd-meta').textContent = (b.enabled ? 'پایش روشن · هر ۱۰ دقیقه' : 'پایش خاموش') + ' · ' + puFa((b.channels || []).length) + ' کانال';
+      document.getElementById('fd-fresh').textContent = b.fresh ? puFa(b.fresh) + ' تازه' : '';
+      var finds = b.finds || [];
+      var fresh = b.fresh || 0, shownFresh = 0;
+      document.getElementById('fd-finds').innerHTML = finds.length ? finds.map(function (f) {
+        var isFresh = (f.status === 'ثبت شد' || f.status === 'نیاز به بررسی') && shownFresh++ < fresh;
+        var nums = f.rows !== '' && f.rows != null && String(f.rows) !== '' ? '<div class="fd-nums">' +
+          '<span>ردیف <b>' + puFa(f.rows || 0) + '</b></span><span>تطبیق <b>' + puFa(f.matched || 0) + '</b></span>' +
+          '<span>ثبت شد <b>' + puFa(f.written || 0) + '</b></span><span>بدون تغییر <b>' + puFa(f.unchanged || 0) + '</b></span>' +
+          (Number(f.review) ? '<span>نیاز به بررسی <b>' + puFa(f.review) + '</b></span>' : '') + '</div>' : '';
+        var meta = [f.category, f.brand, f.unit, f.tax].filter(function (x) { return x; }).join(' · ');
+        return '<div class="fd-find' + (isFresh ? ' fresh' : '') + '"><div class="fd-find-top"><div><div class="fd-find-title">' + escapeHtml(f.channel || '') +
+          ' <span class="fd-sub">' + escapeHtml((f.platform || '') + (f.kind ? ' · ' + f.kind : '')) + '</span></div>' +
+          '<div class="fd-find-time">' + escapeHtml(puFa(f.time || '')) + (meta ? ' — ' + escapeHtml(meta) : '') + '</div></div>' +
+          '<span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></div>' + nums +
+          (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') +
+          (f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '') +
+          (f.status === 'نیاز به بررسی' ? ' &nbsp; <a href="#" onclick="event.preventDefault(); openUploader(null);">باز کردن آپلودر ↗</a>' : '') + '</div>';
+      }).join('') : '<div class="empty">هنوز لیستی پیدا نشده است.</div>';
+      var chans = b.channels || [];
+      var lbl = function (map, k) { return (b.options && b.options[map] && b.options[map][k]) || k; };
+      document.getElementById('fd-channels').innerHTML = chans.length ? chans.map(function (c) {
+        return '<div class="fd-ch' + (c.on ? '' : ' off') + '"><div class="fd-ch-name">' + escapeHtml(c.title) + '<span class="fd-plat">' + escapeHtml(c.platformLabel || c.platform) + '</span></div>' +
+          '<div class="fd-ch-acts">' + (c.pollable ? '<button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', false)">بررسی</button><button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', true)" title="آخرین لیست منتشرشده همین الآن پردازش شود">آخرین لیست</button>' : '') +
+          '<button class="fd-mini" type="button" onclick="fdEdit(' + c.row + ')">ویرایش</button></div>' +
+          '<div class="fd-ch-meta" dir="rtl">' + escapeHtml(c.raw) + ' · دسته: <b>' + escapeHtml(lbl('categories', c.category)) + '</b> · برند: <b>' + escapeHtml(c.brand || 'خودکار') +
+          '</b> · واحد: <b>' + escapeHtml(lbl('units', c.unit)) + '</b> · مالیات: <b>' + escapeHtml(lbl('taxes', c.tax)) + '</b><br>' +
+          escapeHtml(puFa(c.status || '')) + (c.checked ? ' · بررسی: ' + escapeHtml(puFa(c.checked)) : '') + (c.lastList ? ' · آخرین لیست: ' + escapeHtml(puFa(c.lastList)) : '') + '</div></div>';
+      }).join('') : '<div class="empty" style="padding:20px">کانالی ثبت نشده است. «+ افزودن کانال» را بزنید.</div>';
+    }
+    function fdOpts(map, sel) {
+      var o = (fdState.board && fdState.board.options && fdState.board.options[map]) || {};
+      return Object.keys(o).filter(function (k) { return map !== 'platforms' || k !== 'bot'; }).map(function (k) {
+        return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + escapeHtml(o[k]) + '</option>';
+      }).join('');
+    }
+    function fdEdit(row) {
+      var c = row ? (fdState.board.channels || []).filter(function (x) { return x.row === row; })[0] : null;
+      c = c || { row: 0, on: true, platform: 'telegram', raw: '', title: '', category: 'auto', brand: '', unit: 'auto', tax: 'auto' };
+      fdState.editRow = c.row;
+      var w = document.getElementById('fd-form-wrap');
+      w.hidden = false;
+      w.innerHTML = '<div class="fd-form" style="margin-bottom:12px">' +
+        '<label>پیام‌رسان<select id="fd-f-platform">' + fdOpts('platforms', c.platform) + '</select></label>' +
+        '<label>نام تأمین‌کننده<input id="fd-f-title" value="' + escapeHtml(c.title === c.handle ? '' : c.title) + '" placeholder="مثلاً آریان"></label>' +
+        '<label class="wide">نشانی یا شناسهٔ کانال<input id="fd-f-channel" dir="ltr" value="' + escapeHtml(c.raw) + '" placeholder="https://t.me/channel یا @channel"></label>' +
+        '<label>دسته<select id="fd-f-category">' + fdOpts('categories', c.category) + '</select></label>' +
+        '<label>برند<input id="fd-f-brand" value="' + escapeHtml(c.brand) + '" placeholder="خودکار"></label>' +
+        '<label>واحد قیمت<select id="fd-f-unit">' + fdOpts('units', c.unit) + '</select></label>' +
+        '<label>مالیات<select id="fd-f-tax">' + fdOpts('taxes', c.tax) + '</select></label>' +
+        '<label class="wide" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="fd-f-on"' + (c.on ? ' checked' : '') + '> فعال</label>' +
+        '<div class="fd-acts"><button class="btn btn-main" type="button" onclick="fdSaveChannel()">ذخیره</button>' +
+        (c.row ? '<button class="btn btn-ghost" type="button" style="color:#b91c1c" onclick="fdRemoveChannel(' + c.row + ')">حذف</button>' : '') +
+        '<button class="btn btn-ghost" type="button" onclick="fdCloseForm()">انصراف</button></div></div>';
+      document.getElementById('fd-f-channel').focus();
+    }
+    function fdCloseForm() { var w = document.getElementById('fd-form-wrap'); w.hidden = true; w.innerHTML = ''; fdState.editRow = null; }
+    function fdSaveChannel() {
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+      var ch = { row: fdState.editRow || 0, platform: v('fd-f-platform'), channel: v('fd-f-channel'), title: v('fd-f-title'), category: v('fd-f-category'),
+        brand: v('fd-f-brand'), unit: v('fd-f-unit'), tax: v('fd-f-tax'), on: document.getElementById('fd-f-on').checked };
+      runGas('savePriceFinderChannel', ch).then(function (b) { fdState.board = b; fdCloseForm(); fdRender(); toast('کانال ذخیره شد'); })
+        .catch(function (err) { toast((err && err.message) || 'ذخیره نشد', true); });
+    }
+    function fdRemoveChannel(row) {
+      if (!confirm('این کانال از Price Finder حذف شود؟')) return;
+      runGas('savePriceFinderChannel', { row: row, remove: true }).then(function (b) { fdState.board = b; fdCloseForm(); fdRender(); toast('حذف شد'); })
+        .catch(function (err) { toast((err && err.message) || 'حذف نشد', true); });
+    }
+    function fdSaveSettings(o) {
+      runGas('savePriceFinderSettings', o).then(function (b) { fdState.board = b; fdRender(); toast('ذخیره شد'); })
+        .catch(function (err) { toast((err && err.message) || 'ذخیره نشد', true); fdRender(); });
+    }
+    function fdRunNow(row, takeLast) {
+      var btn = document.getElementById('fd-run');
+      if (btn) { btn.disabled = true; btn.textContent = 'در حال بررسی... (تا چند دقیقه)'; }
+      runGas('runPriceFinderNow', row ? { row: row, takeLast: !!takeLast } : {}).then(function (b) {
+        fdState.board = b; fdRender();
+        var r = b.scan || (b.run && b.run.ok === false ? { error: b.run.error } : null);
+        toast(r && r.error ? r.error : 'بررسی انجام شد', !!(r && r.error));
+      }).catch(function (err) { toast((err && err.message) || 'بررسی انجام نشد', true); })
+        .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'بررسی همهٔ کانال‌ها الآن'; } });
+    }
+    function fdEnableNotify() {
+      runGas('getNotifyStatus', { role: fdRole(), name: '' }).then(function (d) {
+        var hint = document.getElementById('fd-notify-hint');
+        if (hint && d) hint.textContent = d.connected ? 'اعلان تلگرام فعال است' : 'ربات را باز کنید و Start بزنید';
+        if (d && d.startUrl && !d.connected) window.open(d.startUrl, '_blank');
+        else if (d && d.connected) toast('اعلان تلگرام فعال است');
+      }).catch(function (err) { toast((err && err.message) || 'اعلان فعال نشد', true); });
     }
     function openPriceUpdate() {
       setHeaderDates(todayJalali());
@@ -7049,11 +7287,13 @@
       showScreen('screen-prices');
       loadPriceUpdate();
       window.__ticketReporter = 'خانم عزیزی';
+      fdPollBadge(); setInterval(fdPollBadge, 120000);
     } else {
       loadInbox(true);
       startNoticeWatch();
       loadPriceUpdate(true);
       window.__ticketReporter = 'مهندس مزروعی';
+      fdPollBadge(); setInterval(fdPollBadge, 120000);
     }
   </script>
   <script>window.__FAST_LAYER__={};</script>
