@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261128001000">
+  <meta name="x-build" content="20261128151046">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","getPriceForecast","applyPriceForecast","revertPriceForecast","getUsdRates","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getOutputSheetsView","getDataOffersTables","saveDataOffersTable"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261128001000" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261128151046" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -432,6 +432,8 @@
     }
     .seg button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .back { display: none !important; }
+    .bg-sync { position: fixed; top: 8px; left: 8px; z-index: 96; display: none; background: rgba(15,23,42,.82); color: #fff;
+      font-size: 11px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
     .toast {
       position: fixed; bottom: 72px; right: 16px; left: 16px;
       background: var(--navy); color: #fff; padding: 12px 14px;
@@ -696,7 +698,8 @@
     .home-prices { background: var(--navy); color: #fff; border-color: var(--gold); }
     .home-prices .count { color: #f3e2b8; }
     body[data-prices-only="1"] #back-fab { display: none !important; }
-    body[data-prices-only="1"] .screen:not(#screen-prices):not(#screen-uploader) { display: none !important; }
+    body[data-prices-only="1"] .screen:not(#screen-prices):not(#screen-uploader):not(#screen-finder) { display: none !important; }
+    body[data-prices-only="1"]:has(#screen-finder.active) #back-fab { display: block !important; }
     /* ===== آپلود لیست قیمت (Uploader.js؛ صفحهٔ UploaderApp.html در قاب جدا تا CSS/JS دو اپ قاطی نشود) ===== */
     .home-upload { background: #fff4d6; color: #4a3208; border-color: var(--gold); }
     #screen-uploader.active { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
@@ -705,6 +708,58 @@
     #up-loading { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; font-weight: 700; background: #f8fafc; text-align: center; padding: 16px; }
     body[data-prices-only="1"]:has(#screen-uploader.active) #back-fab { display: block !important; }
     .pu-upload-all { width: 100%; padding: 11px 12px; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+
+    /* Price Finder (1405/09/07) */
+    .home-finder { background: #e6f4f1; color: #0b3b33; border-color: #0f766e; position: relative; }
+    .fd-badge { position: absolute; top: -7px; left: -7px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; line-height: 24px; text-align: center; box-shadow: 0 2px 6px rgba(220,38,38,.35); }
+    .fd-badge[hidden] { display: none; }
+    .pu-finder { position: relative; width: 100%; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; background: #e6f4f1; border-color: #0f766e; color: #0b3b33; }
+    .fd-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .fd-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid #f1f5f9; font-size: 13px; }
+    .fd-row:first-of-type { border-top: 0; }
+    .fd-row input[type=number] { width: 70px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; text-align: center; }
+    .fd-switch { position: relative; width: 44px; height: 24px; flex: none; }
+    .fd-switch input { opacity: 0; width: 0; height: 0; }
+    .fd-switch span { position: absolute; inset: 0; background: #cbd5e1; border-radius: 12px; transition: .2s; cursor: pointer; }
+    .fd-switch span::after { content: ''; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: .2s; }
+    .fd-switch input:checked + span { background: #0f766e; }
+    .fd-switch input:checked + span::after { right: 23px; }
+    .fd-sub { color: var(--muted); font-size: 11px; font-weight: 400; }
+    .fd-ch { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 0; border-top: 1px solid #f1f5f9; }
+    .fd-ch:first-of-type { border-top: 0; }
+    .fd-ch-name { font-weight: 800; font-size: 13px; color: var(--navy); }
+    .fd-ch-name .fd-plat { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 8px; background: #f1f5f9; color: #334155; margin-inline-start: 6px; }
+    .fd-ch-meta { grid-column: 1 / -1; font-size: 11px; color: var(--muted); direction: rtl; }
+    .fd-ch-meta b { color: #334155; font-weight: 700; }
+    .fd-ch-acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .fd-ch.off .fd-ch-name { opacity: .5; }
+    .fd-mini { border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .fd-mini.danger { color: #b91c1c; border-color: #fecaca; }
+    .fd-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fd-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .fd-form label.wide { grid-column: 1 / -1; }
+    .fd-form input, .fd-form select { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-family: inherit; font-size: 13px; background: #fff; color: var(--navy); }
+    .fd-form .fd-acts { grid-column: 1 / -1; display: flex; gap: 8px; }
+    .fd-form .fd-acts .btn { flex: 1; }
+    .fd-find { border-top: 1px solid #f1f5f9; padding: 10px 0; }
+    .fd-find:first-of-type { border-top: 0; }
+    .fd-find-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fd-find-title { font-weight: 800; font-size: 13px; color: var(--navy); }
+    .fd-find-time { font-size: 11px; color: var(--muted); direction: rtl; }
+    .fd-st { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
+    .fd-st.done { background: #dcfce7; color: #166534; }
+    .fd-st.review { background: #fef3c7; color: #92400e; }
+    .fd-st.error { background: #fee2e2; color: #991b1b; }
+    .fd-st.queued { background: #e0f2fe; color: #075985; }
+    .fd-st.muted { background: #f1f5f9; color: #64748b; }
+    .fd-nums { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .fd-nums span { font-size: 11px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px 8px; color: #334155; }
+    .fd-nums span b { color: var(--navy); }
+    .fd-note { font-size: 11px; color: #475569; margin-top: 6px; line-height: 1.7; }
+    .fd-find a { font-size: 11px; color: #0f766e; font-weight: 700; text-decoration: none; }
+    .fd-find.fresh { background: linear-gradient(90deg, transparent, #f0fdfa); }
+    .fd-info { font-size: 12px; color: var(--muted); line-height: 1.8; }
     .pu-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .pu-tab { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; text-align: right; font-family: inherit; color: var(--navy); cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
     .pu-tab.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
@@ -727,7 +782,8 @@
     .pu-tick.on, .pu-item.done > .pu-row .pu-tick { background: var(--green); border-color: var(--green); color: #fff; }
     .pu-item { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
     .pu-item:last-child { border-bottom: 0; }
-    .pu-item.busy { opacity: .6; pointer-events: none; }
+    .pu-item.busy .pu-tick, .pu-sitem.busy .pu-tick { animation: puPulse 1s ease-in-out infinite; }
+    @keyframes puPulse { 50% { opacity: .35; } }
     .pu-row { display: flex; align-items: center; gap: 10px; }
     .pu-main { flex: 1; min-width: 0; }
     .pu-name { font-size: 13.5px; font-weight: 700; }
@@ -760,7 +816,6 @@
     .pu-sitem .pu-name { font-size: 12.5px; }
     .pu-sitem.done .pu-tick { background: var(--green); border-color: var(--green); color: #fff; }
     .pu-sitem.na .pu-tick { background: var(--red); border-color: var(--red); color: #fff; }
-    .pu-sitem.busy { opacity: .6; pointer-events: none; }
     .pu-skey { font-size: 10.5px; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
     .pu-sacts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .pu-nabtn { border-color: var(--red); color: var(--red); }
@@ -912,6 +967,11 @@
         <button class="home-btn home-upload" type="button" onclick="openUploader(null)">
           آپلود لیست قیمت
           <span class="count">خواندن عکس لیست و ثبت در شیت All</span>
+        </button>
+        <button class="home-btn home-finder" type="button" onclick="openPriceFinder()">
+          Price Finder
+          <span class="count" id="fd-home-sub">پایش خودکار کانال‌های قیمت (تلگرام، ایتا، روبیکا، واتساپ)</span>
+          <span class="fd-badge" id="fd-badge-home" hidden></span>
         </button>
         <button class="home-btn home-pkg" type="button" onclick="openPackages()">
           پکیج‌ها
@@ -1340,6 +1400,7 @@
     </div>
     <div class="wrap">
       <button class="pu-btn pu-up pu-upload-all" type="button" onclick="openUploader(null)">آپلود عکس لیست قیمت</button>
+      <button class="pu-btn pu-finder" type="button" onclick="openPriceFinder()">Price Finder — لیست‌های پیدا‌شده از کانال‌ها<span class="fd-badge" id="fd-badge-prices" hidden></span></button>
       <div class="pu-tabs">
         <button class="pu-tab on" id="pu-tab-daily" type="button" onclick="puShowTab('daily')">
           <span class="t-row"><span class="t-name">روزانه</span><span class="t-count" id="pu-cnt-daily">—</span></span>
@@ -1355,6 +1416,41 @@
       <div id="pu-daily"><div class="empty">در حال بارگذاری...</div></div>
       <div id="pu-weekly" style="display:none"></div>
       <button class="btn btn-ghost" type="button" style="width:100%;margin-top:4px" onclick="loadPriceUpdate()">بازخوانی</button>
+    </div>
+  </section>
+
+  <section id="screen-finder" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <h1>Price Finder</h1>
+          <div class="meta" id="fd-meta">پایش خودکار کانال‌های لیست قیمت</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="fd-card">
+        <h3>تنظیمات <span class="fd-sub" id="fd-last-run"></span></h3>
+        <div class="fd-row"><div>پایش خودکار هر ۱۰ دقیقه<div class="fd-sub">با روشن شدن، تریگر زمانی نصب می‌شود</div></div><label class="fd-switch"><input type="checkbox" id="fd-enabled" onchange="fdSaveSettings({ enabled: this.checked })"><span></span></label></div>
+        <div class="fd-row"><div>ثبت خودکار در شیت All<div class="fd-sub">خاموش: فقط گزارش و ذخیره در «عکس‌های بررسی»</div></div><label class="fd-switch"><input type="checkbox" id="fd-auto" onchange="fdSaveSettings({ autoCommit: this.checked })"><span></span></label></div>
+        <div class="fd-row"><div>سقف تغییر قیمت برای ثبت خودکار<div class="fd-sub">ردیف با تغییر بیشتر ثبت نمی‌شود و «نیاز به بررسی» می‌گیرد</div></div><div><input type="number" id="fd-jump" min="1" max="500" onchange="fdSaveSettings({ jumpLimit: this.value })"> ٪</div></div>
+        <div class="fd-row"><div>اعلان تلگرام<div class="fd-sub" id="fd-notify-hint">فقط برای مدیر و مسئول به‌روزرسانی قیمت</div></div><button class="fd-mini" type="button" onclick="fdEnableNotify()">فعال‌سازی</button></div>
+        <div class="fd-row"><button class="btn btn-main" type="button" style="flex:1" id="fd-run" onclick="fdRunNow()">بررسی همهٔ کانال‌ها الآن</button><a class="fd-mini" id="fd-sheet-link" target="_blank" rel="noopener" style="text-decoration:none">شیت</a></div>
+      </div>
+      <div class="fd-card">
+        <h3>یافته‌های اخیر <span class="fd-sub" id="fd-fresh"></span></h3>
+        <div id="fd-finds"><div class="empty">در حال بارگذاری...</div></div>
+      </div>
+      <div class="fd-card">
+        <h3>کانال‌ها <button class="fd-mini" type="button" onclick="fdEdit(0)">+ افزودن کانال</button></h3>
+        <div id="fd-form-wrap" hidden></div>
+        <div id="fd-channels"></div>
+      </div>
+      <div class="fd-card fd-info">
+        <b>روبیکا و واتساپ</b> پیش‌نمایش عمومی ندارند و پایش خودکارشان ممکن نیست: پست را به ربات تلگرام هخامنش فوروارد یا Share کنید (از گوشی مدیر یا مسئول قیمت). همین‌طور هر عکس یا PDF که مستقیم به ربات بفرستید خودکار آپلود می‌شود؛ برای نسبت دادن به یک کانال در کپشن بنویسید «کانال: نام تأمین‌کننده». PDFهای کانال تلگرام هم از پیش‌نمایش وب دانلودشدنی نیستند و همین راه را دارند.<br>
+        <b>واحد و مالیات</b> اگر «خودکار» باشد به ترتیب از: تنظیم کانال ← مقایسه با قیمت‌های قبلی همان کلیدها در All ← نوشتهٔ لیست (ریال / تومان / بدون مالیات…) ← آخرین لیست همان کانال. اگر قطعی نشود، چیزی ثبت نمی‌شود و فایل در «عکس‌های بررسی» آپلودر می‌ماند.
+      </div>
     </div>
   </section>
 
@@ -2744,6 +2840,30 @@
       setTimeout(function () { el.style.display = 'none'; }, 3200);
     }
 
+    // ===== نوشتن در شیت در پس‌زمینه (درخواست مدیر 1405/09/07) =====
+    // هر اقدام اپ مدیر اول همان لحظه در صفحه اعمال می‌شود؛ نوشتن در شیت زنده با bgTrack در پس‌زمینه می‌رود.
+    // نشانگر کوچک «ثبت در شیت…» تعداد نوشتن‌های در جریان را نشان می‌دهد؛ خطا با toast قرمز و برگرداندن صفحه.
+    var bgState = { n: 0 };
+    function bgSync_() {
+      var el = document.getElementById('bg-sync');
+      if (!el) {
+        if (!document.body) return;
+        el = document.createElement('div'); el.id = 'bg-sync'; el.className = 'bg-sync'; el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+      }
+      el.textContent = 'ثبت در شیت… ' + (bgState.n > 1 ? '(' + String(bgState.n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ')' : '');
+      el.style.display = bgState.n > 0 ? 'block' : 'none';
+    }
+    function bgTrack(promise) {
+      bgState.n++; bgSync_();
+      var done = function () { bgState.n = Math.max(0, bgState.n - 1); bgSync_(); };
+      promise.then(done, done);
+      return promise;
+    }
+    window.addEventListener('beforeunload', function (e) {
+      if (bgState.n > 0) { e.preventDefault(); e.returnValue = ''; }
+    });
+
     function escapeHtml(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2779,6 +2899,7 @@
       else if (id === 'screen-uploader') closeUploader();
       else if (id === 'screen-tables') ptLeave();
       else if (id === 'screen-do-tables') doLeave();
+      else if (id === 'screen-finder' && puPricesOnly()) openPriceUpdate();
       else showHome();
     }
 
@@ -3208,9 +3329,7 @@
           state.shortPathDirty = true;
           document.getElementById('save-short-path').disabled = false;
         });
-        el.addEventListener('focus', function () {
-          el.value = String(el.value || '').replace(/[,،٬\s]/g, '');
-        });
+        el.addEventListener('focus', function () { try { el.select(); } catch (e) {} });
         el.addEventListener('blur', function () {
           el.value = formatShortPathPrice(el.value);
         });
@@ -3218,19 +3337,32 @@
       document.getElementById('save-short-path').disabled = !state.shortPathDirty;
     }
 
-    function loadShortPath() {
+    // مسیر کوتاه همان لحظه از آخرین نسخهٔ گوشی دیده می‌شود و تازه‌سازی از شیت در پس‌زمینه است (1405/09/07)؛
+    // تا ذخیره/تعویضی در جریان است یا قیمتی ذخیره‌نشده هست، نسخهٔ شیت روی صفحه نمی‌نشیند.
+    var SP_LS_KEY = 'shortPath:v1';
+    function spLsWrite_() { try { localStorage.setItem(SP_LS_KEY, JSON.stringify(state.shortPathRows || [])); } catch (e) {} }
+    function loadShortPath(quiet) {
       var box = document.getElementById('short-path-rows');
-      var btn = document.getElementById('save-short-path');
-      box.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
-      btn.disabled = true;
-      runGas('getShortPathTable').then(function (data) {
+      if (!state.shortPathRows) { try { var c = JSON.parse(localStorage.getItem(SP_LS_KEY) || 'null'); if (c && c.length) state.shortPathRows = c; } catch (e) {} }
+      if (state.shortPathRows) { if (!quiet) renderShortPath(); }
+      else { box.innerHTML = '<div class="empty">در حال بارگذاری...</div>'; document.getElementById('save-short-path').disabled = true; }
+      var wait = state.spChain || Promise.resolve();
+      return wait.then(function () { return runGas('getShortPathTable'); }).then(function (data) {
+        if (state.shortPathDirty || state.spPend) return;
         state.shortPathRows = (data && data.rows) || [];
-        state.shortPathDirty = false;
-        renderShortPath();
+        spLsWrite_();
+        if (document.getElementById('screen-short').classList.contains('active')) renderShortPath();
       }).catch(function (err) {
-        box.innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری انجام نشد') + '</div>';
+        if (!state.shortPathRows) box.innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری انجام نشد') + '</div>';
         toast((err && err.message) || 'بارگذاری انجام نشد', true);
       });
+    }
+    function spQueue_(fn) {
+      state.spPend = (state.spPend || 0) + 1;
+      var p = (state.spChain || Promise.resolve()).then(fn);
+      state.spChain = p.catch(function () {}).then(function () { state.spPend = Math.max(0, state.spPend - 1); });
+      bgTrack(state.spChain);
+      return p;
     }
 
 
@@ -3247,7 +3379,7 @@
     function spSwapOpen(row) {
       var r = (state.shortPathRows || []).filter(function (x) { return x.row === row; })[0];
       if (!r) return;
-      if (state.shortPathDirty && !confirm('قیمت‌های ذخیره‌نشدهٔ مسیر کوتاه بعد از تعویض بازخوانی و پاک می‌شوند. ادامه می‌دهید؟')) return;
+      if (state.shortPathDirty) { toast('اول قیمت‌های مسیر کوتاه را ذخیره کنید', true); return; }
       spSwap = { r: r, sel: [], nameTouched: false, oldBrand: '', busy: false };
       document.getElementById('sp-swap-cur').innerHTML = 'ردیف ' + puFa(r.row) + ': <b>' + escapeHtml(r.name) + '</b>' +
         (r.key ? '<br>کلید فعلی: <b>' + escapeHtml(r.key) + '</b>' : '<br>این ردیف هنوز به کالایی در All وصل نیست');
@@ -3326,20 +3458,26 @@
       var name = document.getElementById('sp-swap-name').value.trim();
       if (!r || !spSwap.sel.length || spSwap.busy) return;
       if (!name) { toast('نام کالا خالی است', true); return; }
-      spSwap.busy = true;
-      var btn = document.getElementById('sp-swap-ok');
-      btn.disabled = true; btn.textContent = 'در حال ثبت…';
-      runGas('replaceShortPathItem', { row: r.row, oldIds: r.uuid || '', name: name, items: spSwap.sel.slice() }).then(function (res) {
+      // همان لحظه: نام، کلید و قیمت کالای تازه روی ردیف می‌نشیند و پنجره بسته می‌شود؛ شیت در پس‌زمینه (1405/09/07)
+      var items = spSwap.sel.slice();
+      var first = spSwapRows().filter(function (x) { return x.r.r === items[0].row && x.r.k === items[0].key; })[0];
+      var prev = { name: r.name, key: r.key, price: r.price, uuid: r.uuid };
+      r.name = name;
+      r.key = items.map(function (x) { return x.key; }).join(' | ');
+      if (first) r.price = first.r.p;
+      spSwapClose();
+      renderShortPath();
+      toast('کالای ردیف ' + puFa(r.row) + ' تعویض شد');
+      spQueue_(function () {
+        return runGas('replaceShortPathItem', { row: r.row, oldIds: prev.uuid || '', name: name, items: items });
+      }).then(function (res) {
         if (!res || res.ok === false) throw new Error((res && res.error) || 'تعویض انجام نشد');
-        spSwapClose();
-        toast(res.warn ? 'تعویض شد؛ ' + res.warn : 'کالای ردیف ' + puFa(res.row) + ' تعویض شد', !!res.warn);
-        state.shortPathDirty = false;
-        loadShortPath();
+        if (res.warn) toast('تعویض شد؛ ' + res.warn, true);
       }).catch(function (err) {
-        toast((err && err.message) || 'تعویض انجام نشد', true);
-      }).then(function () {
-        spSwap.busy = false; btn.textContent = 'ثبت تعویض'; spSwapSelText();
-      });
+        r.name = prev.name; r.key = prev.key; r.price = prev.price;
+        renderShortPath();
+        toast('تعویض ردیف ' + puFa(r.row) + ' در شیت ثبت نشد: ' + ((err && err.message) || ''), true);
+      }).then(function () { loadShortPath(true); });
     }
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-sp-swap],[data-sp-pick]');
@@ -3367,10 +3505,10 @@
       pfLoad(false);
     }
     function pfSetStale(v) { pfState.stale = Number(v) || 14; pfLoad(false); }
-    function pfLoad(fresh) {
+    function pfLoad(fresh, quiet) {
       if (pfState.loading) return;
       pfState.loading = true;
-      if (!pfState.data || fresh) document.getElementById('pf-body').innerHTML = '<div class="empty">در حال محاسبه...</div>';
+      if (!pfState.data || (fresh && !quiet)) document.getElementById('pf-body').innerHTML = '<div class="empty">در حال محاسبه...</div>';
       runGas('getPriceForecast', { staleDays: pfState.stale, fresh: !!fresh }).then(function (d) {
         pfState.loading = false;
         if (!d || !d.forecasts) throw new Error('پاسخ نامعتبر');
@@ -3429,12 +3567,12 @@
       bar.hidden = !n;
       bar.style.display = n ? '' : 'none';
       var btn = document.getElementById('pf-apply');
-      btn.textContent = pfState.busy ? 'در حال اعمال…' : 'تأیید و اعمال ' + puFa(n) + ' قیمت';
-      btn.disabled = pfState.busy;
+      btn.textContent = 'تأیید و اعمال ' + puFa(n) + ' قیمت';
+      btn.disabled = false;
     }
     function pfApply() {
       var keys = Object.keys(pfState.sel).filter(function (k) { return pfState.sel[k]; });
-      if (!keys.length || pfState.busy) return;
+      if (!keys.length) return;
       var list = (pfState.data.forecasts || []).filter(function (f) { return pfState.sel[f.key]; });
       var low = list.filter(function (f) { return f.confidence === 'کم'; }).length;
       var big = list.filter(function (f) { return f.change != null && Math.abs(f.change) > 0.3; }).length;
@@ -3442,27 +3580,39 @@
       if (low) msg += '\n⚠ ' + puFa(low) + ' قلم اطمینان «کم» دارد.';
       if (big) msg += '\n⚠ ' + puFa(big) + ' قلم بیش از ۳۰٪ تغییر دارد.';
       if (!confirm(msg + '\nادامه می‌دهید؟')) return;
-      pfState.busy = true; pfUpdateBar();
-      runGas('applyPriceForecast', { keys: keys, staleDays: pfState.stale }).then(function (r) {
-        pfState.busy = false;
+      // همان لحظه: اقلام تأییدشده از فهرست پیش‌بینی بیرون می‌روند؛ نوشتن در شیت پس‌زمینه (1405/09/07)
+      var pick = {};
+      keys.forEach(function (k) { pick[k] = true; });
+      pfState.data.forecasts = (pfState.data.forecasts || []).filter(function (f) { return !pick[f.key]; });
+      pfState.sel = {};
+      pfRender();
+      toast(puFa(keys.length) + ' قیمت پیش‌بینی اعمال شد');
+      bgTrack(runGas('applyPriceForecast', { keys: keys, staleDays: pfState.stale }).then(function (r) {
         var bad = (r.results || []).filter(function (x) { return !x.ok; });
-        pfState.sel = {};
         bad.forEach(function (x) { pfState.sel[x.key] = true; });
-        toast(puFa(r.applied || 0) + ' قیمت پیش‌بینی اعمال شد' + (bad.length ? ' · ' + puFa(bad.length) + ' قلم ثبت نشد: ' + (bad[0].error || '') : ''), !!bad.length);
-        pfLoad(true);
+        if (bad.length) toast(puFa(bad.length) + ' قلم پیش‌بینی در شیت ثبت نشد: ' + (bad[0].error || ''), true);
+        pfLoad(true, true);
       }).catch(function (err) {
-        pfState.busy = false; pfUpdateBar();
-        toast((err && err.message) || 'اعمال انجام نشد', true);
-      });
+        keys.forEach(function (k) { pfState.sel[k] = true; });
+        toast('پیش‌بینی‌ها در شیت ثبت نشد: ' + ((err && err.message) || ''), true);
+        pfLoad(true, true);
+      }));
     }
     function pfRevert(key) {
-      if (pfState.busy || !confirm('قیمت واقعی قبلی این قلم برگردانده شود؟')) return;
-      pfState.busy = true;
-      runGas('revertPriceForecast', { keys: [key] }).then(function (r) {
-        pfState.busy = false;
-        toast(r.reverted ? 'قیمت واقعی قبلی برگشت' : 'برگرداندن انجام نشد', !r.reverted);
-        pfLoad(true);
-      }).catch(function (err) { pfState.busy = false; toast((err && err.message) || 'برگرداندن انجام نشد', true); });
+      if (!confirm('قیمت واقعی قبلی این قلم برگردانده شود؟')) return;
+      var a = ((pfState.data && pfState.data.active) || []).filter(function (x) { return x.key === key; })[0];
+      var prevSt = a && a.status;
+      if (a) a.status = 'برگشت';
+      pfRender();
+      toast('قیمت واقعی قبلی برگشت');
+      bgTrack(runGas('revertPriceForecast', { keys: [key] }).then(function (r) {
+        if (!r.reverted) throw new Error('');
+        pfLoad(true, true);
+      }).catch(function (err) {
+        if (a) a.status = prevSt;
+        pfRender();
+        toast('برگرداندن در شیت انجام نشد ' + ((err && err.message) || ''), true);
+      }));
     }
     function pfActiveHtml(d) {
       var acc = (d.accuracy || []).filter(function (x) { return x.n; });
@@ -3622,6 +3772,8 @@
       ptLoad(false);
     }
     function ptLoad(fresh) {
+      // تا ذخیره‌ای در پس‌زمینه است دادهٔ قدیمی شیت روی قیمت‌های تازهٔ صفحه نمی‌نشیند
+      if (ptState.pend && ptState.chain) return ptState.chain.then(function () { return ptLoad(fresh); });
       if (ptState.loading) return Promise.resolve();
       ptState.loading = true;
       if (!ptState.data) document.getElementById('pt-body').innerHTML = '<div class="empty">در حال بارگذاری...</div>';
@@ -3642,7 +3794,7 @@
       });
     }
     window.addEventListener('beforeunload', function (e) {
-      if (ptState.saving || ptDirtyCount()) { e.preventDefault(); e.returnValue = ''; }
+      if (ptDirtyCount()) { e.preventDefault(); e.returnValue = ''; }
     });
     function ptLeave() {
       if (ptDirtyCount() && !confirm(puFa(ptDirtyCount()) + ' قیمت ذخیره نشده است. بدون ذخیره خارج شوید؟')) return;
@@ -3767,8 +3919,8 @@
     function ptSyncBar() {
       var n = ptDirtyCount();
       var btn = document.getElementById('pt-save');
-      btn.disabled = !n || ptState.saving;
-      btn.textContent = ptState.saving ? 'در حال ذخیره…' : (n ? 'ذخیرهٔ ' + puFa(n) + ' تغییر' : 'ذخیره تغییرات');
+      btn.disabled = !n;
+      btn.textContent = n ? 'ذخیرهٔ ' + puFa(n) + ' تغییر' : 'ذخیره تغییرات';
       document.getElementById('pt-reset').textContent = n ? 'لغو و بازخوانی' : 'بازخوانی';
     }
     function ptFindRow(id) {
@@ -3787,7 +3939,7 @@
     function ptDeleteRow(id, btn) {
       var r = ptFindRow(id);
       if (!r || ptDelBusy) return;
-      if (ptState.saving) { toast('اول صبر کنید ذخیرهٔ قیمت‌ها تمام شود', true); return; }
+      if (ptState.pend) { toast('اول صبر کنید ثبت قیمت‌ها در شیت تمام شود', true); return; }
       ptDelBusy = true;
       if (btn) { btn.disabled = true; btn.textContent = '…'; }
       var done = function () { ptDelBusy = false; if (btn) { btn.disabled = false; btn.textContent = 'حذف ردیف'; } };
@@ -3802,27 +3954,31 @@
           (sib ? 'این ردیف ' + puFa(it.siblings.length) + ' کلید دارد و همه با هم حذف می‌شوند:\n' + it.siblings.join('\n') : 'کلید: ' + it.key) +
           '\n\nردیف All خاکستری و «حذف‌شده در مبدأ» می‌شود؛ رونوشت ردیف در تب مخفی پشتیبان می‌ماند.';
         if (!confirm(msg)) return null;
-        toast('در حال حذف و هم‌گام‌سازی All…');
-        return runGas('deleteLiveSourceRow', { sheet: it.sheet, uuid: it.uuid, key: it.key }).then(function (out) {
-          if (!out || out.ok === false) throw new Error((out && out.error) || 'حذف انجام نشد');
-          toast(out.synced ? 'ردیف حذف شد (' + puFa((out.keys || []).length || 1) + ' کلید)'
-            : 'ردیف حذف شد ولی هم‌گام‌سازی All انجام نشد: ' + (out.syncError || '') + ' — از منوی شیت هم‌گام‌سازی All را اجرا کنید', !out.synced);
-          var gone = {};
-          (out.keys || [it.key]).forEach(function (k) { gone[k] = true; });
-          ((ptState.data && ptState.data.tables) || []).forEach(function (t) {
-            t.brands.forEach(function (b) {
-              b.rows = b.rows.filter(function (x) {
-                if (!gone[x.k]) return true;
-                delete ptState.edits[ptId(x)]; delete ptState.errs[ptId(x)];
-                t.total--; return false;
-              });
+        // همان لحظه از جدول برداشته می‌شود؛ حذف و هم‌گام‌سازی All در پس‌زمینه (1405/09/07). خطا = بازخوانی جدول.
+        var gone = {};
+        (sib ? it.siblings : [it.key]).forEach(function (k) { gone[k] = true; });
+        gone[it.key] = true;
+        ((ptState.data && ptState.data.tables) || []).forEach(function (t) {
+          t.brands.forEach(function (b) {
+            b.rows = b.rows.filter(function (x) {
+              if (!gone[x.k]) return true;
+              delete ptState.edits[ptId(x)]; delete ptState.errs[ptId(x)];
+              t.total--; return false;
             });
           });
-          ptLsWrite(ptState.data);
-          ptRender();
-          ptLoad(true);
-          return out;
         });
+        ptLsWrite(ptState.data);
+        ptRender();
+        toast('ردیف حذف شد');
+        bgTrack(runGas('deleteLiveSourceRow', { sheet: it.sheet, uuid: it.uuid, key: it.key }).then(function (out) {
+          if (!out || out.ok === false) throw new Error((out && out.error) || 'حذف انجام نشد');
+          if (!out.synced) toast('ردیف حذف شد ولی هم‌گام‌سازی All انجام نشد: ' + (out.syncError || '') + ' — از منوی شیت هم‌گام‌سازی All را اجرا کنید', true);
+          ptLoad(true);
+        }).catch(function (err) {
+          toast('حذف در شیت انجام نشد: ' + ((err && err.message) || ''), true);
+          ptLoad(true);
+        }));
+        return null;
       }).catch(function (err) {
         toast((err && err.message) || 'حذف انجام نشد', true);
       }).then(done, done);
@@ -3877,11 +4033,14 @@
       if (isFinite(puParse(v))) { e.target.value = formatShortPathPrice(puParse(v)); if (ptState.edits[id] != null) ptState.edits[id] = e.target.value; }
     });
 
+    // ذخیرهٔ جداول قیمت (1405/09/07): قیمت تازه و تاریخ امروز همان لحظه روی ردیف می‌نشیند و ویرایش بسته می‌شود؛
+    // آینه روی شیت زنده (≈ ۲۰ تا ۳۰ ثانیه) در پس‌زمینه و پشت سر ذخیره‌های قبلی می‌رود. ردیفی که ذخیره نشد
+    // به قیمت قبلی برمی‌گردد و همان عدد ویرایش‌شده با پیام خطا دوباره زرد می‌شود.
     function ptSave() {
-      if (ptState.saving) return;
       var ids = Object.keys(ptState.edits);
       if (!ids.length) return;
-      var rows = [], wage = [], bad = 0, sent = {};
+      var rows = [], wage = [], bad = 0, sent = {}, prev = {};
+      var today = todayJalali();
       ids.forEach(function (id) {
         var r = ptFindRow(id);
         if (!r) return;
@@ -3895,37 +4054,41 @@
       });
       if (bad) { ptRender(); toast(puFa(bad) + ' قیمت نامعتبر است', true); return; }
       if (!rows.length && !wage.length) return;
-      // آینه روی شیت زنده ≈ ۲۰ تا ۳۰ ثانیه طول می‌کشد؛ صفحه قفل نمی‌شود و می‌توان ردیف‌های دیگر را ویرایش کرد.
-      // سرور در هر ذخیره حداکثر ۳۰۰ ردیف می‌پذیرد؛ افزایش درصدی چند جدول تکه‌تکه و پشت سر هم فرستاده می‌شود.
-      ptState.saving = true;
-      ptSyncBar();
-      toast('ذخیره در پس‌زمینه… (حدود ۳۰ ثانیه؛ می‌توانید ادامه دهید)');
+      // همان لحظه در صفحه
+      Object.keys(sent).forEach(function (id) {
+        var r = ptFindRow(id);
+        prev[id] = { p: r.p, d: r.d };
+        r.p = puParse(sent[id]); r.d = today;
+        delete ptState.edits[id]; delete ptState.errs[id];
+      });
+      ptState.pend = (ptState.pend || 0) + 1;
+      if (ptState.data) ptLsWrite(ptState.data);
+      ptRender();
+      toast(puFa(Object.keys(sent).length) + ' قیمت ثبت شد');
       var jobs = [];
       for (var i = 0; i < rows.length; i += PT_SAVE_CHUNK) jobs.push({ rows: rows.slice(i, i + PT_SAVE_CHUNK) });
       for (var j = 0; j < wage.length; j += PT_SAVE_CHUNK) jobs.push({ rows: wage.slice(j, j + PT_SAVE_CHUNK), wage: true });
-      var tot = { changed: 0, equal: 0, failed: 0, histErr: '', today: '', errMsg: '', mirror: false };
+      var tot = { failed: 0, histErr: '', errMsg: '', mirror: false };
+      var fail = function (id, msg) {
+        var r = ptFindRow(id);
+        if (r && prev[id]) { r.p = prev[id].p; r.d = prev[id].d; }
+        if (ptState.edits[id] == null) ptState.edits[id] = sent[id]; // اگر بعداً دوباره ویرایش نشده
+        ptState.errs[id] = msg;
+        tot.failed++;
+      };
       var handle = function (job, res) {
-        var today = (res && res.today) || '';
-        if (today) tot.today = today;
-        tot.changed += (res && res.changed) || 0;
-        tot.equal += (res && res.equal) || 0;
+        var day = (res && res.today) || '';
         if (res && res.historyError) tot.histErr = res.historyError;
         ((res && res.results) || []).forEach(function (x) {
           var id = (job.wage ? x.cell : x.row) + '|' + x.key;
           var r = ptFindRow(id);
           if (x.status === 'changed' || x.status === 'equal') {
-            if (r) { if (x.status === 'changed') r.p = x.price; r.d = x.date || today || r.d; }
-            // اگر حین ذخیره دوباره ویرایش شده، ویرایش تازه می‌ماند
-            if (ptState.edits[id] === sent[id]) delete ptState.edits[id];
-            delete ptState.errs[id];
+            if (r && ptState.edits[id] == null) { if (x.status === 'changed') r.p = x.price; r.d = x.date || day || r.d; }
             if (x.warn) ptState.warns[id] = x.warn; else delete ptState.warns[id];
-          } else {
-            tot.failed++;
-            ptState.errs[id] = x.error || 'ذخیره نشد';
-          }
+          } else fail(id, x.error || 'ذخیره نشد');
         });
       };
-      var chain = Promise.resolve();
+      var chain = ptState.chain || Promise.resolve();
       jobs.forEach(function (job) {
         chain = chain.then(function () {
           var req = job.wage ? runGas('saveWageTable', { rows: job.rows }) : runGas('savePriceTables', { rows: job.rows });
@@ -3934,21 +4097,21 @@
             if (!job.wage) tot.mirror = true;
           }, function (err) {
             tot.errMsg = (err && err.message) || 'ذخیره انجام نشد';
-            job.rows.forEach(function (x) { var id = (job.wage ? x.cell : x.row) + '|' + x.key; ptState.errs[id] = tot.errMsg; tot.failed++; });
+            job.rows.forEach(function (x) { fail((job.wage ? x.cell : x.row) + '|' + x.key, tot.errMsg); });
           });
         });
       });
-      chain.then(function () {
-        ptState.saving = false;
+      chain = chain.then(function () {
+        ptState.pend = Math.max(0, (ptState.pend || 1) - 1);
         if (ptState.data) ptLsWrite(ptState.data);
-        ptRender();
-        var msg = puFa(tot.changed) + ' قیمت ذخیره شد' + (tot.equal ? ' · ' + puFa(tot.equal) + ' بدون تغییر' + (tot.mirror ? ' (فقط تاریخ)' : '') : '');
-        if (tot.errMsg && !tot.changed && !tot.equal) toast(tot.errMsg, true);
-        else if (tot.failed) toast(msg + ' · ' + puFa(tot.failed) + ' ردیف ذخیره نشد', true); else toast(msg);
+        if (document.getElementById('screen-tables').classList.contains('active')) ptRender();
+        if (tot.failed) toast(puFa(tot.failed) + ' قیمت در شیت ثبت نشد' + (tot.errMsg ? ': ' + tot.errMsg : '') + ' — دوباره «ذخیره» بزنید', true);
         if (tot.histErr) toast('قیمت‌ها ذخیره شد ولی تاریخچه ثبت نشد: ' + tot.histErr, true);
         // صفحهٔ «به روز رسانی قیمت ها» هم تیک تاریخ امروز را ببیند (کش سرور آن در ذخیره باطل شده است)
         if (tot.mirror && puState.board) loadPriceUpdate(true);
       });
+      ptState.chain = chain;
+      bgTrack(chain);
     }
 
 
@@ -3995,6 +4158,149 @@
       var s = String(v == null ? '' : v).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
         .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[,،٬\s]/g, '');
       return /^\d+$/.test(s) ? Number(s) : NaN;
+    }
+
+    // ---------- Price Finder (1405/09/07؛ PriceFinder.js) ----------
+    var fdState = { board: null, loading: false, editRow: null };
+    function fdRole() { return puPricesOnly() ? 'prices' : 'manager'; }
+    function openPriceFinder() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-finder');
+      if (fdState.board) fdRender();
+      fdLoad(true);
+    }
+    function fdLoad(markSeen) {
+      if (fdState.loading) return Promise.resolve();
+      fdState.loading = true;
+      return runGas('getPriceFinderBoard', { role: fdRole(), markSeen: !!markSeen }).then(function (b) {
+        fdState.loading = false;
+        fdState.board = b;
+        fdRender();
+        if (markSeen) fdSetBadge(0);
+      }).catch(function (err) {
+        fdState.loading = false;
+        document.getElementById('fd-finds').innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری نشد') + '</div>';
+      });
+    }
+    function fdSetBadge(n, last) {
+      ['fd-badge-home', 'fd-badge-prices'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.hidden = !(n > 0);
+        el.textContent = puFa(n > 99 ? '99+' : n);
+      });
+      var sub = document.getElementById('fd-home-sub');
+      if (sub && n > 0 && last) sub.textContent = 'لیست تازه: ' + last;
+    }
+    function fdPollBadge() {
+      runGas('getPriceFinderBadge', { role: fdRole() }).then(function (b) {
+        var active = document.querySelector('.screen.active');
+        if (active && active.id === 'screen-finder') return;
+        if (b) fdSetBadge(b.fresh || 0, b.last || '');
+      }).catch(function () {});
+    }
+    function fdStClass(st) {
+      return st === 'ثبت شد' ? 'done' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : 'muted';
+    }
+    function fdRender() {
+      var b = fdState.board;
+      if (!b) return;
+      document.getElementById('fd-enabled').checked = !!b.enabled;
+      document.getElementById('fd-auto').checked = !!(b.settings && b.settings.autoCommit);
+      document.getElementById('fd-jump').value = (b.settings && b.settings.jumpLimit) || 35;
+      document.getElementById('fd-last-run').textContent = b.lastRun || '';
+      var link = document.getElementById('fd-sheet-link');
+      if (link) { link.href = b.sheetUrl || '#'; link.style.display = puPricesOnly() ? 'none' : ''; }
+      document.getElementById('fd-meta').textContent = (b.enabled ? 'پایش روشن · هر ۱۰ دقیقه' : 'پایش خاموش') + ' · ' + puFa((b.channels || []).length) + ' کانال';
+      document.getElementById('fd-fresh').textContent = b.fresh ? puFa(b.fresh) + ' تازه' : '';
+      var finds = b.finds || [];
+      var fresh = b.fresh || 0, shownFresh = 0;
+      document.getElementById('fd-finds').innerHTML = finds.length ? finds.map(function (f) {
+        var isFresh = (f.status === 'ثبت شد' || f.status === 'نیاز به بررسی') && shownFresh++ < fresh;
+        var nums = f.rows !== '' && f.rows != null && String(f.rows) !== '' ? '<div class="fd-nums">' +
+          '<span>ردیف <b>' + puFa(f.rows || 0) + '</b></span><span>تطبیق <b>' + puFa(f.matched || 0) + '</b></span>' +
+          '<span>ثبت شد <b>' + puFa(f.written || 0) + '</b></span><span>بدون تغییر <b>' + puFa(f.unchanged || 0) + '</b></span>' +
+          (Number(f.review) ? '<span>نیاز به بررسی <b>' + puFa(f.review) + '</b></span>' : '') + '</div>' : '';
+        var meta = [f.category, f.brand, f.unit, f.tax].filter(function (x) { return x; }).join(' · ');
+        return '<div class="fd-find' + (isFresh ? ' fresh' : '') + '"><div class="fd-find-top"><div><div class="fd-find-title">' + escapeHtml(f.channel || '') +
+          ' <span class="fd-sub">' + escapeHtml((f.platform || '') + (f.kind ? ' · ' + f.kind : '')) + '</span></div>' +
+          '<div class="fd-find-time">' + escapeHtml(puFa(f.time || '')) + (meta ? ' — ' + escapeHtml(meta) : '') + '</div></div>' +
+          '<span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></div>' + nums +
+          (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') +
+          (f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '') +
+          (f.status === 'نیاز به بررسی' ? ' &nbsp; <a href="#" onclick="event.preventDefault(); openUploader(null);">باز کردن آپلودر ↗</a>' : '') + '</div>';
+      }).join('') : '<div class="empty">هنوز لیستی پیدا نشده است.</div>';
+      var chans = b.channels || [];
+      var lbl = function (map, k) { return (b.options && b.options[map] && b.options[map][k]) || k; };
+      document.getElementById('fd-channels').innerHTML = chans.length ? chans.map(function (c) {
+        return '<div class="fd-ch' + (c.on ? '' : ' off') + '"><div class="fd-ch-name">' + escapeHtml(c.title) + '<span class="fd-plat">' + escapeHtml(c.platformLabel || c.platform) + '</span></div>' +
+          '<div class="fd-ch-acts">' + (c.pollable ? '<button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', false)">بررسی</button><button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', true)" title="آخرین لیست منتشرشده همین الآن پردازش شود">آخرین لیست</button>' : '') +
+          '<button class="fd-mini" type="button" onclick="fdEdit(' + c.row + ')">ویرایش</button></div>' +
+          '<div class="fd-ch-meta" dir="rtl">' + escapeHtml(c.raw) + ' · دسته: <b>' + escapeHtml(lbl('categories', c.category)) + '</b> · برند: <b>' + escapeHtml(c.brand || 'خودکار') +
+          '</b> · واحد: <b>' + escapeHtml(lbl('units', c.unit)) + '</b> · مالیات: <b>' + escapeHtml(lbl('taxes', c.tax)) + '</b><br>' +
+          escapeHtml(puFa(c.status || '')) + (c.checked ? ' · بررسی: ' + escapeHtml(puFa(c.checked)) : '') + (c.lastList ? ' · آخرین لیست: ' + escapeHtml(puFa(c.lastList)) : '') + '</div></div>';
+      }).join('') : '<div class="empty" style="padding:20px">کانالی ثبت نشده است. «+ افزودن کانال» را بزنید.</div>';
+    }
+    function fdOpts(map, sel) {
+      var o = (fdState.board && fdState.board.options && fdState.board.options[map]) || {};
+      return Object.keys(o).filter(function (k) { return map !== 'platforms' || k !== 'bot'; }).map(function (k) {
+        return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + escapeHtml(o[k]) + '</option>';
+      }).join('');
+    }
+    function fdEdit(row) {
+      var c = row ? (fdState.board.channels || []).filter(function (x) { return x.row === row; })[0] : null;
+      c = c || { row: 0, on: true, platform: 'telegram', raw: '', title: '', category: 'auto', brand: '', unit: 'auto', tax: 'auto' };
+      fdState.editRow = c.row;
+      var w = document.getElementById('fd-form-wrap');
+      w.hidden = false;
+      w.innerHTML = '<div class="fd-form" style="margin-bottom:12px">' +
+        '<label>پیام‌رسان<select id="fd-f-platform">' + fdOpts('platforms', c.platform) + '</select></label>' +
+        '<label>نام تأمین‌کننده<input id="fd-f-title" value="' + escapeHtml(c.title === c.handle ? '' : c.title) + '" placeholder="مثلاً آریان"></label>' +
+        '<label class="wide">نشانی یا شناسهٔ کانال<input id="fd-f-channel" dir="ltr" value="' + escapeHtml(c.raw) + '" placeholder="https://t.me/channel یا @channel"></label>' +
+        '<label>دسته<select id="fd-f-category">' + fdOpts('categories', c.category) + '</select></label>' +
+        '<label>برند<input id="fd-f-brand" value="' + escapeHtml(c.brand) + '" placeholder="خودکار"></label>' +
+        '<label>واحد قیمت<select id="fd-f-unit">' + fdOpts('units', c.unit) + '</select></label>' +
+        '<label>مالیات<select id="fd-f-tax">' + fdOpts('taxes', c.tax) + '</select></label>' +
+        '<label class="wide" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="fd-f-on"' + (c.on ? ' checked' : '') + '> فعال</label>' +
+        '<div class="fd-acts"><button class="btn btn-main" type="button" onclick="fdSaveChannel()">ذخیره</button>' +
+        (c.row ? '<button class="btn btn-ghost" type="button" style="color:#b91c1c" onclick="fdRemoveChannel(' + c.row + ')">حذف</button>' : '') +
+        '<button class="btn btn-ghost" type="button" onclick="fdCloseForm()">انصراف</button></div></div>';
+      document.getElementById('fd-f-channel').focus();
+    }
+    function fdCloseForm() { var w = document.getElementById('fd-form-wrap'); w.hidden = true; w.innerHTML = ''; fdState.editRow = null; }
+    function fdSaveChannel() {
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+      var ch = { row: fdState.editRow || 0, platform: v('fd-f-platform'), channel: v('fd-f-channel'), title: v('fd-f-title'), category: v('fd-f-category'),
+        brand: v('fd-f-brand'), unit: v('fd-f-unit'), tax: v('fd-f-tax'), on: document.getElementById('fd-f-on').checked };
+      runGas('savePriceFinderChannel', ch).then(function (b) { fdState.board = b; fdCloseForm(); fdRender(); toast('کانال ذخیره شد'); })
+        .catch(function (err) { toast((err && err.message) || 'ذخیره نشد', true); });
+    }
+    function fdRemoveChannel(row) {
+      if (!confirm('این کانال از Price Finder حذف شود؟')) return;
+      runGas('savePriceFinderChannel', { row: row, remove: true }).then(function (b) { fdState.board = b; fdCloseForm(); fdRender(); toast('حذف شد'); })
+        .catch(function (err) { toast((err && err.message) || 'حذف نشد', true); });
+    }
+    function fdSaveSettings(o) {
+      runGas('savePriceFinderSettings', o).then(function (b) { fdState.board = b; fdRender(); toast('ذخیره شد'); })
+        .catch(function (err) { toast((err && err.message) || 'ذخیره نشد', true); fdRender(); });
+    }
+    function fdRunNow(row, takeLast) {
+      var btn = document.getElementById('fd-run');
+      if (btn) { btn.disabled = true; btn.textContent = 'در حال بررسی... (تا چند دقیقه)'; }
+      runGas('runPriceFinderNow', row ? { row: row, takeLast: !!takeLast } : {}).then(function (b) {
+        fdState.board = b; fdRender();
+        var r = b.scan || (b.run && b.run.ok === false ? { error: b.run.error } : null);
+        toast(r && r.error ? r.error : 'بررسی انجام شد', !!(r && r.error));
+      }).catch(function (err) { toast((err && err.message) || 'بررسی انجام نشد', true); })
+        .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'بررسی همهٔ کانال‌ها الآن'; } });
+    }
+    function fdEnableNotify() {
+      runGas('getNotifyStatus', { role: fdRole(), name: '' }).then(function (d) {
+        var hint = document.getElementById('fd-notify-hint');
+        if (hint && d) hint.textContent = d.connected ? 'اعلان تلگرام فعال است' : 'ربات را باز کنید و Start بزنید';
+        if (d && d.startUrl && !d.connected) window.open(d.startUrl, '_blank');
+        else if (d && d.connected) toast('اعلان تلگرام فعال است');
+      }).catch(function (err) { toast((err && err.message) || 'اعلان فعال نشد', true); });
     }
     function openPriceUpdate() {
       setHeaderDates(todayJalali());
@@ -4238,13 +4544,14 @@
       else if (action === 'available') { it.na = ''; }
       puState.rowEdit = ''; puState.rowErr[id] = ''; puState.rowBusy[id] = true;
       puSyncGroupCount(g.id);
+      puEngineMark(it.k, action, today);
       puRender();
+      toast(action === 'na' ? 'ثبت شد: ' + PU_NA_TEXT : action === 'available' ? 'علامت ناموجود برداشته شد' : action === 'price' ? 'قیمت جدید ثبت شد' : 'ثبت شد: بدون تغییر');
       puEnqueue(function () {
         return runGas('savePriceUpdateWeeklyRow', payload).then(function (res) {
           if (res && res.date && (action === 'price' || action === 'same')) it.d = res.date;
           puEngineMark(it.k, action, (res && res.today) || today);
           if (it.s) setTimeout(function () { loadPriceUpdate(true); }, 0); // قلم روزانه: زبانهٔ «روزانه» هم تازه شود
-          toast(action === 'na' ? 'ثبت شد: ' + PU_NA_TEXT : action === 'available' ? 'علامت ناموجود برداشته شد' : action === 'price' ? 'قیمت جدید ثبت شد' : 'ثبت شد: بدون تغییر');
           if (res && res.warn) toast(res.warn, true);
         }).catch(function (err) {
           it.p = prev.p; it.d = prev.d; it.na = prev.na;
@@ -4271,7 +4578,8 @@
         (bad.length > 4 ? '<li>و ' + puFa(bad.length - 4) + ' قلم دیگر</li>' : '') + '</ul></div>';
     }
     function puItem(row) { return (puState.board.daily || []).filter(function (x) { return x.row === row; })[0]; }
-    function puEnqueue(fn) { puState.queue = puState.queue.then(fn, fn); return puState.queue; }
+    // ثبت‌های این صفحه پشت سر هم و در پس‌زمینه به شیت می‌روند؛ صفحه منتظر نمی‌ماند (1405/09/07)
+    function puEnqueue(fn) { puState.queue = puState.queue.then(fn, fn); bgTrack(puState.queue); return puState.queue; }
     function puDailyEdit(row) { puState.editing = row; puState.err[row] = ''; puRenderDaily(); }
     function puDailySame(row) { puDailySubmit(row, { row: row, same: true }, 'ثبت شد: بدون تغییر'); }
     function puDailySave(row) {
@@ -4289,12 +4597,12 @@
       if (payload.price) it.price = payload.price;
       puState.editing = 0; puState.busy['d' + row] = true;
       puRender();
+      toast(okMsg);
       puEnqueue(function () {
         return runGas('savePriceUpdateDaily', payload).then(function () {
-          toast(okMsg);
         }).catch(function (err) {
           it.done = prev.done; it.date = prev.date; it.price = prev.price; it.na = prev.na;
-          toast((err && err.message) || 'ثبت انجام نشد', true);
+          toast('«' + it.name + '» در شیت ثبت نشد: ' + ((err && err.message) || ''), true);
         }).then(function () { delete puState.busy['d' + row]; puRender(); });
       });
     }
@@ -4302,7 +4610,11 @@
       var g = puState.board.weekly[i];
       if (!g || puState.busy['w' + i]) return;
       puState.busy['w' + i] = true;
+      // همان لحظه بسته دیده می‌شود؛ اگر شیت قلمی را تأیید نکرد، جواب سرور شمار را اصلاح می‌کند
+      var prevG = { done: g.done, complete: g.complete };
+      g.done = g.total; g.complete = true;
       puRender();
+      toast('گروه «' + g.brand + '» بسته شد');
       puEnqueue(function () {
         return runGas('confirmPriceUpdateGroup', { id: g.id }).then(function (res) {
           var bad = (res && res.mismatches) || [];
@@ -4314,13 +4626,14 @@
             toast(puFa(naOpen) + ' قلم «' + PU_NA_TEXT + '» از هفتهٔ قبل مانده؛ «اقلام» را باز کنید و تعیین تکلیف کنید', true);
           } else if (!bad.length) {
             g.done = g.total; g.complete = true;
-            toast('گروه «' + g.brand + '» بسته شد');
           } else {
+            g.complete = false;
             g.done = Math.max(0, g.total - bad.length);
             toast(puFa(bad.length) + ' قلم تأیید نشد؛ زیر همین گروه را ببینید', true);
           }
         }).catch(function (err) {
-          toast((err && err.message) || 'ثبت انجام نشد', true);
+          g.done = prevG.done; g.complete = prevG.complete;
+          toast('گروه «' + g.brand + '» در شیت ثبت نشد: ' + ((err && err.message) || ''), true);
         }).then(function () { delete puState.busy['w' + i]; puRender(); });
       });
     }
@@ -4332,23 +4645,25 @@
       if (!left) return;
       if (!confirm(puFa(left) + ' قلم باقی‌ماندهٔ «' + g.brand + '» «' + PU_NA_TEXT + '» ثبت شود؟\r\nدر فرم محاسبه به‌جای قیمت این اقلام همین عبارت دیده می‌شود.')) return;
       puState.busy['w' + i] = true;
+      // همان لحظه در صفحه؛ شیت در پس‌زمینه (1405/09/07)
+      var data = puState.rows[g.id], today0 = puState.board.today, marked = [];
+      var prevG = { done: g.done, complete: g.complete };
+      if (data) {
+        data.items.forEach(function (it) { if (!it.s && !puSubDone(it, puState.board.weekStart)) { marked.push({ it: it, na: it.na }); it.na = today0; delete puState.rowErr[i + '-' + it.r]; } });
+        puSyncGroupCount(g.id);
+      } else { g.done = g.total; g.complete = true; }
+      delete puState.mism[g.id];
       puRender();
+      toast(puFa(left) + ' قلم «' + PU_NA_TEXT + '» ثبت شد');
       puEnqueue(function () {
         return runGas('markPriceUpdateGroupNa', { id: g.id }).then(function (res) {
-          var today = (res && res.today) || puState.board.today;
+          var today = (res && res.today) || today0;
           ((res && res.keys) || []).forEach(function (k) { puEngineMark(k, 'na', today); });
-          var data = puState.rows[g.id];
-          if (data) {
-            data.items.forEach(function (it) { if (!it.s && !puSubDone(it, puState.board.weekStart)) { it.na = today; delete puState.rowErr[i + '-' + it.r]; } });
-            puSyncGroupCount(g.id);
-          } else {
-            g.done = g.total; g.complete = true;
-            loadPriceUpdate(true); // شمار «قلم ناموجود» از شیت تازه خوانده شود
-          }
-          delete puState.mism[g.id];
-          toast(puFa((res && res.marked) || 0) + ' قلم «' + PU_NA_TEXT + '» ثبت شد');
+          if (!data) loadPriceUpdate(true); // شمار «قلم ناموجود» از شیت تازه خوانده شود
         }).catch(function (err) {
-          toast((err && err.message) || 'ثبت انجام نشد', true);
+          marked.forEach(function (m) { m.it.na = m.na; });
+          if (data) puSyncGroupCount(g.id); else { g.done = prevG.done; g.complete = prevG.complete; }
+          toast('«' + PU_NA_TEXT + '» گروه در شیت ثبت نشد: ' + ((err && err.message) || ''), true);
         }).then(function () { delete puState.busy['w' + i]; puRender(); });
       });
     }
@@ -4475,7 +4790,7 @@
       if (ask && doDirtyCount() && !confirm('تغییرات ذخیره‌نشده پاک شود و از شیت بازخوانی شود؟')) return;
       if (ask) { dot.edits = {}; dot.adds = {}; }
       if (!dot.loaded) document.getElementById('do-body').innerHTML = '<div class="empty">در حال بارگذاری...</div>';
-      runGas('getDataOffersTables').then(doApply).catch(function (err) {
+      (dot.chain || Promise.resolve()).then(function () { return runGas('getDataOffersTables'); }).then(function (d) { if (!dot.pend) doApply(d); }).catch(function (err) {
         if (!dot.loaded) document.getElementById('do-body').innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری انجام نشد') + '</div>';
         toast((err && err.message) || 'بارگذاری انجام نشد', true);
       });
@@ -4568,8 +4883,8 @@
     }
     function doSyncBar() {
       var n = doDirtyCount(), b = document.getElementById('do-save');
-      b.disabled = !n || dot.saving;
-      b.textContent = dot.saving ? 'در حال ذخیره…' : (n ? 'ذخیره ' + puFa(n) + ' تغییر' : 'ذخیره تغییرات');
+      b.disabled = !n;
+      b.textContent = n ? 'ذخیره ' + puFa(n) + ' تغییر' : 'ذخیره تغییرات';
     }
     function doRefreshRowBadge(t, ri) {
       var tabs = document.getElementById('do-tabs');
@@ -4589,37 +4904,60 @@
         if (again && again.tagName === 'TEXTAREA') { again.focus(); try { again.setSelectionRange(again.value.length, again.value.length); } catch (e) {} }
       } else doRefreshRowBadge(t, p[0]);
     }
+    // ذخیرهٔ جداول Data_Offers (1405/09/07): خانه‌ها همان لحظه ذخیره‌شده دیده می‌شوند و نوشتن در شیت پشت سر هم
+    // در پس‌زمینه است (نسخهٔ جدول هنگام ارسال از آخرین جواب سرور گرفته می‌شود). خطا = برگشت همان تغییرها به حالت زرد.
     function doSave() {
-      if (dot.saving || !doDirtyCount()) return;
+      if (!doDirtyCount()) return;
       var jobs = dot.tables.filter(function (t) { return doDirtyOf(t.id); }).map(function (t) {
         var e = dot.edits[t.id] || {};
-        return {
-          table: t.id, ver: t.ver,
+        var job = {
+          table: t.id,
           changes: Object.keys(e).map(function (k) { var p = k.split(':'); return { r: +p[0], c: +p[1], v: e[k] }; }),
           add: (dot.adds[t.id] || []).filter(doAddUsed)
         };
+        // همان لحظه روی ردیف‌ها (ردیف تازه با جواب سرور شماره می‌گیرد؛ تا آن موقع پایین جدول دیده می‌شود)
+        job.prev = [];
+        job.changes.forEach(function (x) {
+          var r = doRowOf(t, x.r), j = -1;
+          t.cols.forEach(function (c, i) { if (c.c === x.c) j = i; });
+          if (r && j >= 0) { job.prev.push({ r: r, j: j, v: r.v[j] }); r.v[j] = x.v; }
+        });
+        job.temp = job.add.map(function (row, i) { var tr = { r: -1 - i - t.rows.length, v: row.slice(), f: [], pending: true }; t.rows.push(tr); return tr; });
+        delete dot.edits[t.id]; delete dot.adds[t.id];
+        return job;
       });
-      dot.saving = true;
-      doSyncBar();
-      var saved = 0, added = 0, last = null, warns = [];
-      var step = function (i) {
-        if (i >= jobs.length) return Promise.resolve();
-        return runGas('saveDataOffersTable', jobs[i]).then(function (d) {
-          last = d; saved += (d && d.saved) || 0; added += (d && d.added) || 0;
+      dot.pend = (dot.pend || 0) + 1;
+      doRender();
+      toast('ذخیره شد');
+      var last = null, warns = [];
+      var run = function (job) {
+        var t = doTable(job.table);
+        return runGas('saveDataOffersTable', { table: job.table, ver: t && t.ver, changes: job.changes, add: job.add }).then(function (d) {
+          last = d;
           if (d && d.warn) warns.push(d.warn);
-          delete dot.edits[jobs[i].table]; delete dot.adds[jobs[i].table];
-          return step(i + 1);
+          // نسخهٔ تازهٔ جدول برای ذخیرهٔ بعدی
+          ((d && d.tables) || []).forEach(function (nt) { var lt = doTable(nt.id); if (lt) lt.ver = nt.ver; });
+        }, function (err) {
+          var lt = doTable(job.table);
+          if (lt) {
+            job.prev.forEach(function (x) { x.r.v[x.j] = x.v; });
+            lt.rows = lt.rows.filter(function (r) { return job.temp.indexOf(r) < 0; });
+            var e = dot.edits[lt.id] || (dot.edits[lt.id] = {});
+            job.changes.forEach(function (x) { var k = x.r + ':' + x.c; if (!(k in e)) e[k] = x.v; });
+            if (job.add.length) dot.adds[lt.id] = (dot.adds[lt.id] || []).concat(job.add);
+          }
+          toast('جدول «' + ((lt && lt.title) || job.table) + '» در شیت ذخیره نشد: ' + ((err && err.message) || '') + ' — تغییرها زرد ماند', true);
         });
       };
-      step(0).then(function () {
-        dot.saving = false;
-        if (last) doApply(last); else doSyncBar();
-        toast('ذخیره شد · ' + puFa(saved) + ' خانه' + (added ? ' · ' + puFa(added) + ' ردیف تازه' : '') + (warns.length ? ' · ' + warns[0] : ''), !!warns.length);
-      }).catch(function (err) {
-        dot.saving = false;
-        if (last) doApply(last); else doSyncBar();
-        toast((err && err.message) || 'ذخیره انجام نشد', true);
+      var chain = dot.chain || Promise.resolve();
+      jobs.forEach(function (job) { chain = chain.then(function () { return run(job); }); });
+      chain = chain.then(function () {
+        dot.pend = Math.max(0, dot.pend - 1);
+        if (!dot.pend && last && !doDirtyCount()) doApply(last); else doRender();
+        if (warns.length) toast(warns[0], true);
       });
+      dot.chain = chain;
+      bgTrack(chain);
     }
     document.addEventListener('click', function (ev) {
       var scr = document.getElementById('screen-do-tables');
@@ -4889,8 +5227,8 @@
     function hpmSyncBar() {
       var n = hpmDirtyCount();
       var btn = document.getElementById('hpm-save');
-      btn.disabled = !n || hpm.saving;
-      btn.textContent = hpm.saving ? 'در حال ذخیره…' : (n ? 'ذخیرهٔ ' + puFa(n) + ' تغییر' : 'ذخیره تغییرات');
+      btn.disabled = !n;
+      btn.textContent = n ? 'ذخیرهٔ ' + puFa(n) + ' تغییر' : 'ذخیره تغییرات';
       document.getElementById('hpm-reset').textContent = n ? 'لغو و بازخوانی' : 'بازخوانی';
     }
     function hpmApply(d) {
@@ -4903,7 +5241,7 @@
     function hpmLoad(ask) {
       if (ask && hpmDirtyCount() && !confirm('تغییرات ذخیره‌نشده پاک شود و از شیت بازخوانی شود؟')) return;
       if (!hpm.loaded) document.getElementById('hpm-body').innerHTML = '<div class="empty">در حال بارگذاری...</div>';
-      runGas('getHavePriceMatrix').then(hpmApply).catch(function (err) {
+      (hpm.chain || Promise.resolve()).then(function () { return runGas('getHavePriceMatrix'); }).then(function (d) { if (!hpm.pend) hpmApply(d); }).catch(function (err) {
         if (!hpm.loaded) document.getElementById('hpm-body').innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری انجام نشد') + '</div>';
         toast((err && err.message) || 'بارگذاری انجام نشد', true);
       });
@@ -4945,27 +5283,44 @@
       hpm.open[r.key] = true;
       hpmRender();
     }
+    // ذخیرهٔ استثناهای Have Price (1405/09/07): همان لحظه ذخیره‌شده دیده می‌شود؛ نوشتن در Data_Offers پشت سر هم در پس‌زمینه.
     function hpmSave() {
-      if (hpm.saving || !hpmDirtyCount()) return;
-      var changes = Object.keys(hpm.edits).map(function (key) {
-        var r = hpmRow(key), e = hpm.edits[key];
+      if (!hpmDirtyCount()) return;
+      var edits = hpm.edits;
+      var snap = JSON.parse(JSON.stringify(hpm.rows));
+      var changes = Object.keys(edits).map(function (key) {
+        var r = hpmRow(key), e = edits[key];
         var opts = {};
         r.options.forEach(function (o) { var ex = hpmExplicit(r, o); if (ex) opts[o.o] = ex; });
         var c = { key: key, opts: opts };
         if (e.base) c.base = e.base;
         return c;
       });
-      hpm.saving = true;
-      hpmSyncBar();
-      runGas('saveHavePriceMatrix', { ver: hpm.ver, changes: changes }).then(function (d) {
-        hpm.saving = false;
-        hpmApply(d);
-        toast('ذخیره شد · ' + puFa((d && d.saved) || 0) + ' استثنا' + ((d && d.bases) ? ' · ' + puFa(d.bases) + ' پیش‌فرض در فرم' : ''));
-      }).catch(function (err) {
-        hpm.saving = false;
-        hpmSyncBar();
-        toast((err && err.message) || 'ذخیره انجام نشد', true);
+      // همان لحظه روی ردیف‌ها
+      changes.forEach(function (c) {
+        var r = hpmRow(c.key);
+        if (!r) return;
+        if (c.base) r.base = c.base;
+        r.options.forEach(function (o) { o.ex = c.opts[o.o] || ''; o.extra = false; });
       });
+      hpm.edits = {};
+      hpm.pend = (hpm.pend || 0) + 1;
+      hpmRender();
+      toast('ذخیره شد');
+      var chain = (hpm.chain || Promise.resolve()).then(function () {
+        return runGas('saveHavePriceMatrix', { ver: hpm.ver, changes: changes }).then(function (d) {
+          hpm.pend = Math.max(0, hpm.pend - 1);
+          if (!hpm.pend && !hpmDirtyCount()) hpmApply(d); else if (d && d.ver) hpm.ver = d.ver;
+        }, function (err) {
+          hpm.pend = Math.max(0, hpm.pend - 1);
+          hpm.rows = snap;
+          Object.keys(edits).forEach(function (k) { if (!hpm.edits[k]) hpm.edits[k] = edits[k]; });
+          hpmRender();
+          toast('استثناهای Have Price در شیت ذخیره نشد: ' + ((err && err.message) || '') + ' — تغییرها ماند', true);
+        });
+      });
+      hpm.chain = chain;
+      bgTrack(chain);
     }
     document.addEventListener('click', function (ev) {
       var scr = document.getElementById('screen-hp-ex');
@@ -4987,27 +5342,22 @@
       var t = ev.target;
       if (ev.key === 'Enter' && t && t.getAttribute && t.getAttribute('data-hpm-new')) { ev.preventDefault(); hpmAddOpt(+t.getAttribute('data-hpm-new')); }
     });
-    window.addEventListener('beforeunload', function (ev) { if (hpm.saving || hpmDirtyCount()) { ev.preventDefault(); ev.returnValue = ''; } });
+    window.addEventListener('beforeunload', function (ev) { if (hpmDirtyCount()) { ev.preventDefault(); ev.returnValue = ''; } });
 
     function resetHavePrice() {
       if (!confirm('قیمت همهٔ ردیف‌های NO در «فرم محاسبه» شیت پاک شود؟')) return;
-      var btn = document.getElementById('reset-have-price');
-      if (btn) btn.disabled = true;
-      google.script.run
-        .withSuccessHandler(function (res) {
-          if (btn) btn.disabled = false;
-          res = res || {};
-          var cleared = res.cleared || [], fx = res.formulaRows || [];
-          var names = function (list) { return list.map(function (r) { return r.label || ('ردیف ' + r.row); }).join('، '); };
-          var msg = cleared.length ? ('قیمت ' + cleared.length + ' ردیف پاک شد: ' + names(cleared)) : 'ردیف NO با قیمت دستی پیدا نشد';
-          if (fx.length) msg += ' | فرمولی و دست‌نخورده: ' + names(fx);
-          toast(msg, !!fx.length && !cleared.length);
-        })
-        .withFailureHandler(function (err) {
-          if (btn) btn.disabled = false;
-          toast((err && err.message) || 'reset have price انجام نشد', true);
-        })
-        .resetHavePriceRows();
+      // در پس‌زمینه؛ صفحه منتظر نمی‌ماند (1405/09/07)
+      toast('پاک کردن قیمت ردیف‌های NO در پس‌زمینه شروع شد');
+      bgTrack(runGas('resetHavePriceRows').then(function (res) {
+        res = res || {};
+        var cleared = res.cleared || [], fx = res.formulaRows || [];
+        var names = function (list) { return list.map(function (r) { return r.label || ('ردیف ' + r.row); }).join('، '); };
+        var msg = cleared.length ? ('قیمت ' + cleared.length + ' ردیف پاک شد: ' + names(cleared)) : 'ردیف NO با قیمت دستی پیدا نشد';
+        if (fx.length) msg += ' | فرمولی و دست‌نخورده: ' + names(fx);
+        toast(msg, !!fx.length && !cleared.length);
+      }).catch(function (err) {
+        toast((err && err.message) || 'reset have price انجام نشد', true);
+      }));
     }
 
     function openPackages() {
@@ -5130,17 +5480,15 @@
           }
         }
       }
-      var btn = document.getElementById('revoke-base-price');
-      if (btn) btn.disabled = true;
-      runGas('archiveBasePrice', { packageName: name, row: lastRow }).then(function () {
-        toast('پکیج ابطال شد');
+      // همان لحظه ابطال‌شده و برگشت به فهرست؛ نوشتن در شیت پس‌زمینه (1405/09/07)
+      toast('پکیج ابطال شد');
+      backFromForm();
+      bgTrack(runGas('archiveBasePrice', { packageName: name, row: lastRow }).then(function () {
         loadPackages();
-        backFromForm();
       }).catch(function (err) {
-        toast((err && err.message) || 'ابطال پکیج انجام نشد', true);
-      }).then(function () {
-        if (btn) btn.disabled = false;
-      });
+        toast('ابطال پکیج «' + name + '» در شیت انجام نشد: ' + ((err && err.message) || ''), true);
+        loadPackages();
+      }));
     }
 
     function setBasePriceIssueBtn(busy) {
@@ -5423,36 +5771,37 @@
 
     function archivePackageFromApp(row) {
       if (!row) return;
-      runGas('archiveBasePrice', { row: row }).then(function () {
-        toast('پکیج ابطال شد');
+      toast('پکیج ابطال شد');
+      bgTrack(runGas('archiveBasePrice', { row: row }).then(function () {
         loadPackages();
       }).catch(function (err) {
-        toast((err && err.message) || 'ابطال انجام نشد', true);
-      });
+        toast('ابطال در شیت انجام نشد: ' + ((err && err.message) || ''), true);
+        loadPackages();
+      }));
     }
 
+    // ذخیرهٔ مسیر کوتاه (1405/09/07): همان لحظه ثبت‌شده دیده می‌شود؛ نوشتن در شیت پس‌زمینه. خطا = برگشت به قیمت قبلی.
     function saveShortPath() {
-      if (state.shortPathSaving) return;
       var btn = document.getElementById('save-short-path');
+      var prev = {};
       var rows = (state.shortPathRows || []).map(function (r) {
         var el = document.getElementById('sp-' + r.row);
-        return { row: r.row, price: el ? el.value : r.price };
+        var v = el ? el.value : r.price;
+        prev[r.row] = r.price;
+        var n = parseNum(v);
+        r.price = String(v).trim() === '' ? '' : n;
+        return { row: r.row, price: v };
       });
-      state.shortPathSaving = true;
+      state.shortPathDirty = false;
       btn.disabled = true;
-      btn.textContent = 'در حال ذخیره...';
-      runGas('saveShortPathPrices', { rows: rows }).then(function () {
-        state.shortPathDirty = false;
-        toast('قیمت‌های مسیر کوتاه ذخیره شد');
-        loadShortPath();
-      }).catch(function (err) {
-        toast((err && err.message) || 'ذخیره انجام نشد', true);
-        btn.disabled = false;
-      }).then(function () {
-        state.shortPathSaving = false;
-        btn.textContent = 'ذخیره قیمت‌ها';
-        if (state.shortPathDirty) btn.disabled = false;
-      });
+      spLsWrite_();
+      toast('قیمت‌های مسیر کوتاه ذخیره شد');
+      spQueue_(function () { return runGas('saveShortPathPrices', { rows: rows }); }).catch(function (err) {
+        (state.shortPathRows || []).forEach(function (r) { if (prev.hasOwnProperty(r.row)) r.price = prev[r.row]; });
+        spLsWrite_();
+        if (document.getElementById('screen-short').classList.contains('active')) renderShortPath();
+        toast('قیمت‌های مسیر کوتاه در شیت ثبت نشد: ' + ((err && err.message) || '') + ' — دوباره وارد کنید', true);
+      }).then(function () { loadShortPath(true); });
     }
 
     function formatProfitCell(value) {
@@ -5518,7 +5867,7 @@
         box.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
         if (btn) btn.disabled = true;
       }
-      runGas('getPackageProfitTable', packageName).then(function (data) {
+      (state.profitChain || Promise.resolve()).then(function () { return runGas('getPackageProfitTable', packageName); }).then(function (data) {
         if (token !== state.profitLoadToken) return;
         var rows = (data && data.rows) || [];
         state.profitTables = state.profitTables || {};
@@ -5563,30 +5912,29 @@
       toast(kind === 'percent' ? 'درصد روی جدول اعمال شد؛ ذخیره را بزنید' : 'مبلغ روی جدول اعمال شد؛ ذخیره را بزنید');
     }
 
+    // ذخیرهٔ جدول سود پکیج (1405/09/07): همان لحظه ذخیره‌شده (کش اپ هم همان لحظه)؛ نوشتن در شیت پس‌زمینه.
     function savePackageProfitTableFromApp() {
-      if (state.profitTableSaving) return;
       if (!state.previewPackageName) return toast('پکیج انتخاب نشده', true);
       var rows = collectProfitTableRows();
       var btn = document.getElementById('save-profit-table');
-      state.profitTableSaving = true;
-      btn.disabled = true;
-      btn.textContent = 'در حال ذخیره...';
       var savedName = state.previewPackageName;
-      runGas('savePackageProfitTable', { packageName: savedName, rows: rows }).then(function () {
-        state.profitTableDirty = false;
-        state.profitTables = state.profitTables || {};
-        state.profitTables[savedName] = { rows: rows };
-        writePackageCatalogCache();
-        toast('جدول سود ذخیره شد');
-        loadPackageProfitTable(state.previewPackageName);
+      state.profitTables = state.profitTables || {};
+      var prev = state.profitTables[savedName];
+      state.profitTableDirty = false;
+      state.profitTables[savedName] = { rows: rows };
+      writePackageCatalogCache();
+      btn.disabled = true;
+      toast('جدول سود ذخیره شد');
+      var chain = (state.profitChain || Promise.resolve()).then(function () {
+        return runGas('savePackageProfitTable', { packageName: savedName, rows: rows });
       }).catch(function (err) {
-        toast((err && err.message) || 'ذخیره جدول سود انجام نشد', true);
-        btn.disabled = false;
-      }).then(function () {
-        state.profitTableSaving = false;
-        btn.textContent = 'ذخیره جدول سود';
-        if (state.profitTableDirty) btn.disabled = false;
+        if (prev) state.profitTables[savedName] = prev; else delete state.profitTables[savedName];
+        writePackageCatalogCache();
+        if (state.previewPackageName === savedName) { state.profitTableRows = rows; state.profitTableDirty = true; renderPackageProfitTable(); btn.disabled = false; }
+        toast('جدول سود «' + savedName + '» در شیت ذخیره نشد: ' + ((err && err.message) || '') + ' — دوباره ذخیره کنید', true);
       });
+      state.profitChain = chain;
+      bgTrack(chain);
     }
 
     function reloadInboxFromSheet() {
@@ -6164,6 +6512,7 @@
     }
 
     function renderPdfs(pdfs) {
+      state.pdfsCur = (pdfs || []).slice();
       var el = document.getElementById('pdfs');
       var html = [];
       (pdfs || []).forEach(function (url, i) {
@@ -6182,16 +6531,28 @@
     function deletePdfItem(e, pdfIndex) {
       if (e) e.stopPropagation();
       if (!confirm('آیا از حذف لیست قیمت ' + pdfIndex + ' مطمئن هستید؟')) return;
-      toast('در حال حذف لیست قیمت...');
-      runGas('removeInquiryPdf', { salesperson: state.salesperson, row: state.row, pdfIndex: pdfIndex })
-        .then(function (res) {
-          toast('لیست قیمت ' + pdfIndex + ' با موفقیت حذف شد');
-          if (res && res.pdfs) renderPdfs(res.pdfs);
-          loadInbox(true);
-        })
-        .catch(function (err) {
-          toast((err && err.message) || 'خطا در حذف لیست قیمت', true);
+      // همان لحظه از کارت برداشته می‌شود؛ حذف در شیت پشت سر هم در پس‌زمینه (شمارهٔ لیست هنگام ارسال از نشانی آن پیدا می‌شود)
+      var list = (state.pdfsCur || []).filter(Boolean);
+      var url = list[pdfIndex - 1];
+      var sp = state.salesperson, row = state.row;
+      var srv = state.pdfsSrv && state.pdfsSrv.row === row ? state.pdfsSrv.list : list.slice();
+      renderPdfs(list.filter(function (u, i) { return i !== pdfIndex - 1; }));
+      toast('لیست قیمت ' + pdfIndex + ' حذف شد');
+      var chain = (state.pdfChain || Promise.resolve()).then(function () {
+        var cur = state.pdfsSrv && state.pdfsSrv.row === row ? state.pdfsSrv.list : srv;
+        var idx = url ? cur.filter(Boolean).indexOf(url) + 1 : pdfIndex;
+        if (idx <= 0) return;
+        return runGas('removeInquiryPdf', { salesperson: sp, row: row, pdfIndex: idx }).then(function (res) {
+          if (res && res.pdfs) state.pdfsSrv = { row: row, list: res.pdfs.slice() };
         });
+      }).then(function () { loadInbox(true); }, function (err) {
+        toast('حذف لیست قیمت در شیت انجام نشد: ' + ((err && err.message) || ''), true);
+        if (state.row === row && state.pdfsSrv && state.pdfsSrv.row === row) renderPdfs(state.pdfsSrv.list);
+        else if (state.row === row) renderPdfs(srv);
+        loadInbox(true);
+      });
+      state.pdfChain = chain;
+      bgTrack(chain);
     }
 
     function reopenCurrentCard() {
@@ -7116,11 +7477,13 @@
       showScreen('screen-prices');
       loadPriceUpdate();
       window.__ticketReporter = 'خانم عزیزی';
+      fdPollBadge(); setInterval(fdPollBadge, 120000);
     } else {
       loadInbox(true);
       startNoticeWatch();
       loadPriceUpdate(true);
       window.__ticketReporter = 'مهندس مزروعی';
+      fdPollBadge(); setInterval(fdPollBadge, 120000);
     }
   </script>
   <script>window.__FAST_LAYER__={};</script>
@@ -7412,6 +7775,18 @@
   #tb-layer .tb-st.done { background: #dcfce7; color: #166534; }
   #tb-layer .tb-muted { color: #64748b; font-size: 13px; }
   #tb-form, #tb-list { display: none; }
+  #tb-layer .tb-shot {
+    margin-top: 14px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px;
+    padding: 10px; text-align: center;
+  }
+  #tb-layer .tb-shot img {
+    display: none; max-width: 100%; max-height: 220px; margin: 8px auto 0;
+    border: 1px solid #e2e8f0; border-radius: 10px;
+  }
+  #tb-layer .tb-shot.has img { display: block; }
+  #tb-layer .tb-shot.off img { opacity: .3; }
+  #tb-layer .tb-shot label { display: inline; margin: 0; font-weight: 700; cursor: pointer; }
+  #tb-layer .tb-shot input[type=checkbox] { width: auto; margin: 0; margin-inline-end: 6px; vertical-align: middle; }
   #tb-form.on, #tb-list.on { display: block; }
 </style>
 <button id="tb-fab" type="button" onclick="ticketBoxOpenForm()">تیکت</button>
@@ -7423,6 +7798,11 @@
       <input id="tb-subject" type="text" maxlength="120" placeholder="موضوع مشکل">
       <label for="tb-body">شرح مشکل</label>
       <textarea id="tb-body" maxlength="2000" placeholder="شرح مشکل را بنویسید"></textarea>
+      <div class="tb-shot" id="tb-shot">
+        <label><input id="tb-shot-on" type="checkbox" checked onchange="ticketBoxShotToggle()">پیوست تصویر همین صفحه</label>
+        <div class="tb-muted" id="tb-shot-msg" style="margin-top:6px"></div>
+        <img id="tb-shot-img" alt="تصویر صفحه">
+      </div>
       <div class="tb-err" id="tb-err"></div>
       <button class="tb-btn tb-main" id="tb-send" type="button" onclick="ticketBoxSend()">ارسال تیکت</button>
       <button class="tb-btn tb-ghost" type="button" onclick="ticketBoxClose()">بستن</button>
@@ -7444,17 +7824,122 @@
     window.__ticketReporter = String(name || '').trim();
   };
   function ticketBoxEl(id) { return document.getElementById(id); }
+
+  // ---- اسکرین‌شات صفحه (1405/09/07): با زدن «تیکت» از صفحهٔ زیر فرم عکس گرفته و همراه تیکت فرستاده می‌شود ----
+  var TB_H2C_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  var tbShot = { seq: 0, data: '', page: '', promise: null };
+  function ticketBoxLoadH2c() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (window.__tbH2cLoading) return window.__tbH2cLoading;
+    window.__tbH2cLoading = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = TB_H2C_URL;
+      sc.onload = function () { window.html2canvas ? resolve(window.html2canvas) : reject(new Error('h2c')); };
+      sc.onerror = function () { window.__tbH2cLoading = null; reject(new Error('h2c load')); };
+      document.head.appendChild(sc);
+    });
+    return window.__tbH2cLoading;
+  }
+  function ticketBoxVisible(el) {
+    if (!el || el.closest('#tb-layer')) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom <= 0 || r.top >= window.innerHeight) return false;
+    var cs = window.getComputedStyle(el);
+    return cs.visibility !== 'hidden' && cs.display !== 'none';
+  }
+  // نام صفحهٔ فعلی: اولین عنوان دیدنی + عنوان سند (برای اینکه ایجنت بداند تیکت مال کدام صفحه است)
+  function ticketBoxPageLabel() {
+    var parts = [];
+    var heads = document.querySelectorAll('h1, h2, h3, .title, [class*="title"]');
+    for (var i = 0; i < heads.length && parts.length < 2; i++) {
+      if (!ticketBoxVisible(heads[i])) continue;
+      var t = String(heads[i].innerText || heads[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t && t.length <= 80 && parts.indexOf(t) < 0) parts.push(t);
+    }
+    var title = String(document.title || '').trim();
+    if (title && parts.indexOf(title) < 0) parts.unshift(title);
+    return parts.join(' / ');
+  }
+  // فقط همان بخشی که کاربر روی صفحه می‌بیند؛ JPEG روی زمینهٔ سفید (بدون شفافیت)
+  function ticketBoxCapture(sx, sy) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    return ticketBoxLoadH2c().then(function (h2c) {
+      return h2c(document.body, {
+        x: sx, y: sy, width: vw, height: vh, windowWidth: document.documentElement.clientWidth || vw,
+        scrollX: sx, scrollY: sy,
+        scale: Math.min(window.devicePixelRatio || 1, 1.5),
+        backgroundColor: '#ffffff', useCORS: true, logging: false,
+        ignoreElements: function (el) { return el.id === 'tb-layer' || el.id === 'tb-fab'; }
+      });
+    }).then(function (cv) {
+      var maxW = 1100, w = cv.width, h = cv.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      var out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      var ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(cv, 0, 0, w, h);
+      return out.toDataURL('image/jpeg', 0.72);
+    });
+  }
+  function ticketBoxShotUi(msg, data) {
+    var box = ticketBoxEl('tb-shot');
+    ticketBoxEl('tb-shot-msg').textContent = msg || '';
+    var img = ticketBoxEl('tb-shot-img');
+    if (data) { img.src = data; box.classList.add('has'); }
+    else { img.removeAttribute('src'); box.classList.remove('has'); }
+  }
+  function ticketBoxShotToggle() {
+    ticketBoxEl('tb-shot').classList.toggle('off', !ticketBoxEl('tb-shot-on').checked);
+  }
+  function ticketBoxStartShot() {
+    var my = ++tbShot.seq;
+    var sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
+    tbShot.data = '';
+    tbShot.page = ticketBoxPageLabel();
+    ticketBoxEl('tb-shot-on').checked = true;
+    ticketBoxShotToggle();
+    ticketBoxShotUi('در حال گرفتن تصویر صفحه…', '');
+    var timeout = new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, 20000); });
+    tbShot.promise = Promise.race([ticketBoxCapture(sx, sy), timeout]).then(function (data) {
+      if (my !== tbShot.seq) return '';
+      tbShot.data = data;
+      ticketBoxShotUi(tbShot.page ? 'صفحه: ' + tbShot.page : 'تصویر صفحه آماده است', data);
+      return data;
+    }).catch(function () {
+      if (my !== tbShot.seq) return '';
+      ticketBoxShotUi('تصویر صفحه گرفته نشد؛ تیکت بدون تصویر فرستاده می‌شود', '');
+      return '';
+    });
+  }
+  // اگر تصویر هنوز آماده نیست، حداکثر چند ثانیه منتظر می‌ماند
+  function ticketBoxShotPayload() {
+    if (!ticketBoxEl('tb-shot-on').checked) return Promise.resolve(null);
+    var page = tbShot.page;
+    var wait = new Promise(function (resolve) { setTimeout(function () { resolve(''); }, 8000); });
+    return Promise.race([tbShot.promise || Promise.resolve(''), wait]).then(function (data) {
+      data = data || tbShot.data;
+      return data ? { data: data, page: page } : (page ? { data: '', page: page } : null);
+    });
+  }
+
   function ticketBoxOpenForm() {
+    var fromPage = !ticketBoxEl('tb-layer').classList.contains('on');
     ticketBoxEl('tb-err').textContent = '';
     ticketBoxEl('tb-subject').value = '';
     ticketBoxEl('tb-body').value = '';
     ticketBoxEl('tb-send').disabled = false;
+    // عکس قبل از هر تغییر اسکرول؛ لایهٔ تیکت در عکس نادیده گرفته می‌شود
+    ticketBoxStartShot();
     ticketBoxEl('tb-layer').classList.add('on');
     ticketBoxEl('tb-form').classList.add('on');
     ticketBoxEl('tb-list').classList.remove('on');
-    window.scrollTo(0, 0);
+    ticketBoxEl('tb-layer').scrollTop = 0;
+    if (!fromPage) window.scrollTo(0, 0);
   }
   function ticketBoxClose() {
+    tbShot.seq++; tbShot.data = ''; tbShot.promise = null;
+    ticketBoxShotUi('', '');
     ticketBoxEl('tb-layer').classList.remove('on');
     ticketBoxEl('tb-form').classList.remove('on');
     ticketBoxEl('tb-list').classList.remove('on');
@@ -7485,7 +7970,7 @@
     ticketBoxEl('tb-layer').classList.add('on');
     ticketBoxEl('tb-form').classList.remove('on');
     ticketBoxEl('tb-list').classList.add('on');
-    window.scrollTo(0, 0);
+    ticketBoxEl('tb-layer').scrollTop = 0;
   }
   function ticketBoxSend() {
     var subject = ticketBoxEl('tb-subject').value.trim();
@@ -7502,6 +7987,11 @@
       return;
     }
     btn.disabled = true;
+    ticketBoxShotPayload().then(function (shot) { ticketBoxSendWith(subject, detail, shot); });
+  }
+  function ticketBoxSendWith(subject, detail, shot) {
+    var err = ticketBoxEl('tb-err');
+    var btn = ticketBoxEl('tb-send');
     var payload = { subject: subject, detail: detail, reporter: window.__ticketReporter || '' };
     function showFromSheet() {
       google.script.run
@@ -7513,7 +8003,7 @@
       google.script.run
         .withSuccessHandler(function () {})
         .withFailureHandler(function () {})
-        .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '');
+        .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
     }
     if (window.FastLayer) {
       window.FastLayer.submitTicket(payload)
@@ -7539,7 +8029,7 @@
               err.textContent = e && e.message ? e.message : 'ارتباط برقرار نشد';
               btn.disabled = false;
             })
-            .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '');
+            .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
         });
       return;
     }
@@ -7556,7 +8046,7 @@
         err.textContent = e && e.message ? e.message : 'ارتباط برقرار نشد';
         btn.disabled = false;
       })
-      .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '');
+      .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
   }
 </script>
 
