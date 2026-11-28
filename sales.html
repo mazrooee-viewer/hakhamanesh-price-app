@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261127234500">
+  <meta name="x-build" content="20261128150038">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","getPriceForecast","applyPriceForecast","revertPriceForecast","getUsdRates","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261127234500" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261128150038" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2660,6 +2660,18 @@
   #tb-layer .tb-st.done { background: #dcfce7; color: #166534; }
   #tb-layer .tb-muted { color: #64748b; font-size: 13px; }
   #tb-form, #tb-list { display: none; }
+  #tb-layer .tb-shot {
+    margin-top: 14px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px;
+    padding: 10px; text-align: center;
+  }
+  #tb-layer .tb-shot img {
+    display: none; max-width: 100%; max-height: 220px; margin: 8px auto 0;
+    border: 1px solid #e2e8f0; border-radius: 10px;
+  }
+  #tb-layer .tb-shot.has img { display: block; }
+  #tb-layer .tb-shot.off img { opacity: .3; }
+  #tb-layer .tb-shot label { display: inline; margin: 0; font-weight: 700; cursor: pointer; }
+  #tb-layer .tb-shot input[type=checkbox] { width: auto; margin: 0; margin-inline-end: 6px; vertical-align: middle; }
   #tb-form.on, #tb-list.on { display: block; }
 </style>
 <button id="tb-fab" type="button" onclick="ticketBoxOpenForm()">تیکت</button>
@@ -2671,6 +2683,11 @@
       <input id="tb-subject" type="text" maxlength="120" placeholder="موضوع مشکل">
       <label for="tb-body">شرح مشکل</label>
       <textarea id="tb-body" maxlength="2000" placeholder="شرح مشکل را بنویسید"></textarea>
+      <div class="tb-shot" id="tb-shot">
+        <label><input id="tb-shot-on" type="checkbox" checked onchange="ticketBoxShotToggle()">پیوست تصویر همین صفحه</label>
+        <div class="tb-muted" id="tb-shot-msg" style="margin-top:6px"></div>
+        <img id="tb-shot-img" alt="تصویر صفحه">
+      </div>
       <div class="tb-err" id="tb-err"></div>
       <button class="tb-btn tb-main" id="tb-send" type="button" onclick="ticketBoxSend()">ارسال تیکت</button>
       <button class="tb-btn tb-ghost" type="button" onclick="ticketBoxClose()">بستن</button>
@@ -2692,17 +2709,122 @@
     window.__ticketReporter = String(name || '').trim();
   };
   function ticketBoxEl(id) { return document.getElementById(id); }
+
+  // ---- اسکرین‌شات صفحه (1405/09/07): با زدن «تیکت» از صفحهٔ زیر فرم عکس گرفته و همراه تیکت فرستاده می‌شود ----
+  var TB_H2C_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+  var tbShot = { seq: 0, data: '', page: '', promise: null };
+  function ticketBoxLoadH2c() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (window.__tbH2cLoading) return window.__tbH2cLoading;
+    window.__tbH2cLoading = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = TB_H2C_URL;
+      sc.onload = function () { window.html2canvas ? resolve(window.html2canvas) : reject(new Error('h2c')); };
+      sc.onerror = function () { window.__tbH2cLoading = null; reject(new Error('h2c load')); };
+      document.head.appendChild(sc);
+    });
+    return window.__tbH2cLoading;
+  }
+  function ticketBoxVisible(el) {
+    if (!el || el.closest('#tb-layer')) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom <= 0 || r.top >= window.innerHeight) return false;
+    var cs = window.getComputedStyle(el);
+    return cs.visibility !== 'hidden' && cs.display !== 'none';
+  }
+  // نام صفحهٔ فعلی: اولین عنوان دیدنی + عنوان سند (برای اینکه ایجنت بداند تیکت مال کدام صفحه است)
+  function ticketBoxPageLabel() {
+    var parts = [];
+    var heads = document.querySelectorAll('h1, h2, h3, .title, [class*="title"]');
+    for (var i = 0; i < heads.length && parts.length < 2; i++) {
+      if (!ticketBoxVisible(heads[i])) continue;
+      var t = String(heads[i].innerText || heads[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t && t.length <= 80 && parts.indexOf(t) < 0) parts.push(t);
+    }
+    var title = String(document.title || '').trim();
+    if (title && parts.indexOf(title) < 0) parts.unshift(title);
+    return parts.join(' / ');
+  }
+  // فقط همان بخشی که کاربر روی صفحه می‌بیند؛ JPEG روی زمینهٔ سفید (بدون شفافیت)
+  function ticketBoxCapture(sx, sy) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    return ticketBoxLoadH2c().then(function (h2c) {
+      return h2c(document.body, {
+        x: sx, y: sy, width: vw, height: vh, windowWidth: document.documentElement.clientWidth || vw,
+        scrollX: sx, scrollY: sy,
+        scale: Math.min(window.devicePixelRatio || 1, 1.5),
+        backgroundColor: '#ffffff', useCORS: true, logging: false,
+        ignoreElements: function (el) { return el.id === 'tb-layer' || el.id === 'tb-fab'; }
+      });
+    }).then(function (cv) {
+      var maxW = 1100, w = cv.width, h = cv.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      var out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      var ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(cv, 0, 0, w, h);
+      return out.toDataURL('image/jpeg', 0.72);
+    });
+  }
+  function ticketBoxShotUi(msg, data) {
+    var box = ticketBoxEl('tb-shot');
+    ticketBoxEl('tb-shot-msg').textContent = msg || '';
+    var img = ticketBoxEl('tb-shot-img');
+    if (data) { img.src = data; box.classList.add('has'); }
+    else { img.removeAttribute('src'); box.classList.remove('has'); }
+  }
+  function ticketBoxShotToggle() {
+    ticketBoxEl('tb-shot').classList.toggle('off', !ticketBoxEl('tb-shot-on').checked);
+  }
+  function ticketBoxStartShot() {
+    var my = ++tbShot.seq;
+    var sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
+    tbShot.data = '';
+    tbShot.page = ticketBoxPageLabel();
+    ticketBoxEl('tb-shot-on').checked = true;
+    ticketBoxShotToggle();
+    ticketBoxShotUi('در حال گرفتن تصویر صفحه…', '');
+    var timeout = new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, 20000); });
+    tbShot.promise = Promise.race([ticketBoxCapture(sx, sy), timeout]).then(function (data) {
+      if (my !== tbShot.seq) return '';
+      tbShot.data = data;
+      ticketBoxShotUi(tbShot.page ? 'صفحه: ' + tbShot.page : 'تصویر صفحه آماده است', data);
+      return data;
+    }).catch(function () {
+      if (my !== tbShot.seq) return '';
+      ticketBoxShotUi('تصویر صفحه گرفته نشد؛ تیکت بدون تصویر فرستاده می‌شود', '');
+      return '';
+    });
+  }
+  // اگر تصویر هنوز آماده نیست، حداکثر چند ثانیه منتظر می‌ماند
+  function ticketBoxShotPayload() {
+    if (!ticketBoxEl('tb-shot-on').checked) return Promise.resolve(null);
+    var page = tbShot.page;
+    var wait = new Promise(function (resolve) { setTimeout(function () { resolve(''); }, 8000); });
+    return Promise.race([tbShot.promise || Promise.resolve(''), wait]).then(function (data) {
+      data = data || tbShot.data;
+      return data ? { data: data, page: page } : (page ? { data: '', page: page } : null);
+    });
+  }
+
   function ticketBoxOpenForm() {
+    var fromPage = !ticketBoxEl('tb-layer').classList.contains('on');
     ticketBoxEl('tb-err').textContent = '';
     ticketBoxEl('tb-subject').value = '';
     ticketBoxEl('tb-body').value = '';
     ticketBoxEl('tb-send').disabled = false;
+    // عکس قبل از هر تغییر اسکرول؛ لایهٔ تیکت در عکس نادیده گرفته می‌شود
+    ticketBoxStartShot();
     ticketBoxEl('tb-layer').classList.add('on');
     ticketBoxEl('tb-form').classList.add('on');
     ticketBoxEl('tb-list').classList.remove('on');
-    window.scrollTo(0, 0);
+    ticketBoxEl('tb-layer').scrollTop = 0;
+    if (!fromPage) window.scrollTo(0, 0);
   }
   function ticketBoxClose() {
+    tbShot.seq++; tbShot.data = ''; tbShot.promise = null;
+    ticketBoxShotUi('', '');
     ticketBoxEl('tb-layer').classList.remove('on');
     ticketBoxEl('tb-form').classList.remove('on');
     ticketBoxEl('tb-list').classList.remove('on');
@@ -2733,7 +2855,7 @@
     ticketBoxEl('tb-layer').classList.add('on');
     ticketBoxEl('tb-form').classList.remove('on');
     ticketBoxEl('tb-list').classList.add('on');
-    window.scrollTo(0, 0);
+    ticketBoxEl('tb-layer').scrollTop = 0;
   }
   function ticketBoxSend() {
     var subject = ticketBoxEl('tb-subject').value.trim();
@@ -2750,6 +2872,11 @@
       return;
     }
     btn.disabled = true;
+    ticketBoxShotPayload().then(function (shot) { ticketBoxSendWith(subject, detail, shot); });
+  }
+  function ticketBoxSendWith(subject, detail, shot) {
+    var err = ticketBoxEl('tb-err');
+    var btn = ticketBoxEl('tb-send');
     var payload = { subject: subject, detail: detail, reporter: window.__ticketReporter || '' };
     function showFromSheet() {
       google.script.run
@@ -2761,7 +2888,7 @@
       google.script.run
         .withSuccessHandler(function () {})
         .withFailureHandler(function () {})
-        .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '');
+        .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
     }
     if (window.FastLayer) {
       window.FastLayer.submitTicket(payload)
@@ -2787,7 +2914,7 @@
               err.textContent = e && e.message ? e.message : 'ارتباط برقرار نشد';
               btn.disabled = false;
             })
-            .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '');
+            .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
         });
       return;
     }
@@ -2804,7 +2931,7 @@
         err.textContent = e && e.message ? e.message : 'ارتباط برقرار نشد';
         btn.disabled = false;
       })
-      .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '');
+      .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
   }
 </script>
 
