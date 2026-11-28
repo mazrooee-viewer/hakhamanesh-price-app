@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261128151046">
+  <meta name="x-build" content="20261128205640">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261128151046" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261128205640" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -410,6 +410,22 @@
     .age-warn { background: #fdba74; color: #7c2d12; }
     .age-old { background: #fecaca; color: #7f1d1d; }
     .age-forecast { background: #7c3aed; color: #fff; }
+    .age-manual { background: #2563eb; color: #fff; }
+    /* قیمت دستی (1405/09/08): تپ روی قیمت فرم → باکس قیمت دستی */
+    #form-fields input.price[readonly] { cursor: pointer; }
+    .calc-row input.price.price-manual, .calc-row input.price[readonly].price-manual { background: #dbeafe; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 0 0 1px #93c5fd; }
+    #mp-layer { display: none; position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, .45); align-items: center; justify-content: center; padding: 16px; }
+    #mp-layer.on { display: flex; }
+    #mp-layer .mp-box { width: 100%; max-width: 360px; background: #fff; border-radius: 18px; padding: 18px 16px; text-align: center; box-shadow: 0 20px 40px rgba(15, 23, 42, .25); }
+    #mp-layer h3 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+    #mp-layer .mp-sub { color: #64748b; font-size: 12.5px; margin: 2px 0; }
+    #mp-layer input { width: 100%; box-sizing: border-box; margin-top: 12px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-family: inherit; font-size: 18px; text-align: center; direction: ltr; font-variant-numeric: tabular-nums; }
+    #mp-layer .mp-err { color: #dc2626; font-size: 12.5px; min-height: 18px; margin-top: 6px; }
+    #mp-layer .mp-btns { display: flex; gap: 8px; margin-top: 8px; }
+    #mp-layer .mp-btns button { flex: 1; border: 0; border-radius: 12px; padding: 11px 6px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+    #mp-layer .mp-save { background: #2563eb; color: #fff; }
+    #mp-layer .mp-del { background: #fee2e2; color: #b91c1c; }
+    #mp-layer .mp-cancel { background: #f1f5f9; color: #0f172a; }
     .age-hint { display: block; font-size: 10px; font-weight: 700; color: #6d28d9; margin-top: 1px; white-space: nowrap; }
     .age-none { background: #e2e8f0; color: #64748b; }
     .age .age-usd { display: block; font-size: 9px; line-height: 1.3; direction: ltr; unicode-bidi: isolate; opacity: .92; }
@@ -2826,6 +2842,8 @@
     function applyLocalCalc() {
       var payload = collectPayload();
       var prices = dropNeverPriced(computeLocalPrices(payload.values));
+      state.tablePrices = Object.assign({}, prices);
+      prices = overlayManualPrices(prices);
       state.lastPrices = prices;
       applyCalcState({ prices: prices, totals: computeLocalTotals(prices, payload.profitPct) });
       applyPriceHighlight(payload.values);
@@ -6144,6 +6162,8 @@
       state.customNew = !!data.customNew;
       // کلید «قیمت دستی» فرم شیت (FormManualPrice.js): کارت تازه قیمت دستی کارت قبلی را در شیت پاک می‌کند
       state.manualCardKey = state.customNew ? 'custom|' + Date.now() : String(state.salesperson || '') + '|' + String(state.row || '');
+      state.manualPrices = {};
+      closeManualPrice();
       var destWrap = document.getElementById('custom-dest-wrap');
       if (destWrap) destWrap.style.display = state.customNew ? '' : 'none';
       if (state.customNew) fillCustomDest();
@@ -6436,6 +6456,104 @@
       return r == null ? el.value : r;
     }
 
+    // ---- قیمت دستی (1405/09/08): تپ روی قیمت هر ردیف فرم محاسبه → باکس پیشنهاد قیمت دستی ----
+    // عدد در جمع همین فرم می‌نشیند و با «به‌روز کردن مبالغ» / «صدور» در ستون «قیمت دستی» فرم شیت نوشته می‌شود (FormManualPrice.js).
+    function manualPriceOf(key) {
+      var m = state.manualPrices || {};
+      var v = m[key];
+      return v == null || v === '' ? null : Number(v);
+    }
+    function overlayManualPrices(prices) {
+      Object.keys(state.manualPrices || {}).forEach(function (k) {
+        var v = manualPriceOf(k);
+        if (v != null && isFinite(v)) prices[k] = v ? fmtPrice(v) : '0';
+      });
+      return prices;
+    }
+    function manualDigits(v) {
+      return String(v == null ? '' : v)
+        .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+        .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+        .replace(/[^0-9]/g, '');
+    }
+    function manualFieldHeader(key) {
+      var f = ((state.bootstrap || {}).fields || []).filter(function (x) { return x.key === key; })[0];
+      return f ? f.header : key;
+    }
+    function ensureManualLayer() {
+      var el = document.getElementById('mp-layer');
+      if (el) return el;
+      el = document.createElement('div');
+      el.id = 'mp-layer';
+      el.setAttribute('dir', 'rtl');
+      el.innerHTML = '<div class="mp-box" role="dialog" aria-modal="true">' +
+        '<h3 id="mp-title">قیمت دستی</h3>' +
+        '<div class="mp-sub" id="mp-table"></div>' +
+        '<div class="mp-sub" id="mp-cur"></div>' +
+        '<input id="mp-input" type="text" inputmode="numeric" autocomplete="off" placeholder="قیمت به تومان">' +
+        '<div class="mp-err" id="mp-err"></div>' +
+        '<div class="mp-btns"><button type="button" class="mp-save" id="mp-save">ثبت قیمت دستی</button></div>' +
+        '<div class="mp-btns"><button type="button" class="mp-del" id="mp-del">حذف قیمت دستی</button>' +
+        '<button type="button" class="mp-cancel" id="mp-cancel">انصراف</button></div>' +
+        '</div>';
+      document.body.appendChild(el);
+      el.addEventListener('click', function (ev) { if (ev.target === el) closeManualPrice(); });
+      document.getElementById('mp-cancel').onclick = closeManualPrice;
+      document.getElementById('mp-save').onclick = function () { saveManualPrice(false); };
+      document.getElementById('mp-del').onclick = function () { saveManualPrice(true); };
+      var inp = document.getElementById('mp-input');
+      inp.addEventListener('input', function () {
+        var d = manualDigits(inp.value);
+        inp.value = d ? Number(d).toLocaleString('en-US') : '';
+      });
+      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') saveManualPrice(false); });
+      return el;
+    }
+    function openManualPrice(key) {
+      if (state.formMode === 'package') { toast('قیمت دستی فقط در فرم استعلام است', true); return; }
+      var layer = ensureManualLayer();
+      state.manualKey = key;
+      var cur = manualPriceOf(key);
+      var table = state.tablePrices ? state.tablePrices[key] : null;
+      document.getElementById('mp-title').textContent = 'قیمت دستی — ' + manualFieldHeader(key);
+      document.getElementById('mp-table').textContent = 'قیمت جدول: ' + (table ? table + ' تومان' : '—');
+      document.getElementById('mp-cur').textContent = cur != null ? 'قیمت دستی فعلی: ' + (cur ? fmtPrice(cur) : '0') + ' تومان' : '';
+      document.getElementById('mp-err').textContent = '';
+      document.getElementById('mp-del').style.display = cur != null ? '' : 'none';
+      var inp = document.getElementById('mp-input');
+      inp.value = cur != null ? (cur ? fmtPrice(cur) : '0') : '';
+      layer.classList.add('on');
+      setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 30);
+    }
+    function closeManualPrice() {
+      var layer = document.getElementById('mp-layer');
+      if (layer) layer.classList.remove('on');
+      state.manualKey = '';
+    }
+    function saveManualPrice(remove) {
+      var key = state.manualKey;
+      if (!key) return closeManualPrice();
+      var m = state.manualPrices = state.manualPrices || {};
+      if (remove) {
+        m[key] = null; // null = پاک شدن از ستون «قیمت دستی» شیت در محاسبه/صدور بعدی
+      } else {
+        var d = manualDigits(document.getElementById('mp-input').value);
+        if (!d) { document.getElementById('mp-err').textContent = 'قیمت را بنویسید'; return; }
+        m[key] = Number(d);
+      }
+      closeManualPrice();
+      var hasEngine = !!(state.engine || (state.bootstrap && state.bootstrap.packages));
+      if (hasEngine) {
+        try { applyLocalCalc(); toast(remove ? 'قیمت دستی حذف شد' : 'قیمت دستی ثبت شد؛ با صدور روی فرم شیت می‌نشیند'); return; } catch (e) {}
+      }
+      refreshTotals();
+    }
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('#form-fields input.price') : null;
+      if (!el || !el.id || el.id.indexOf('p-') !== 0) return;
+      openManualPrice(el.id.slice(2));
+    });
+
     function setTotals(t) {
       setPriceCell(document.getElementById('total'), t.total);
       if (t.profitPct) document.getElementById('profitPct').value = t.profitPct;
@@ -6455,7 +6573,9 @@
         var na = state.priceNA && state.priceNA[f.key];
         var usd = null;
         var fcast = state.priceForecast && state.priceForecast[f.key];
+        var manualV = manualPriceOf(f.key);
         if (na) info = { cls: 'age-old', text: 'ناموجود', title: PU_NA_TEXT + ' · ثبت ' + na + ' — برند دیگری انتخاب کنید' };
+        else if (manualV != null) { info = { cls: 'age-manual', text: 'دستی', title: 'قیمت دستی مدیر (جای قیمت جدول) — برای تغییر روی قیمت بزنید' }; fcast = null; }
         else if (fcast && fcast.active) info = { cls: 'age-forecast', text: fcast.s === 'منقضی' ? 'پیش‌بینی منقضی' : 'پیش‌بینی',
           title: 'قیمت پیش‌بینی (تأیید ' + (fcast.d || '') + ')؛ قیمت واقعی قبلی ' + (fcast.real ? formatShortPathPrice(fcast.real) : 'نداشت') + ' · تاریخ قیمت واقعی ' + (dates[f.key] || '—') };
         else if (dates[f.key]) usd = usdChangeInfo(dates[f.key]);
@@ -6500,6 +6620,7 @@
         // قلم ناموجود: مبلغ واقعی در data-raw می‌ماند (جمع دست نمی‌خورد) ولی مدیر به‌جای قیمت همین عبارت را می‌بیند
         var na = state.priceNA && state.priceNA[f.key];
         if (el.classList) el.classList.toggle('price-na', !!na);
+        if (el.classList) el.classList.toggle('price-manual', manualPriceOf(f.key) != null && !na);
         if (na) { el.value = PU_NA_TEXT; el.title = PU_NA_TEXT + ' (ثبت ' + na + ')'; }
         else if (el.title) el.title = '';
       });
@@ -6507,6 +6628,8 @@
     }
 
     function applyCalcState(res) {
+      // پاسخ سرور (پیش‌نمایش/صدور) قیمت‌های دستی ستون E فرم شیت را برمی‌گرداند؛ همان منبع حقیقت است
+      if (res && res.manual && typeof res.manual === 'object') state.manualPrices = Object.assign({}, res.manual);
       setTotals((res && res.totals) || {});
       setPrices((res && res.prices) || {});
     }
@@ -6683,6 +6806,8 @@
         note: document.getElementById('manager-note').value,
         values: values,
         manualCardKey: state.manualCardKey || '',
+        // قیمت دستی تپ‌شده روی قیمت‌ها: { کلید: عدد | null (= پاک شود) } → ستون «قیمت دستی» فرم شیت
+        manualPrices: state.manualPrices || {},
         // روزشمار ستون F فرم شیت همان نشان سن قیمت این فرم است
         priceAge: { dates: state.priceDates || {}, na: state.priceNA || {} }
       };
