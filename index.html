@@ -362,7 +362,7 @@
     .calc-legend .swatch.changed { background: #fff2cc; }
     .calc-head, .calc-row {
       display: grid;
-      grid-template-columns: 0.987fr 1.49fr 0.91fr;
+      grid-template-columns: 1.13fr 1.35fr 0.91fr;
       gap: 2px;
       align-items: center;
       padding: 3px 4px;
@@ -589,7 +589,7 @@
     .sp-swap-cur b { color: var(--navy); unicode-bidi: plaintext; }
     .sp-swap-row2 { display: flex; gap: 6px; }
     .sp-swap-row2 select, .sp-swap-row2 input, .sp-swap-name { font-family: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; background: #f8fafc; min-width: 0; }
-    .sp-swap-row2 select { flex: 0 0 38%; }
+    .sp-swap-row2 select { flex: 0 0 38%; } .sp-swap-row2 select + select { flex: 1; }
     .sp-swap-row2 input { flex: 1; }
     .sp-swap-list { overflow-y: auto; flex: 1; min-height: 120px; border: 1px solid var(--line); border-radius: 12px; }
     .sp-swap-item { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; padding: 7px 9px; border-bottom: 1px solid var(--line); cursor: pointer; }
@@ -1155,7 +1155,7 @@
       <div class="sp-swap-cur" id="sp-swap-cur"></div>
       <div class="sp-swap-row2">
         <select id="sp-swap-cat" aria-label="جدول"></select>
-        <input id="sp-swap-q" type="search" placeholder="جستجو: برند، مدل، کلید…" autocomplete="off">
+        <select id="sp-swap-brand" aria-label="برند"></select>
       </div>
       <div class="sp-swap-list" id="sp-swap-list"><div class="empty">در حال بارگذاری...</div></div>
       <label class="sp-swap-label" for="sp-swap-name">نام کالا در مسیر کوتاه</label>
@@ -3252,7 +3252,6 @@
       document.getElementById('sp-swap-cur').innerHTML = 'ردیف ' + puFa(r.row) + ': <b>' + escapeHtml(r.name) + '</b>' +
         (r.key ? '<br>کلید فعلی: <b>' + escapeHtml(r.key) + '</b>' : '<br>این ردیف هنوز به کالایی در All وصل نیست');
       document.getElementById('sp-swap-name').value = r.name;
-      document.getElementById('sp-swap-q').value = '';
       document.getElementById('sp-swap-modal').classList.add('open');
       spSwapSelText();
       var ready = function () {
@@ -3262,6 +3261,7 @@
         var cats = ((ptState.data && ptState.data.tables) || []).map(function (t) { return t.cat; });
         sel.innerHTML = cats.map(function (c) { return '<option>' + escapeHtml(c) + '</option>'; }).join('');
         if (hit) { sel.value = hit.cat; spSwap.oldBrand = hit.brand; }
+        spSwapBrands();
         spSwapRender();
       };
       if (!ptState.data) { var cached = ptLsRead(); if (cached && cached.tables) ptState.data = cached; }
@@ -3269,12 +3269,22 @@
       ptLoad(false).then(function () { if (spSwap.r === r && document.getElementById('sp-swap-modal').classList.contains('open')) ready(); });
     }
     function spSwapClose() { document.getElementById('sp-swap-modal').classList.remove('open'); spSwap.r = null; }
+    // فیلتر برند (به‌جای جستجو؛ 1405/09/07): برندهای همان جدول، پیش‌فرض «همه برندها»
+    function spSwapBrands() {
+      var cat = document.getElementById('sp-swap-cat').value;
+      var el = document.getElementById('sp-swap-brand'), seen = {}, list = [];
+      spSwapRows().forEach(function (x) { if (x.cat === cat && !seen[x.brand]) { seen[x.brand] = true; list.push(x.brand); } });
+      el.innerHTML = '<option value="">همه برندها</option>' + list.map(function (b) {
+        return '<option value="' + escapeHtml(b) + '">' + escapeHtml(b) + (b === spSwap.oldBrand ? ' (فعلی)' : '') + '</option>';
+      }).join('');
+      el.value = '';
+    }
     function spSwapRender() {
       var cat = document.getElementById('sp-swap-cat').value;
-      var q = ptNorm(document.getElementById('sp-swap-q').value);
+      var brand = document.getElementById('sp-swap-brand').value;
       var cur = {};
       String((spSwap.r && spSwap.r.key) || '').split(' | ').forEach(function (k) { if (k.trim()) cur[k.trim()] = true; });
-      var list = spSwapRows().filter(function (x) { return x.cat === cat && !cur[x.r.k] && (!q || ptNorm(x.brand + ' ' + x.r.l + ' ' + x.r.k).indexOf(q) >= 0); });
+      var list = spSwapRows().filter(function (x) { return x.cat === cat && !cur[x.r.k] && (!brand || x.brand === brand); });
       var more = list.length > 80;
       var box = document.getElementById('sp-swap-list');
       if (!ptState.data) { box.innerHTML = '<div class="empty">در حال بارگذاری...</div>'; return; }
@@ -3284,7 +3294,7 @@
           '<input type="checkbox" tabindex="-1"' + (on ? ' checked' : '') + '>' +
           '<div><div class="k">' + escapeHtml(x.r.k) + '</div>' + (x.r.l ? '<div class="l">' + ptLabelHtml(x.r.l) + '</div>' : '') + '</div>' +
           '<div class="p">' + (x.r.p === '' ? 'بدون قیمت' : escapeHtml(formatShortPathPrice(x.r.p))) + '</div></div>';
-      }).join('') + (more ? '<div class="empty">فقط ۸۰ ردیف اول؛ جستجو را دقیق‌تر کنید</div>' : '') || '<div class="empty">کالایی پیدا نشد</div>';
+      }).join('') + (more ? '<div class="empty">فقط ۸۰ ردیف اول؛ برند را انتخاب کنید</div>' : '') || '<div class="empty">کالایی پیدا نشد</div>';
     }
     function spSwapSelText() {
       var n = spSwap.sel.length;
@@ -3339,10 +3349,13 @@
     });
     document.addEventListener('input', function (e) {
       if (!e.target) return;
-      if (e.target.id === 'sp-swap-q') { clearTimeout(spSwap.qt); spSwap.qt = setTimeout(spSwapRender, 150); }
-      else if (e.target.id === 'sp-swap-name') spSwap.nameTouched = true;
+      if (e.target.id === 'sp-swap-name') spSwap.nameTouched = true;
     });
-    document.addEventListener('change', function (e) { if (e.target && e.target.id === 'sp-swap-cat') spSwapRender(); });
+    document.addEventListener('change', function (e) {
+      if (!e.target) return;
+      if (e.target.id === 'sp-swap-cat') { spSwapBrands(); spSwapRender(); }
+      else if (e.target.id === 'sp-swap-brand') spSwapRender();
+    });
 
     // ===== پیش‌بینی قیمت (سرور: PriceForecast.js؛ مرحلهٔ ۱ فقط گزارش) =====
     var pfState = { data: null, stale: 14, cat: '', onlyChange: false, open: {}, loading: false, sel: {}, busy: false };
@@ -3832,8 +3845,7 @@
     document.addEventListener('focusin', function (e) {
       var t = e.target;
       if (!(t && t.getAttribute && t.getAttribute('data-pt-in'))) return;
-      // ویرگول برداشته و کل عدد انتخاب می‌شود تا تایپ، مبلغ قبلی را جایگزین کند (نه اینکه به ته آن اضافه شود)
-      t.value = String(t.value || '').replace(/[,،٬\s]/g, '');
+      // کل عدد انتخاب می‌شود تا تایپ، مبلغ قبلی را جایگزین کند؛ جداکنندهٔ سه‌رقمی در ویرایش هم می‌ماند (1405/09/07)
       try { t.select(); } catch (eSel) {}
     });
     document.addEventListener('focusout', function (e) {
@@ -3930,6 +3942,33 @@
       return '<span class="age ' + info.cls + '" title="' + escapeHtml(info.title) + '">' + escapeHtml(info.text) + '</span>';
     }
     function puTodayIso() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tehran' }); }
+    // ===== جداکنندهٔ سه‌رقمی در حین تایپ، برای همهٔ باکس‌های قیمت (درخواست مدیر 1405/09/07) =====
+    // باکس قیمت = input متنی غیر فقط‌خواندنی با inputmode="numeric"، کلاس price یا data-pt-in (درصد و تعداد روز نه).
+    // جای مکان‌نما با شمردن رقم‌های سمت چپ آن حفظ می‌شود؛ خواندن مقدار (puParse/parseNum) ویرگول را نادیده می‌گیرد.
+    function isPriceBox_(el) {
+      if (!el || el.tagName !== 'INPUT' || el.readOnly || el.type !== 'text') return false;
+      if (el.id === 'suspend-days' || (el.getAttribute('data-pt-pct-in') != null)) return false;
+      if (/^pt-\d+$/.test(el.id || '')) return false; // جدول سود: درصد اعشاری
+      return el.getAttribute('inputmode') === 'numeric' || el.getAttribute('data-pt-in') != null ||
+        (el.classList && el.classList.contains('price'));
+    }
+    function groupDigits_(el) {
+      var v = String(el.value || '');
+      var en = v.replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+        .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+      if (!/^[\d,،٬\s]*$/.test(en)) return; // متن غیرعددی (مثل «-» یا عبارت) دست نمی‌خورد
+      var caret = el.selectionStart == null ? v.length : el.selectionStart;
+      var before = en.slice(0, caret).replace(/\D/g, '').length;
+      var digits = en.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+      var out = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      if (out === v) return;
+      el.value = out;
+      var pos = 0, seen = 0;
+      while (pos < out.length && seen < before) { if (/\d/.test(out[pos])) seen++; pos++; }
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    }
+    document.addEventListener('input', function (e) { if (isPriceBox_(e.target)) groupDigits_(e.target); }, true);
+
     function puParse(v) {
       var s = String(v == null ? '' : v).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
         .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[,،٬\s]/g, '');
