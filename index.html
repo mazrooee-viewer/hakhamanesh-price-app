@@ -3264,7 +3264,7 @@
         spSwapBrands();
         spSwapRender();
       };
-      if (!ptState.data) { var cached = ptLsRead(); if (cached && cached.tables) ptState.data = cached; }
+      if (!ptState.data) { var cached = ptLsRead(); if (cached && cached.tables) ptState.data = ptSortMotor_(cached); }
       if (ptState.data) ready();
       ptLoad(false).then(function () { if (spSwap.r === r && document.getElementById('sp-swap-modal').classList.contains('open')) ready(); });
     }
@@ -3587,6 +3587,28 @@
         .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[‌\s]+/g, ' ').toLowerCase().trim();
     }
     function ptDirtyCount() { return Object.keys(ptState.edits).length; }
+    // ترتیب ردیف‌های هر برند موتور بر حسب ظرفیت (درخواست مدیر 1405/09/07): همهٔ ۶ نفره‌ها (گیربکس، MR، MRL، 1:1) بعد ۸ نفره و…
+    // سرور (ptBuildTables_) هم همین ترتیب را می‌فرستد؛ اینجا برای دادهٔ کش‌شدهٔ قدیمی هم اعمال می‌شود.
+    var PT_MOTOR_TYPES_ = ['گیربکس', 'MR', 'MRL', '1:1'];
+    function ptSortMotor_(d) {
+      ((d && d.tables) || []).forEach(function (t) {
+        if (String(t.cat || '').indexOf('موتور') !== 0 || t.group === 'type') return;
+        t.brands.forEach(function (b) {
+          var key = function (r, i) {
+            var l = String(r.l || ''), m = l.replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }).match(/(\d+(?:\.\d+)?)\s*نفر/);
+            var parts = l.split(' · ').map(function (x) { return x.replace(/\s+/g, ''); });
+            var tr = PT_MOTOR_TYPES_.length;
+            PT_MOTOR_TYPES_.forEach(function (ty, j) { if (tr === PT_MOTOR_TYPES_.length && parts.indexOf(ty) >= 0) tr = j; });
+            return [m ? Number(m[1]) : 1e9, tr, i];
+          };
+          var ks = b.rows.map(key);
+          var idx = b.rows.map(function (_, i) { return i; });
+          idx.sort(function (x, y) { var a = ks[x], z = ks[y]; return (a[0] - z[0]) || (a[1] - z[1]) || (a[2] - z[2]); });
+          b.rows = idx.map(function (i) { return b.rows[i]; });
+        });
+      });
+      return d;
+    }
     function ptCatTable(cat) { return ((ptState.data && ptState.data.tables) || []).filter(function (t) { return t.cat === cat; })[0] || null; }
 
     function openPriceTables() {
@@ -3594,7 +3616,7 @@
       showScreen('screen-tables');
       if (!ptState.data) {
         var cached = ptLsRead();
-        if (cached && cached.tables) ptState.data = cached;
+        if (cached && cached.tables) ptState.data = ptSortMotor_(cached);
       }
       if (ptState.data) ptRender();
       ptLoad(false);
@@ -3606,7 +3628,7 @@
       return runGas('getPriceTables', { fresh: !!fresh }).then(function (d) {
         ptState.loading = false;
         if (!d || !d.tables) throw new Error('پاسخ نامعتبر');
-        ptState.data = d;
+        ptState.data = ptSortMotor_(d);
         ptLsWrite(d);
         // ویرایشی که ردیفش دیگر نیست کنار می‌رود
         var live = {};
