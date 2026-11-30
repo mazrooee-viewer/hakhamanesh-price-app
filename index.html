@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261130172438">
+  <meta name="x-build" content="20261130175710">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130172438" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130175710" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -450,6 +450,14 @@
     .back { display: none !important; }
     .bg-sync { position: fixed; top: 8px; left: 8px; z-index: 96; display: none; background: rgba(15,23,42,.82); color: #fff;
       font-size: 11px; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+    /* نوار پیشرفت دریافت از شیت (1405/09/09) */
+    .load-bar { position: fixed; top: 0; right: 0; left: 0; height: 3px; z-index: 97; pointer-events: none; opacity: 0; transition: opacity .25s; }
+    .load-bar.on { opacity: 1; }
+    .load-bar i { display: block; height: 100%; width: 0; margin-right: 0; margin-left: auto; background: linear-gradient(to left, var(--gold), #f5d76e);
+      box-shadow: 0 0 6px rgba(201,162,39,.7); border-radius: 0 0 0 3px; transition: width .2s ease-out; }
+    .load-pct { position: fixed; top: 3px; left: 50%; transform: translateX(-50%); z-index: 97; display: none; background: var(--gold); color: var(--navy);
+      font-size: 10px; font-weight: 800; line-height: 1; padding: 3px 10px 4px; border-radius: 0 0 8px 8px; pointer-events: none;
+      white-space: nowrap; box-shadow: 0 2px 6px rgba(15,23,42,.25); }
     .toast {
       position: fixed; bottom: 72px; right: 16px; left: 16px;
       background: var(--navy); color: #fff; padding: 12px 14px;
@@ -2894,6 +2902,81 @@
       if (bgState.n > 0) { e.preventDefault(); e.returnValue = ''; }
     });
 
+    // ===== نوار پیشرفت «دریافت از شیت» (درخواست مدیر 1405/09/09) =====
+    // هر خواندن از شیت (runGas با get*/find*، صف کارت‌ها، باز کردن فرم) یک نوار باریک طلایی بالای صفحه + درصد کوچک نشان می‌دهد.
+    // سرور درصد واقعی نمی‌دهد؛ درصد از زمان همان خواندن در دفعات قبل (localStorage plLoadMs) تخمین زده می‌شود،
+    // تا ۹۵٪ جلو می‌رود و با رسیدن پاسخ ۱۰۰٪ می‌شود. پرس‌وجوهای دوره‌ای پس‌زمینه نوار نمی‌گیرند.
+    var LOAD_SILENT_ = { getNotifyStatus: 1, getPendingAppNotices: 1, getPriceFinderBadge: 1 };
+    var loadState = { jobs: {}, seq: 0, shown: 0, timer: null, hideT: null, est: null };
+    function loadEstMap_() {
+      if (!loadState.est) {
+        try { loadState.est = JSON.parse(localStorage.getItem('plLoadMs') || '{}') || {}; } catch (e) { loadState.est = {}; }
+      }
+      return loadState.est;
+    }
+    function loadEst_(key) { var v = Number(loadEstMap_()[key]); return v > 0 ? v : 2500; }
+    function loadSaveEst_(key, ms) {
+      var m = loadEstMap_(), old = Number(m[key]);
+      m[key] = Math.round(Math.min(60000, Math.max(300, old > 0 ? old * 0.6 + ms * 0.4 : ms)));
+      try { localStorage.setItem('plLoadMs', JSON.stringify(m)); } catch (e) {}
+    }
+    function loadFaDigits_(s) { return String(s).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+    function loadPaint_() {
+      var bar = document.getElementById('load-bar'), pct = document.getElementById('load-pct');
+      if (!bar) {
+        if (!document.body) return;
+        bar = document.createElement('div'); bar.id = 'load-bar'; bar.className = 'load-bar';
+        bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', 'دریافت از شیت');
+        bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100');
+        bar.appendChild(document.createElement('i'));
+        pct = document.createElement('div'); pct.id = 'load-pct'; pct.className = 'load-pct'; pct.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar); document.body.appendChild(pct);
+      }
+      var ids = Object.keys(loadState.jobs), now = Date.now();
+      if (!ids.length) {
+        if (loadState.timer) { clearInterval(loadState.timer); loadState.timer = null; }
+        if (!loadState.shown) return;
+        loadState.shown = 0;
+        bar.firstChild.style.width = '100%'; bar.setAttribute('aria-valuenow', '100');
+        pct.textContent = 'دریافت از شیت ' + loadFaDigits_(100) + '٪';
+        clearTimeout(loadState.hideT);
+        loadState.hideT = setTimeout(function () {
+          if (Object.keys(loadState.jobs).length) return;
+          bar.classList.remove('on'); pct.style.display = 'none';
+          setTimeout(function () { if (!Object.keys(loadState.jobs).length) bar.firstChild.style.width = '0'; }, 260);
+        }, 350);
+        return;
+      }
+      clearTimeout(loadState.hideT);
+      var sum = 0;
+      ids.forEach(function (id) { var j = loadState.jobs[id]; sum += 1 - Math.exp(-2 * (now - j.t0) / j.est); });
+      var p = Math.min(0.95, sum / ids.length);
+      loadState.shown = Math.max(loadState.shown, p, 0.04);
+      var n = Math.round(loadState.shown * 100);
+      bar.firstChild.style.width = n + '%'; bar.setAttribute('aria-valuenow', String(n));
+      bar.classList.add('on');
+      pct.textContent = 'دریافت از شیت ' + loadFaDigits_(n) + '٪' + (ids.length > 1 ? ' (' + loadFaDigits_(ids.length) + ')' : '');
+      pct.style.display = 'block';
+    }
+    // شروع یک خواندن؛ تابع برگشتی را با ok=true/false در پایان صدا بزن
+    function loadBegin(key) {
+      var id = ++loadState.seq, t0 = Date.now(), ended = false;
+      loadState.jobs[id] = { t0: t0, est: loadEst_(key) };
+      if (!loadState.timer) loadState.timer = setInterval(loadPaint_, 150);
+      loadPaint_();
+      return function (ok) {
+        if (ended) return; ended = true;
+        if (ok) loadSaveEst_(key, Date.now() - t0);
+        delete loadState.jobs[id];
+        loadPaint_();
+      };
+    }
+    function loadTrack(key, promise) {
+      var end = loadBegin(key);
+      promise.then(function () { end(true); }, function () { end(false); });
+      return promise;
+    }
+
     function escapeHtml(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -3273,10 +3356,11 @@
 
     function runGas(fn) {
       var args = Array.prototype.slice.call(arguments, 1);
-      return new Promise(function (resolve, reject) {
+      var p = new Promise(function (resolve, reject) {
         var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
         r[fn].apply(r, args);
       });
+      return (/^(get|find)/.test(fn) && !LOAD_SILENT_[fn]) ? loadTrack(fn, p) : p;
     }
 
     function applyInbox(cards, fromServer) {
@@ -3315,7 +3399,7 @@
     function fetchInbox() {
       var fl = window.FastLayer;
       if (!(fl && fl.pullInboxCards && fl.enabled && fl.enabled())) return runGasInbox();
-      return fl.pullInboxCards(1500).then(function (r) {
+      return loadTrack('inboxFast', fl.pullInboxCards(1500)).then(function (r) {
         state.inboxSource = 'supabase ' + r.ms + 'ms';
         if (!r.updatedAt || (Date.now() - r.updatedAt) > INBOX_MIRROR_STALE_MS) {
           runGas('getMazroueiInbox').then(function (cards) { applyInbox(cards, true); }).catch(function () {});
@@ -6116,8 +6200,10 @@
       var local = inquiryFromCard(card);
       if (local) fillInquiryForm(local);
       // ۲) تازه‌سازی در پس‌زمینه؛ فقط اگر مدیر هنوز چیزی را عوض نکرده باشد بازنویسی می‌شود
+      var loadEnd = loadBegin('getMazroueiInquiry');
       google.script.run
         .withSuccessHandler(function (data) {
+          loadEnd(true);
           if (token !== state.openToken) return;
           if (!local) { fillInquiryForm(data); return; }
           if (inquiryFingerprint(data) === inquiryFingerprint(local)) return;
@@ -6125,6 +6211,7 @@
           fillInquiryForm(data);
         })
         .withFailureHandler(function (err) {
+          loadEnd(false);
           if (token !== state.openToken) return;
           if (local) return;
           toast(err.message || 'باز کردن کارت انجام نشد', true);
@@ -8005,9 +8092,9 @@
   <div id="tb-form">
     <div class="tb-top"><h2>ارسال تیکت</h2></div>
     <div class="tb-wrap">
-      <label for="tb-subject">موضوع</label>
-      <input id="tb-subject" type="text" maxlength="120" placeholder="موضوع مشکل">
-      <label for="tb-body">شرح مشکل</label>
+      <label for="tb-subject">نام تیکت <span class="tb-muted">(پیش‌فرض؛ در صورت نیاز تغییر دهید)</span></label>
+      <input id="tb-subject" type="text" maxlength="120" placeholder="نام تیکت">
+      <label for="tb-body">شرح تیکت</label>
       <textarea id="tb-body" maxlength="2000" placeholder="شرح مشکل را بنویسید"></textarea>
       <div class="tb-shot" id="tb-shot">
         <label><input id="tb-shot-on" type="checkbox" checked onchange="ticketBoxShotToggle()">پیوست تصویر همین صفحه</label>
@@ -8035,6 +8122,35 @@
     window.__ticketReporter = String(name || '').trim();
   };
   function ticketBoxEl(id) { return document.getElementById(id); }
+  // نام پیش‌فرض تیکت (1405/09/10): هر تیکت خودش یک نام پیش‌فرض دارد (صفحه + تاریخ)؛
+  // تیکت‌دهنده فقط موظف به نوشتن شرح است و در صورت صلاحدید نام را عوض می‌کند.
+  var tbDefaultName = '';
+  function ticketBoxToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var g = {};
+      parts.forEach(function (x) { g[x.type] = x.value; });
+      var y = String(g.year || '').replace(/\D/g, '');
+      if (y && g.month && g.day) return y + '/' + g.month + '/' + g.day;
+    } catch (e) {}
+    return '';
+  }
+  function ticketBoxDefaultName() {
+    var where = '';
+    var heads = document.querySelectorAll('h1, h2, h3, .title, [class*="title"]');
+    for (var i = 0; i < heads.length && !where; i++) {
+      var h = heads[i];
+      if (h.closest && h.closest('#tb-layer')) continue;
+      if (!h.getClientRects || !h.getClientRects().length) continue;
+      var t = String(h.innerText || h.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t && t.length <= 40) where = t;
+    }
+    if (!where) where = String(document.title || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    var name = 'تیکت' + (where ? ' ' + where : '');
+    var d = ticketBoxToday();
+    if (d) name += ' — ' + d;
+    return name.slice(0, 120);
+  }
 
   // ---- اسکرین‌شات صفحه (1405/09/07): با زدن «تیکت» از صفحهٔ زیر فرم عکس گرفته و همراه تیکت فرستاده می‌شود ----
   var TB_H2C_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
@@ -8137,7 +8253,8 @@
   function ticketBoxOpenForm() {
     var fromPage = !ticketBoxEl('tb-layer').classList.contains('on');
     ticketBoxEl('tb-err').textContent = '';
-    ticketBoxEl('tb-subject').value = '';
+    tbDefaultName = ticketBoxDefaultName();
+    ticketBoxEl('tb-subject').value = tbDefaultName;
     ticketBoxEl('tb-body').value = '';
     ticketBoxEl('tb-send').disabled = false;
     // عکس قبل از هر تغییر اسکرول؛ لایهٔ تیکت در عکس نادیده گرفته می‌شود
@@ -8184,13 +8301,13 @@
     ticketBoxEl('tb-layer').scrollTop = 0;
   }
   function ticketBoxSend() {
-    var subject = ticketBoxEl('tb-subject').value.trim();
+    var subject = ticketBoxEl('tb-subject').value.trim() || tbDefaultName || ticketBoxDefaultName();
     var detail = ticketBoxEl('tb-body').value.trim();
     var err = ticketBoxEl('tb-err');
     var btn = ticketBoxEl('tb-send');
     err.textContent = '';
-    if (!subject || !detail) {
-      err.textContent = 'موضوع و شرح مشکل را بنویسید';
+    if (!detail) {
+      err.textContent = 'شرح تیکت را بنویسید';
       return;
     }
     if (!(window.__ticketReporter || '').trim()) {
