@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261130172438">
+  <meta name="x-build" content="20261130190727">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130172438" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130190727" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2679,9 +2679,9 @@
   <div id="tb-form">
     <div class="tb-top"><h2>ارسال تیکت</h2></div>
     <div class="tb-wrap">
-      <label for="tb-subject">موضوع</label>
-      <input id="tb-subject" type="text" maxlength="120" placeholder="موضوع مشکل">
-      <label for="tb-body">شرح مشکل</label>
+      <label for="tb-subject">نام تیکت <span class="tb-muted">(پیش‌فرض؛ در صورت نیاز تغییر دهید)</span></label>
+      <input id="tb-subject" type="text" maxlength="120" placeholder="نام تیکت">
+      <label for="tb-body">شرح تیکت</label>
       <textarea id="tb-body" maxlength="2000" placeholder="شرح مشکل را بنویسید"></textarea>
       <div class="tb-shot" id="tb-shot">
         <label><input id="tb-shot-on" type="checkbox" checked onchange="ticketBoxShotToggle()">پیوست تصویر همین صفحه</label>
@@ -2709,6 +2709,35 @@
     window.__ticketReporter = String(name || '').trim();
   };
   function ticketBoxEl(id) { return document.getElementById(id); }
+  // نام پیش‌فرض تیکت (1405/09/10): هر تیکت خودش یک نام پیش‌فرض دارد (صفحه + تاریخ)؛
+  // تیکت‌دهنده فقط موظف به نوشتن شرح است و در صورت صلاحدید نام را عوض می‌کند.
+  var tbDefaultName = '';
+  function ticketBoxToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var g = {};
+      parts.forEach(function (x) { g[x.type] = x.value; });
+      var y = String(g.year || '').replace(/\D/g, '');
+      if (y && g.month && g.day) return y + '/' + g.month + '/' + g.day;
+    } catch (e) {}
+    return '';
+  }
+  function ticketBoxDefaultName() {
+    var where = '';
+    var heads = document.querySelectorAll('h1, h2, h3, .title, [class*="title"]');
+    for (var i = 0; i < heads.length && !where; i++) {
+      var h = heads[i];
+      if (h.closest && h.closest('#tb-layer')) continue;
+      if (!h.getClientRects || !h.getClientRects().length) continue;
+      var t = String(h.innerText || h.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t && t.length <= 40) where = t;
+    }
+    if (!where) where = String(document.title || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    var name = 'تیکت' + (where ? ' ' + where : '');
+    var d = ticketBoxToday();
+    if (d) name += ' — ' + d;
+    return name.slice(0, 120);
+  }
 
   // ---- اسکرین‌شات صفحه (1405/09/07): با زدن «تیکت» از صفحهٔ زیر فرم عکس گرفته و همراه تیکت فرستاده می‌شود ----
   var TB_H2C_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
@@ -2811,7 +2840,8 @@
   function ticketBoxOpenForm() {
     var fromPage = !ticketBoxEl('tb-layer').classList.contains('on');
     ticketBoxEl('tb-err').textContent = '';
-    ticketBoxEl('tb-subject').value = '';
+    tbDefaultName = ticketBoxDefaultName();
+    ticketBoxEl('tb-subject').value = tbDefaultName;
     ticketBoxEl('tb-body').value = '';
     ticketBoxEl('tb-send').disabled = false;
     // عکس قبل از هر تغییر اسکرول؛ لایهٔ تیکت در عکس نادیده گرفته می‌شود
@@ -2858,13 +2888,13 @@
     ticketBoxEl('tb-layer').scrollTop = 0;
   }
   function ticketBoxSend() {
-    var subject = ticketBoxEl('tb-subject').value.trim();
+    var subject = ticketBoxEl('tb-subject').value.trim() || tbDefaultName || ticketBoxDefaultName();
     var detail = ticketBoxEl('tb-body').value.trim();
     var err = ticketBoxEl('tb-err');
     var btn = ticketBoxEl('tb-send');
     err.textContent = '';
-    if (!subject || !detail) {
-      err.textContent = 'موضوع و شرح مشکل را بنویسید';
+    if (!detail) {
+      err.textContent = 'شرح تیکت را بنویسید';
       return;
     }
     if (!(window.__ticketReporter || '').trim()) {
