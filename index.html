@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261130175710">
+  <meta name="x-build" content="20261130190715">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130175710" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130190715" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1092,6 +1092,16 @@
           <input class="price" id="profitAmount" type="text" readonly>
           <input id="profitPct" type="number" step="any" title="درصد سود">
           <div class="part">درصد سود</div>
+        </div>
+        <div class="calc-row">
+          <input class="price" id="salesCommission" type="text" readonly>
+          <input id="salesCommissionPct" type="number" step="any" placeholder="4" title="درصد پورسانت از بهای تمام شده">
+          <div class="part">پورسانت بخش فروش (٪ بهای تمام شده)</div>
+        </div>
+        <div class="calc-row">
+          <input class="price" id="netProfit" type="text" readonly>
+          <div></div>
+          <div class="part">سود خالص شرکت</div>
         </div>
         <div class="calc-row">
           <input class="price" id="costToman" type="text" readonly>
@@ -2835,6 +2845,12 @@
       var m = sum / 1e6;
       return m > 0 ? Math.round(k * Math.pow(m, p - 1) * 1000) / 10 : 0;
     }
+    var SALES_COMMISSION_DEFAULT_PCT = 4;
+    function salesCommissionPctValue() {
+      var el = document.getElementById('salesCommissionPct');
+      var raw = el ? String(el.value == null ? '' : el.value).trim() : '';
+      return raw === '' ? SALES_COMMISSION_DEFAULT_PCT : parseNum(raw);
+    }
     function computeLocalTotals(prices, profitPct) {
       var sum = 0;
       Object.keys(prices || {}).forEach(function (k) { sum += parseNum(prices[k]); });
@@ -2844,10 +2860,15 @@
       if (pctEl) pctEl.placeholder = 'خودکار ' + autoProfitPct(sum) + '٪';
       var profit = sum * pct / 100;
       var costToman = Math.round((sum + profit) / 10000) * 10000;
+      // پورسانت بخش فروش = درصد (خالی = ۴) × بهای تمام شده؛ سود خالص = سود − پورسانت (همان ردیف‌های فرم شیت)
+      var cpct = salesCommissionPctValue();
+      var commission = Math.round(costToman * cpct / 100);
       return {
         total: fmtPrice(sum),
         profitPct: profitPct,
         profitAmount: fmtPrice(profit),
+        salesCommission: fmtPrice(commission),
+        netProfit: fmtPrice(Math.round(profit) - commission),
         costToman: fmtPrice(costToman),
         costRial: fmtPrice(mround(costToman, 5000000) * 10)
       };
@@ -6407,6 +6428,12 @@
           if (state.engine) applyLocalCalc();
         };
       }
+      var cpct = document.getElementById('salesCommissionPct');
+      if (cpct) {
+        cpct.oninput = function () {
+          if (state.engine) applyLocalCalc();
+        };
+      }
     }
 
     // کشوی «مدل» وابسته به نوع موتور و برند (تصمیم مدیر 1405/08/15: بهران AC2 ندارد و فقط AC1 و VVVF دارد).
@@ -6657,6 +6684,9 @@
       setPriceCell(document.getElementById('total'), t.total);
       if (t.profitPct) document.getElementById('profitPct').value = t.profitPct;
       setPriceCell(document.getElementById('profitAmount'), t.profitAmount);
+      if (t.salesCommissionPct != null && t.salesCommissionPct !== '') document.getElementById('salesCommissionPct').value = t.salesCommissionPct;
+      setPriceCell(document.getElementById('salesCommission'), t.salesCommission);
+      setPriceCell(document.getElementById('netProfit'), t.netProfit);
       setPriceCell(document.getElementById('costToman'), t.costToman);
       setPriceCell(document.getElementById('costRial'), t.costRial);
     }
@@ -6902,6 +6932,8 @@
         packageName: (document.getElementById('inquiry-package') && document.getElementById('inquiry-package').value) || '',
         outSheet: state.outSheet,
         profitPct: document.getElementById('profitPct').value,
+        // درصد پورسانت بخش فروش → ستون C ردیف salesCommission فرم شیت (خالی = ۴)
+        salesCommissionPct: (document.getElementById('salesCommissionPct') || {}).value || '',
         note: document.getElementById('manager-note').value,
         values: values,
         manualCardKey: state.manualCardKey || '',
