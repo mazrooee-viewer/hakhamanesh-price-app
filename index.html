@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261130190715">
+  <meta name="x-build" content="20261130190913">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130190715" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130190913" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -428,6 +428,9 @@
     #mp-layer .mp-cancel { background: #f1f5f9; color: #0f172a; }
     .age-hint { display: block; font-size: 10px; font-weight: 700; color: #6d28d9; margin-top: 1px; white-space: nowrap; }
     .age-none { background: #e2e8f0; color: #64748b; }
+    /* منبع قیمت (1405/09/09): تپ روی کپسول روزشمار → برچسب کوچک زیر آن؛ تپ دوباره → پنهان */
+    .price-wrap { position: relative; }
+    .age-src { position: absolute; top: calc(100% + 1px); left: 0; z-index: 6; max-width: 150px; padding: 1px 7px; border-radius: 999px; background: #0f172a; color: #fff; font-size: 9.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; box-shadow: 0 2px 6px rgba(15, 23, 42, .18); }
     .age .age-usd { display: block; font-size: 9px; line-height: 1.3; direction: ltr; unicode-bidi: isolate; opacity: .92; }
     .usd-banner .usd-part { white-space: nowrap; }
     .usd-banner .usd-sep { opacity: .5; }
@@ -2478,10 +2481,23 @@
       var cur = state.priceForecast[field];
       if (h && !(cur && cur.active)) state.priceForecast[field] = { hint: h };
     }
+    // منبع آپدیت قیمت (PriceSource.js؛ engine.sources = { کلید All: { s، d } }): فقط وقتی منبع برای همین تاریخ قیمت
+    // (یا تازه‌تر) ثبت شده باشد؛ قیمتی که بعداً از مسیر دیگری عوض شده منبع قدیمی را نمی‌گیرد.
+    function priceSourceOf_(key, priceDate) {
+      var map = (state.engine && state.engine.sources) || {};
+      var rec = map[String(key || '').trim()];
+      if (!rec || !rec.s) return '';
+      return !priceDate || !rec.d || rec.d >= priceDate ? String(rec.s) : '';
+    }
+    function markSource_(field, key, priceDate) {
+      state.priceSources = state.priceSources || {};
+      var s = priceSourceOf_(key, priceDate);
+      if (s) state.priceSources[field] = s; else delete state.priceSources[field];
+    }
     function markFresh_(field, key) {
       markForecast_(field, key);
       var d = freshDate_(key);
-      if (d) state.priceDates[field] = d;
+      if (d) { state.priceDates[field] = d; markSource_(field, key, d); }
       var n = naDate_(key);
       if (n && puNaActive(n, d)) state.priceNA[field] = n;
     }
@@ -2509,16 +2525,16 @@
     // روزشمار همهٔ قطعات (1405/09/06): هر قلم فرم یک یا چند کلید ستون L تب All دارد؛ تاریخ = قدیمی‌ترینِ آن‌ها
     // (قیمتی که از دو قیمت ساخته می‌شود، مثل اختلاف با کالای پیش‌فرض، به اندازهٔ کهنه‌ترین جزئش کهنه است).
     function markFreshAll_(field, keys) {
-      var best = '', na = '';
+      var best = '', bestKey = '', na = '';
       (keys || []).forEach(function (k) {
         if (!k) return;
         markForecast_(field, k);
         var d = freshDate_(k);
-        if (d && (!best || d < best)) best = d;
+        if (d && (!best || d < best)) { best = d; bestKey = k; }
         var n = naDate_(k);
         if (n && puNaActive(n, d)) na = n;
       });
-      if (best) state.priceDates[field] = best;
+      if (best) { state.priceDates[field] = best; markSource_(field, bestKey, best); }
       if (na) state.priceNA[field] = na;
     }
     // دستمزد: «دستمزد <قلم>/<نوع>/<نفر>» (ALL_SYNC_WAGE_ROWS_ سرور)؛ نفر همان سرستون M2:U2 که pickWage انتخاب کرد
@@ -2637,6 +2653,7 @@
       state.priceDates = {};
       state.priceNA = {};
       state.priceForecast = {};
+      state.priceSources = {};
       if (!eng) return prices;
 
       var motor = findMotor(values);
@@ -2835,6 +2852,7 @@
         delete state.priceDates[f.key];
         delete state.priceNA[f.key];
         delete state.priceForecast[f.key];
+        if (state.priceSources) delete state.priceSources[f.key];
       });
       return prices;
     }
@@ -4806,7 +4824,7 @@
     // صفحهٔ آپلودر یک بار با getUploaderPage گرفته و در قاب گذاشته می‌شود و تا بسته شدن اپ زنده می‌ماند.
     // همهٔ google.script.run آپلودر از __uploaderBridge همین صفحه (runGas) رد می‌شود؛ فقط توابع UP_FNS_ مجازند.
     var UP_CAT_ = { 'موتور': 'motors', 'تابلو فرمان': 'tablo', 'درب': 'doors', 'ریل': 'rails', 'کابین': 'cabin', 'کارسلینگ': 'cabinFrame', 'خرده‌ریز': 'parts' };
-    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true };
+    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true };
     var upState = { loaded: false, loading: false, prefill: null, groupKey: '', from: 'screen-home', committed: false };
     window.__uploaderBridge = {
       call: function (fn, argsJson, ok, fail) {
@@ -6335,14 +6353,15 @@
       if (autoLocked) applyConditionTable();
       setOutSheet(data.suggestedOutSheet || 'Traction');
       if (state.engine) applyLocalCalc();
-      else { state.priceDates = {}; state.priceNA = {}; state.priceForecast = {}; applyPriceHighlight(data.values || {}); applyAgeBadges(); }
+      else { state.priceDates = {}; state.priceNA = {}; state.priceForecast = {}; state.priceSources = {}; applyPriceHighlight(data.values || {}); applyAgeBadges(); }
       var ageBox = document.getElementById('form-fields');
       if (ageBox && !ageBox._ageBound) {
         ageBox._ageBound = true;
+        // تپ روی کپسول روزشمار: منبع آپدیت قیمت همان قلم کوچک زیر کپسول؛ تپ دوباره پنهان (1405/09/09).
         ageBox.onclick = function (ev) {
-          var t = ev.target;
-          if (!t || !t.classList || !t.classList.contains('age')) return;
-          toast(t.getAttribute('data-title') || 'بدون تاریخ');
+          var t = ev.target && ev.target.closest ? ev.target.closest('.age') : ev.target;
+          if (!t || !t.classList || !t.classList.contains('age') || !t.id || t.id.indexOf('age-') !== 0) return;
+          toggleAgeSource_(t.id.slice(4));
         };
       }
     }
@@ -6691,6 +6710,40 @@
       setPriceCell(document.getElementById('costRial'), t.costRial);
     }
 
+    // ===== منبع قیمت روی کپسول روزشمار (1405/09/09) =====
+    // یک برچسب در هر لحظه؛ تپ روی همان کپسول پنهانش می‌کند، تپ روی کپسول دیگر به آن قلم می‌رود.
+    function ageSourceText_(key) {
+      if (manualPriceOf(key) != null) return 'منبع: دستی مدیر';
+      var s = state.priceSources && state.priceSources[key];
+      if (s) return 'منبع: ' + s;
+      return (state.priceDates && state.priceDates[key]) ? 'منبع: ثبت نشده' : 'منبع: —';
+    }
+    function hideAgeSource_() {
+      var old = document.querySelectorAll('#form-fields .age-src');
+      for (var i = 0; i < old.length; i++) if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
+    }
+    function refreshAgeSource_() {
+      var key = state.ageSrcOpen;
+      if (!key) return;
+      var age = document.getElementById('age-' + key);
+      var chip = document.querySelector('#form-fields .age-src');
+      if (!age || !chip || chip.parentNode !== age.parentNode) { hideAgeSource_(); state.ageSrcOpen = ''; return; }
+      chip.textContent = ageSourceText_(key);
+    }
+    function toggleAgeSource_(key) {
+      var wasOpen = state.ageSrcOpen === key && document.querySelector('#form-fields .age-src');
+      hideAgeSource_();
+      state.ageSrcOpen = '';
+      if (wasOpen) return;
+      var age = document.getElementById('age-' + key);
+      if (!age || !age.parentNode) return;
+      var chip = document.createElement('span');
+      chip.className = 'age-src';
+      chip.textContent = ageSourceText_(key);
+      age.parentNode.appendChild(chip);
+      state.ageSrcOpen = key;
+    }
+
     function applyAgeBadges(fromUsd) {
       var dates = state.priceDates || {};
       var stats = { count: 0, warn: 0, bad: 0, max: null };
@@ -6736,7 +6789,9 @@
           title += ' · پیش‌بینی تأییدنشده: ' + formatShortPathPrice(fcast.hint) + ' تومان (در محاسبه نیست)';
         }
         el.setAttribute('data-title', title);
+        el.title = title;
       });
+      refreshAgeSource_();
       renderUsdBanner_(stats);
       if (!fromUsd) loadUsdRates();
     }
