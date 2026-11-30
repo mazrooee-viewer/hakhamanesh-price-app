@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261130203037">
+  <meta name="x-build" content="20261130203848">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130203037" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130203848" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -4473,9 +4473,15 @@
     function loadPriceUpdate(quiet) {
       return runGas('getPriceUpdateBoard').then(function (b) {
         puState.board = b;
-        // اقلام گروه‌های بازشده از شیت تازه خوانده می‌شوند (مثلاً بعد از ثبت آپلودر)
+        // اقلام گروه‌های بازشده از شیت تازه خوانده می‌شوند (مثلاً بعد از ثبت آپلودر). تا رسیدن جواب، اقلام فعلی
+        // روی صفحه می‌ماند تا دسته بسته و دوباره باز نشود (تیکت ۳۵۲)؛ گروه بسته دادهٔ کهنه نگه نمی‌دارد.
+        var keepRows = puState.rows || {};
         puState.rows = {};
-        Object.keys(puState.open).forEach(function (id) { if (puState.open[id]) puLoadGroupRows(id, true); });
+        Object.keys(puState.open).forEach(function (id) {
+          if (!puState.open[id]) return;
+          if (keepRows[id]) { puState.rows[id] = keepRows[id]; puSyncGroupCount(id); }
+          puLoadGroupRows(id, true);
+        });
         puRender();
         puHomeCount();
       }).catch(function (err) {
@@ -4845,7 +4851,8 @@
         return runGas('confirmPriceUpdateGroup', { id: g.id }).then(function (res) {
           var bad = (res && res.mismatches) || [];
           puState.mism[g.id] = bad;
-          if (puState.rows[g.id]) { delete puState.rows[g.id]; if (puState.open[g.id]) puLoadGroupRows(g.id, true); }
+          // گروه باز: اقلام روی صفحه می‌ماند و بی‌صدا تازه می‌شود (بسته و باز نشود، تیکت ۳۵۲)؛ گروه بسته با باز شدن دوباره خوانده می‌شود
+          if (puState.rows[g.id]) { if (puState.open[g.id]) puLoadGroupRows(g.id, true); else delete puState.rows[g.id]; }
           var naOpen = (res && res.naOpen) || 0;
           if (!bad.length && naOpen) {
             g.done = Math.max(0, g.total - naOpen); g.complete = false;
