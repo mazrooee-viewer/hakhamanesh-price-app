@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261130200908">
+  <meta name="x-build" content="20261130203037">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130200908" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261130203037" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -827,6 +827,15 @@
     .pu-item.pu-w .pu-row { flex-wrap: wrap; }
     .pu-item.pu-w .pu-acts { width: 100%; justify-content: flex-end; padding-inline-start: 32px; }
     .pu-err { font-size: 11.5px; color: var(--red); font-weight: 700; }
+    /* لینک منابع قیمت هر برند (تیکت ۳۳۵؛ BrandLinks.js) */
+    .pu-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-inline-start: 32px; }
+    .pu-link { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pu-link.tel { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+    .pu-link-del { border: 0; background: transparent; color: var(--red); font-size: 14px; font-weight: 800; cursor: pointer; padding: 0 2px; line-height: 1; }
+    .pu-link-edit { border: 1px dashed var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .pu-link-form { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .pu-link-form input { flex: 1 1 140px; min-width: 0; border: 1px solid var(--line); background: #f8fafc; color: var(--navy); border-radius: 10px; padding: 7px 10px; font-family: inherit; font-size: 13px; }
+    .pu-link-form input.ltr { direction: ltr; text-align: left; flex-basis: 200px; }
     /* زیرمجموعهٔ گروه هفتگی: قیمت دستی و «قیمت موجود نمی‌باشد» (1405/08/20) */
     .pu-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
     .pu-chip { border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 999px; padding: 6px 11px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
@@ -4269,7 +4278,7 @@
 
 
     // ===== به روز رسانی قیمت ها (سرور: PriceUpdate.js) =====
-    var puState = { board: null, tab: 'daily', editing: 0, err: {}, busy: {}, mism: {}, queue: Promise.resolve(),
+    var puState = { board: null, tab: 'daily', editing: 0, err: {}, busy: {}, mism: {}, linkEdit: {}, queue: Promise.resolve(),
       open: {}, rows: {}, rowsLoading: {}, rowEdit: '', rowErr: {}, rowBusy: {}, shown: {}, pick: {} };
     function puPricesOnly() { return document.body.getAttribute('data-prices-only') === '1'; }
     function puFa(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
@@ -4572,7 +4581,7 @@
         '<div class="pu-acts"><button class="pu-btn pu-same" type="button" onclick="puGroupSame(' + g._i + ')">' + (g.done ? 'بقیه بدون تغییر' : 'بدون تغییر') + '</button>' +
         '<button class="pu-btn pu-nabtn" type="button" onclick="puGroupNa(' + g._i + ')">' + (g.done ? 'بقیه ناموجود' : 'همه ناموجود') + '</button>' +
         '<button class="pu-btn pu-up" type="button" onclick="puOpenUploader(' + g._i + ')">عکس لیست</button>' +
-        '</div></div>' + puMismHtml(g) + puSubsHtml(g) + '</div>';
+        '</div></div>' + puLinksHtml(g) + puMismHtml(g) + puSubsHtml(g) + '</div>';
     }
     function puRenderWeekly() {
       var b = puState.board, box = document.getElementById('pu-weekly');
@@ -4722,6 +4731,70 @@
       if (action === 'na') eng.unavailable[key] = today;
       else { delete eng.unavailable[key]; if (action === 'price' || action === 'same') eng.freshness[key] = today; }
       try { if (pf() && pf().writeEngine) pf().writeEngine(eng); } catch (e) {}
+    }
+    // ---- لینک منابع قیمت هر برند (تیکت ۳۳۵؛ سرور BrandLinks.js: saveBrandSourceLink / removeBrandSourceLink) ----
+    // دکمه‌های کوچک زیر نام برند: لینک (روبیکا/سایت) در پنجرهٔ تازه باز می‌شود، تلفن شماره‌گیری می‌شود. «منابع ✎» افزودن/حذف.
+    function puLinkSafeHref(h) { h = String(h || ''); return /^(https?:\/\/|tel:)/i.test(h) ? h : ''; }
+    function puLinksHtml(g) {
+      var links = g.links || [], edit = !!puState.linkEdit[g.id];
+      if (!links.length && !edit) {
+        return '<div class="pu-links"><button type="button" class="pu-link-edit" onclick="puLinksToggle(' + g._i + ')">+ لینک منبع قیمت</button></div>';
+      }
+      var html = '<div class="pu-links">' + links.map(function (l, j) {
+        var href = puLinkSafeHref(l.h);
+        if (!href) return '';
+        var tel = l.k === 'tel';
+        return '<span style="display:inline-flex;align-items:center;max-width:100%"><a class="pu-link' + (tel ? ' tel' : '') + '" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(href.replace(/^tel:/, '')) + '">' +
+          (tel ? '☎ ' : '🔗 ') + escapeHtml(l.t || href) + '</a>' +
+          (edit ? '<button type="button" class="pu-link-del" aria-label="حذف" onclick="puLinkDel(' + g._i + ',' + j + ')">×</button>' : '') + '</span>';
+      }).join('') +
+        '<button type="button" class="pu-link-edit" onclick="puLinksToggle(' + g._i + ')">' + (edit ? 'بستن' : 'منابع ✎') + '</button>';
+      if (edit) {
+        html += '<div class="pu-link-form"><input id="pu-lt-' + g._i + '" maxlength="60" placeholder="عنوان (مثلاً گروه روبیکا پارسیان)">' +
+          '<input id="pu-lu-' + g._i + '" class="ltr" maxlength="500" inputmode="url" placeholder="لینک یا شماره تلفن" onkeydown="if(event.key===\'Enter\')puLinkAdd(' + g._i + ')">' +
+          '<button type="button" class="pu-btn pu-save" onclick="puLinkAdd(' + g._i + ')">افزودن</button></div>';
+      }
+      return html + '</div>';
+    }
+    function puLinksToggle(i) {
+      var g = puState.board.weekly[i];
+      if (!g) return;
+      puState.linkEdit[g.id] = !puState.linkEdit[g.id];
+      puRenderWeekly();
+      if (puState.linkEdit[g.id]) { var el = document.getElementById('pu-lu-' + i); if (el) el.focus(); }
+    }
+    function puLinkAdd(i) {
+      var g = puState.board.weekly[i];
+      if (!g) return;
+      var tEl = document.getElementById('pu-lt-' + i), uEl = document.getElementById('pu-lu-' + i);
+      var link = uEl ? uEl.value.trim() : '', title = tEl ? tEl.value.trim() : '';
+      if (!link) { toast('لینک یا شماره تلفن را وارد کنید', true); return; }
+      var gid = g.id;
+      runGas('saveBrandSourceLink', { cat: g.cat, brand: g.brand, title: title, link: link }).then(function (res) {
+        var cur = (puState.board.weekly || []).filter(function (x) { return x.id === gid; })[0];
+        if (cur && res && res.links) cur.links = res.links;
+        puRenderWeekly();
+        toast(res && res.dup ? 'این منبع از قبل ثبت شده بود' : 'منبع قیمت «' + g.brand + '» ثبت شد');
+      }).catch(function (err) { toast((err && err.message) || 'ثبت منبع ناموفق بود', true); });
+    }
+    function puLinkDel(i, j) {
+      var g = puState.board.weekly[i], l = g && (g.links || [])[j];
+      if (!l) return;
+      if (!confirm('منبع «' + (l.t || l.h) + '» از برند «' + g.brand + '» حذف شود؟')) return;
+      var gid = g.id, prev = g.links.slice();
+      g.links = g.links.filter(function (_, k) { return k !== j; });
+      puRenderWeekly();
+      runGas('removeBrandSourceLink', { cat: g.cat, brand: g.brand, link: l.h }).then(function (res) {
+        var cur = (puState.board.weekly || []).filter(function (x) { return x.id === gid; })[0];
+        if (cur && res && res.links) cur.links = res.links;
+        puRenderWeekly();
+        toast('منبع حذف شد');
+      }).catch(function (err) {
+        var cur = (puState.board.weekly || []).filter(function (x) { return x.id === gid; })[0];
+        if (cur) cur.links = prev;
+        puRenderWeekly();
+        toast((err && err.message) || 'حذف منبع ناموفق بود', true);
+      });
     }
     function puMismHtml(g) {
       var bad = !g.complete && puState.mism[g.id];
