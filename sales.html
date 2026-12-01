@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261201125817">
+  <meta name="x-build" content="20261201131012">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201125817" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201131012" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2612,6 +2612,7 @@
   };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
+  <script>window.__ticketSource = 'وب اپ بازاریاب';</script>
   <style>
   #tb-fab {
     position: fixed; left: 16px; bottom: 24px; z-index: 80;
@@ -2708,6 +2709,8 @@
   window.ticketBoxSetReporter = function (name) {
     window.__ticketReporter = String(name || '').trim();
   };
+  // منبع تیکت (تیکت ۴۲۷): هر صفحه window.__ticketSource را می‌گذارد (مثل «وب اپ مدیر قیمت»)
+  function ticketBoxSource() { return String(window.__ticketSource || 'وب اپ').trim(); }
   function ticketBoxEl(id) { return document.getElementById(id); }
   // نام پیش‌فرض تیکت (1405/09/10): هر تیکت خودش یک نام پیش‌فرض دارد (صفحه + تاریخ)؛
   // تیکت‌دهنده فقط موظف به نوشتن شرح است و در صورت صلاحدید نام را عوض می‌کند.
@@ -2929,7 +2932,7 @@
           if (!res || !res.ok) ticketBoxSheetWarn((res && res.error) || '', true);
         })
         .withFailureHandler(function (e) { ticketBoxSheetWarn(e && e.message ? e.message : '', false); })
-        .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
+        .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot, ticketBoxSource());
     }
     if (window.FastLayer) {
       window.FastLayer.submitTicket(payload)
@@ -2955,7 +2958,7 @@
               err.textContent = e && e.message ? e.message : 'ارتباط برقرار نشد';
               btn.disabled = false;
             })
-            .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
+            .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot, ticketBoxSource());
         });
       return;
     }
@@ -2972,7 +2975,7 @@
         err.textContent = e && e.message ? e.message : 'ارتباط برقرار نشد';
         btn.disabled = false;
       })
-      .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
+      .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot, ticketBoxSource());
   }
 </script>
 
