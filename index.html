@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261201181413">
+  <meta name="x-build" content="20261201181957">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201181413" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201181957" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -478,6 +478,13 @@
     body:has(.nav) #back-fab { bottom: 88px; }
     .pdfs { margin-top: 10px; font-size: 13px; }
     .home-btns { display: flex; flex-direction: column; gap: 10px; }
+    /* چینش دلخواه با نگه داشتن و کشیدن (تیکت ۴۴۳) */
+    .home-btns.home-sorting .home-btn { transition: transform .12s; }
+    .home-btn.home-drag { opacity: .92; transform: scale(1.03); box-shadow: 0 10px 24px rgba(15,23,42,.25); position: relative; z-index: 5; }
+    .home-btn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    .home-order-bar { display: none; text-align: center; margin: 6px 0 2px; font-size: 12px; color: #64748b; }
+    .home-order-bar.on { display: block; }
+    .home-order-bar button { border: 0; background: none; color: #2563eb; font: inherit; font-weight: 700; cursor: pointer; padding: 4px 8px; }
     .home-btn {
       width: 100%; border-radius: 14px; padding: 14px 14px;
       font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
@@ -1030,6 +1037,7 @@
           <span class="count">پاک کردن قیمت ردیف‌های NO در فرم محاسبه شیت</span>
         </button>
       </div>
+      <div class="home-order-bar" id="home-order-bar">چینش دلخواه شما (برای جابه‌جایی، دکمه را نگه دارید و بکشید) · <button type="button" onclick="resetHomeOrder()">چینش پیش‌فرض</button></div>
       <div class="notify-box">
         <button class="btn btn-ghost" type="button" onclick="enablePhoneNotify()">فعال‌سازی اعلان گوشی</button>
         <div class="hint" id="notify-hint"></div>
@@ -2917,6 +2925,103 @@
       applyPriceHighlight(payload.values);
       applyAgeBadges();
     }
+
+    // ---- چینش دلخواه دکمه‌های صفحهٔ اول (تیکت ۴۴۳؛ سرور HomeOrder.js) ----
+    // نگه داشتن ~۰٫۵ ثانیه روی هر دکمه → کشیدن و رها کردن. تپ معمولی مثل قبل. چینش روی سرور (همهٔ دستگاه‌ها) و کش محلی برای نمایش فوری.
+    var HOME_ORDER_LS_ = 'plHomeOrder';
+    var homeDefaultOrder_ = null;
+    function homeBtnId_(btn) {
+      var c = String(btn.className || '').split(/\s+/).filter(function (x) { return /^home-/.test(x) && x !== 'home-btn' && x !== 'home-drag'; });
+      return c[0] || '';
+    }
+    function homeBox_() { return document.querySelector('#screen-home .home-btns'); }
+    function homeCurrentOrder_() {
+      var box = homeBox_();
+      return box ? Array.prototype.map.call(box.querySelectorAll(':scope > .home-btn'), homeBtnId_).filter(Boolean) : [];
+    }
+    function applyHomeOrder(order) {
+      var box = homeBox_();
+      if (!box) return;
+      if (!homeDefaultOrder_) homeDefaultOrder_ = homeCurrentOrder_();
+      var list = Array.isArray(order) && order.length ? order : homeDefaultOrder_;
+      var byId = {};
+      Array.prototype.forEach.call(box.querySelectorAll(':scope > .home-btn'), function (b) { byId[homeBtnId_(b)] = b; });
+      list.forEach(function (id) { if (byId[id]) { box.appendChild(byId[id]); delete byId[id]; } });
+      // دکمهٔ تازه‌ای که در چینش ذخیره‌شده نیست: سر جای پیش‌فرضش نسبت به قبلی
+      homeDefaultOrder_.forEach(function (id, i) {
+        if (!byId[id]) return;
+        var prev = null;
+        for (var k = i - 1; k >= 0 && !prev; k--) prev = box.querySelector(':scope > .' + homeDefaultOrder_[k]);
+        if (prev) prev.after(byId[id]); else box.insertBefore(byId[id], box.firstChild);
+      });
+      var bar = document.getElementById('home-order-bar');
+      if (bar) bar.classList.toggle('on', !!(Array.isArray(order) && order.length && order.join() !== homeDefaultOrder_.join()));
+    }
+    function homeOrderCache_(order) { try { localStorage.setItem(HOME_ORDER_LS_, JSON.stringify(order || [])); } catch (e) {} }
+    function saveHomeOrderNow_(order) {
+      homeOrderCache_(order);
+      applyHomeOrder(order);
+      runGasQuiet('saveHomeOrder', order).then(function (res) {
+        if (!res || res.ok === false) toast('چینش ذخیره نشد: ' + ((res && res.error) || ''), true);
+      }).catch(function (e) { toast('چینش ذخیره نشد: ' + (e && e.message ? e.message : e), true); });
+    }
+    function resetHomeOrder() { saveHomeOrderNow_([]); toast('چینش پیش‌فرض برگشت'); }
+    function initHomeOrder() {
+      var box = homeBox_();
+      if (!box || box.__homeOrderInit) return;
+      box.__homeOrderInit = true;
+      homeDefaultOrder_ = homeCurrentOrder_();
+      try { var cached = JSON.parse(localStorage.getItem(HOME_ORDER_LS_) || '[]'); if (cached.length) applyHomeOrder(cached); } catch (e) {}
+      runGasQuiet('getHomeOrder').then(function (res) {
+        if (!res || !res.ok) return;
+        homeOrderCache_(res.order);
+        if (!drag) applyHomeOrder(res.order);
+      }).catch(function () {});
+      var drag = null, press = null, suppressClick = false;
+      function cancelPress() { if (press) { clearTimeout(press.timer); press = null; } }
+      box.addEventListener('pointerdown', function (ev) {
+        var btn = ev.target.closest && ev.target.closest('.home-btn');
+        if (!btn || btn.parentNode !== box || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+        cancelPress();
+        press = { btn: btn, x: ev.clientX, y: ev.clientY, id: ev.pointerId, timer: setTimeout(function () {
+          if (!press) return;
+          drag = { btn: btn, id: press.id };
+          press = null;
+          box.classList.add('home-sorting');
+          btn.classList.add('home-drag');
+          try { btn.setPointerCapture(drag.id); } catch (e) {}
+          if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e2) {} }
+        }, 450) };
+      });
+      box.addEventListener('pointermove', function (ev) {
+        if (press && (Math.abs(ev.clientX - press.x) > 8 || Math.abs(ev.clientY - press.y) > 8)) cancelPress();
+        if (!drag) return;
+        ev.preventDefault();
+        var under = document.elementFromPoint(ev.clientX, ev.clientY);
+        var target = under && under.closest ? under.closest('.home-btn') : null;
+        if (!target || target === drag.btn || target.parentNode !== box) return;
+        var r = target.getBoundingClientRect();
+        if (ev.clientY < r.top + r.height / 2) box.insertBefore(drag.btn, target);
+        else target.after(drag.btn);
+      });
+      function endDrag() {
+        cancelPress();
+        if (!drag) return;
+        drag.btn.classList.remove('home-drag');
+        box.classList.remove('home-sorting');
+        drag = null;
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 400);
+        saveHomeOrderNow_(homeCurrentOrder_());
+      }
+      box.addEventListener('pointerup', endDrag);
+      box.addEventListener('pointercancel', endDrag);
+      // حین کشیدن صفحه اسکرول نکند (لمسی)
+      box.addEventListener('touchmove', function (ev) { if (drag) ev.preventDefault(); }, { passive: false });
+      box.addEventListener('contextmenu', function (ev) { if (ev.target.closest && ev.target.closest('.home-btn')) ev.preventDefault(); });
+      box.addEventListener('click', function (ev) { if (suppressClick) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHomeOrder); else setTimeout(initHomeOrder, 0);
 
     function toast(msg, bad) {
       var el = document.getElementById('toast');
