@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261201181957">
+  <meta name="x-build" content="20261201182849">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201181957" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201182849" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -991,10 +991,7 @@
           <span class="count" id="count-custom">—</span>
         </button>
 
-        <button class="home-btn home-short" type="button" onclick="openShortPath()">
-          مسیر کوتاه
-          <span class="count">ویرایش قیمت قطعات</span>
-        </button>
+        <!-- دکمهٔ «مسیر کوتاه» حذف شد (تیکت ۴۴۱، 1405/09/10): ثبت قیمت و «تعویض کالا» در زبانهٔ روزانهٔ «به روز رسانی قیمت ها» است -->
         <button class="home-btn home-tables" type="button" onclick="openPriceTables()">
           جداول قیمت
           <span class="count">موتور، تابلو، درب، ریل، کابین و … — ویرایش همهٔ جداول</span>
@@ -3738,6 +3735,7 @@
       if (first) r.price = first.r.p;
       spSwapClose();
       renderShortPath();
+      puAfterSwap_(r.row, name);
       toast('کالای ردیف ' + puFa(r.row) + ' تعویض شد');
       spQueue_(function () {
         return runGas('replaceShortPathItem', { row: r.row, oldIds: prev.uuid || '', name: name, items: items });
@@ -3747,8 +3745,9 @@
       }).catch(function (err) {
         r.name = prev.name; r.key = prev.key; r.price = prev.price;
         renderShortPath();
+        puAfterSwap_(r.row, prev.name);
         toast('تعویض ردیف ' + puFa(r.row) + ' در شیت ثبت نشد: ' + ((err && err.message) || ''), true);
-      }).then(function () { loadShortPath(true); });
+      }).then(function () { loadShortPath(true); try { loadPriceUpdate(true); } catch (e) {} });
     }
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-sp-swap],[data-sp-pick]');
@@ -4339,7 +4338,7 @@
       var jobs = [];
       for (var i = 0; i < rows.length; i += PT_SAVE_CHUNK) jobs.push({ rows: rows.slice(i, i + PT_SAVE_CHUNK) });
       for (var j = 0; j < wage.length; j += PT_SAVE_CHUNK) jobs.push({ rows: wage.slice(j, j + PT_SAVE_CHUNK), wage: true });
-      var tot = { failed: 0, histErr: '', errMsg: '', mirror: false, fresh: {} };
+      var tot = { failed: 0, histErr: '', errMsg: '', mirror: false, fresh: {}, derived: [] };
       var fail = function (id, msg) {
         var r = ptFindRow(id);
         if (r && prev[id]) { r.p = prev[id].p; r.d = prev[id].d; }
@@ -4354,6 +4353,7 @@
           var id = (job.wage ? x.cell : x.row) + '|' + x.key;
           var r = ptFindRow(id);
           if (x.status === 'changed' || x.status === 'equal') {
+            if (x.derived && x.status === 'changed') tot.derived.push(x.key); // تیکت ۴۴۲: ریل وابسته
             if (x.key && (x.date || day)) (tot.fresh[x.date || day] = tot.fresh[x.date || day] || []).push(x.key);
             if (r && ptState.edits[id] == null) { if (x.status === 'changed') r.p = x.price; r.d = x.date || day || r.d; }
             if (x.warn) ptState.warns[id] = x.warn; else delete ptState.warns[id];
@@ -4379,6 +4379,7 @@
         if (document.getElementById('screen-tables').classList.contains('active')) ptRender();
         if (tot.failed) toast(puFa(tot.failed) + ' قیمت در شیت ثبت نشد' + (tot.errMsg ? ': ' + tot.errMsg : '') + ' — دوباره «ذخیره» بزنید', true);
         if (tot.histErr) toast('قیمت‌ها ذخیره شد ولی تاریخچه ثبت نشد: ' + tot.histErr, true);
+        else if (tot.derived.length) toast('ریل‌های وابسته هم به‌روز شد: ' + tot.derived.join('، '));
         // صفحهٔ «به روز رسانی قیمت ها» هم تیک تاریخ امروز را ببیند (کش سرور آن در ذخیره باطل شده است)
         if (tot.mirror && puState.board) loadPriceUpdate(true);
         // تیکت ۴۱۹: روزشمار و هشدار دلار فرم همان لحظه تاریخ تازه را ببینند، بعد جداول بی‌صدا از سرور
@@ -4659,7 +4660,8 @@
             '<div class="pu-main"><div class="pu-name">' + escapeHtml(it.name) + '</div><div class="pu-sub">' +
               (it.na ? '<span class="pu-na">' + escapeHtml(PU_NA_TEXT) + '</span> <span class="pu-old">آخرین قیمت: ' + puMoney(it.price) + '</span>' : puMoney(it.price) + ' ' + puAge(it.date)) + '</div></div>' +
             '<div class="pu-acts"><button class="pu-btn pu-same" type="button" onclick="puDailySame(' + it.row + ')">بدون تغییر</button>' +
-            '<button class="pu-btn" type="button" onclick="puDailyEdit(' + it.row + ')">قیمت جدید</button></div></div>';
+            '<button class="pu-btn" type="button" onclick="puDailyEdit(' + it.row + ')">قیمت جدید</button>' +
+            (puPricesOnly() ? '' : '<button class="pu-btn pu-swap" type="button" onclick="puDailySwap(' + it.row + ')">تعویض کالا</button>') + '</div></div>';
           if (puState.editing === it.row && !it.done) {
             html += '<div class="pu-edit"><input id="pu-in-' + it.row + '" type="text" inputmode="numeric" placeholder="مثلاً 310,000,000" aria-label="قیمت جدید ' + escapeHtml(it.name) + '" onkeydown="if(event.key===\'Enter\')puDailySave(' + it.row + ')">' +
               '<span class="unit">تومان</span><button class="pu-btn pu-save" type="button" onclick="puDailySave(' + it.row + ')">ثبت</button></div>' +
@@ -4671,6 +4673,23 @@
       });
       box.innerHTML = html || '<div class="empty">ردیفی در شیت مسیر کوتاه نیست</div>';
       if (puState.editing) { var inp = document.getElementById('pu-in-' + puState.editing); if (inp) inp.focus(); }
+    }
+    // «تعویض کالا» از زبانهٔ روزانه (تیکت ۴۴۱): همان پنجره و سرور replaceShortPathItem؛ ردیف‌های مسیر کوتاه اگر نیامده‌اند اول خوانده می‌شوند
+    function puDailySwap(row) {
+      var has = (state.shortPathRows || []).some(function (x) { return x.row === row; });
+      if (has) { spSwapOpen(row); return; }
+      toast('در حال خواندن مسیر کوتاه…');
+      runGas('getShortPathTable').then(function (data) {
+        state.shortPathRows = (data && data.rows) || [];
+        spLsWrite_();
+        spSwapOpen(row);
+      }).catch(function (err) { toast((err && err.message) || 'بارگذاری مسیر کوتاه انجام نشد', true); });
+    }
+    // بعد از تعویض، نام قلم روزانه همان لحظه عوض و تابلو بی‌صدا تازه می‌شود
+    function puAfterSwap_(row, name) {
+      var b = puState.board;
+      if (b && b.daily) b.daily.forEach(function (it) { if (it.row === row) it.name = name; });
+      if (b && document.getElementById('pu-daily')) { try { puRenderDaily(); } catch (e) {} }
     }
     function puWeekLabel(b) {
       var due = b.weeklyDueDate;
@@ -6180,16 +6199,22 @@
     function saveShortPath() {
       var btn = document.getElementById('save-short-path');
       var prev = {};
-      var rows = (state.shortPathRows || []).map(function (r) {
+      // تیکت ۴۴۰: فقط ردیف‌هایی که قیمتشان عوض شد فرستاده می‌شوند؛ قبلاً همهٔ ردیف‌ها می‌رفت و سرور
+      // «قیمت برابر» را تأیید امروز حساب می‌کرد، پس همهٔ قطعات رایج تیک «امروز» می‌خوردند.
+      var rows = [];
+      (state.shortPathRows || []).forEach(function (r) {
         var el = document.getElementById('sp-' + r.row);
         var v = el ? el.value : r.price;
+        var n = String(v).trim() === '' ? '' : parseNum(v);
+        var old = (r.price === '' || r.price == null) ? '' : Number(r.price);
+        if (n === old || (n !== '' && old !== '' && Number(n) === old)) return;
         prev[r.row] = r.price;
-        var n = parseNum(v);
-        r.price = String(v).trim() === '' ? '' : n;
-        return { row: r.row, price: v };
+        r.price = n;
+        rows.push({ row: r.row, price: v });
       });
       state.shortPathDirty = false;
       btn.disabled = true;
+      if (!rows.length) { toast('قیمتی تغییر نکرده است'); return; }
       spLsWrite_();
       toast('قیمت‌های مسیر کوتاه ذخیره شد');
       spQueue_(function () {
