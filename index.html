@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261201121241">
+  <meta name="x-build" content="20261201124020">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201121241" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201124020" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -8543,6 +8543,14 @@
     btn.disabled = true;
     ticketBoxShotPayload().then(function (shot) { ticketBoxSendWith(subject, detail, shot); });
   }
+  // خطای ثبت پس‌زمینه دیگر بی‌صدا رد نمی‌شود (1405/09/10): تیکت در لیست سریع دیده می‌شد ولی به شیت مشکلات نمی‌رسید.
+  function ticketBoxSheetWarn(msg, autoRetry) {
+    var el = ticketBoxEl('tb-err');
+    if (!el) return;
+    el.textContent = (autoRetry
+      ? 'تیکت ذخیره شد ولی هنوز به شیت مشکلات مرکزی نرسید؛ تا ۱۰ دقیقه خودکار دوباره فرستاده می‌شود.'
+      : 'تیکت به شیت مشکلات نرسید؛ لطفاً دوباره «ارسال» بزنید.') + (msg ? ' (' + msg + ')' : '');
+  }
   function ticketBoxSendWith(subject, detail, shot) {
     var err = ticketBoxEl('tb-err');
     var btn = ticketBoxEl('tb-send');
@@ -8555,8 +8563,11 @@
     }
     function sendSheetBackground() {
       google.script.run
-        .withSuccessHandler(function () {})
-        .withFailureHandler(function () {})
+        .withSuccessHandler(function (res) {
+          // ردیف در شیت همین پروژه ثبت شد ولی به شیت مرکزی نرسید: تایمر ۱۰ دقیقه‌ای دوباره می‌فرستد (1405/09/10)
+          if (!res || !res.ok) ticketBoxSheetWarn((res && res.error) || '', true);
+        })
+        .withFailureHandler(function (e) { ticketBoxSheetWarn(e && e.message ? e.message : '', false); })
         .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot);
     }
     if (window.FastLayer) {
