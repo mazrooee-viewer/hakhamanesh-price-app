@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261201120846">
+  <meta name="x-build" content="20261201121241">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201120846" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261201121241" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3402,14 +3402,18 @@
 
     function pf() { return window.PriceFast || null; }
 
-    function runGas(fn) {
-      var args = Array.prototype.slice.call(arguments, 1);
-      var p = new Promise(function (resolve, reject) {
+    function runGasRaw_(fn, args) {
+      return new Promise(function (resolve, reject) {
         var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
         r[fn].apply(r, args);
       });
+    }
+    function runGas(fn) {
+      var p = runGasRaw_(fn, Array.prototype.slice.call(arguments, 1));
       return (/^(get|find)/.test(fn) && !LOAD_SILENT_[fn]) ? loadTrack(fn, p) : p;
     }
+    // خواندن پس‌زمینه بدون نوار پیشرفت (تازه کردن بی‌صدای جداول قیمت، تیکت ۴۱۹)
+    function runGasQuiet(fn) { return runGasRaw_(fn, Array.prototype.slice.call(arguments, 1)); }
 
     function applyInbox(cards, fromServer) {
       var list = cards || [];
@@ -4230,7 +4234,7 @@
       var jobs = [];
       for (var i = 0; i < rows.length; i += PT_SAVE_CHUNK) jobs.push({ rows: rows.slice(i, i + PT_SAVE_CHUNK) });
       for (var j = 0; j < wage.length; j += PT_SAVE_CHUNK) jobs.push({ rows: wage.slice(j, j + PT_SAVE_CHUNK), wage: true });
-      var tot = { failed: 0, histErr: '', errMsg: '', mirror: false };
+      var tot = { failed: 0, histErr: '', errMsg: '', mirror: false, fresh: {} };
       var fail = function (id, msg) {
         var r = ptFindRow(id);
         if (r && prev[id]) { r.p = prev[id].p; r.d = prev[id].d; }
@@ -4245,6 +4249,7 @@
           var id = (job.wage ? x.cell : x.row) + '|' + x.key;
           var r = ptFindRow(id);
           if (x.status === 'changed' || x.status === 'equal') {
+            if (x.key && (x.date || day)) (tot.fresh[x.date || day] = tot.fresh[x.date || day] || []).push(x.key);
             if (r && ptState.edits[id] == null) { if (x.status === 'changed') r.p = x.price; r.d = x.date || day || r.d; }
             if (x.warn) ptState.warns[id] = x.warn; else delete ptState.warns[id];
           } else fail(id, x.error || 'ذخیره نشد');
@@ -4271,6 +4276,9 @@
         if (tot.histErr) toast('قیمت‌ها ذخیره شد ولی تاریخچه ثبت نشد: ' + tot.histErr, true);
         // صفحهٔ «به روز رسانی قیمت ها» هم تیک تاریخ امروز را ببیند (کش سرور آن در ذخیره باطل شده است)
         if (tot.mirror && puState.board) loadPriceUpdate(true);
+        // تیکت ۴۱۹: روزشمار و هشدار دلار فرم همان لحظه تاریخ تازه را ببینند، بعد جداول بی‌صدا از سرور
+        Object.keys(tot.fresh).forEach(function (d) { engineMarkFresh_(tot.fresh[d], d); });
+        if (Object.keys(tot.fresh).length) refreshEngine_(true).catch(function () {});
       });
       ptState.chain = chain;
       bgTrack(chain);
@@ -4719,6 +4727,7 @@
         return runGas('savePriceUpdateWeeklyRow', payload).then(function (res) {
           if (res && res.date && (action === 'price' || action === 'same')) it.d = res.date;
           puEngineMark(it.k, action, (res && res.today) || today);
+          if (action === 'price' || action === 'same') refreshEngine_(true).catch(function () {}); // تیکت ۴۱۹
           if (it.s) setTimeout(function () { loadPriceUpdate(true); }, 0); // قلم روزانه: زبانهٔ «روزانه» هم تازه شود
           if (res && res.warn) toast(res.warn, true);
         }).catch(function (err) {
@@ -4729,6 +4738,53 @@
       });
     }
     // فرم محاسبه بدون بارگذاری دوبارهٔ جداول قیمت همان لحظه وضعیت تازه را ببیند
+    // ===== تازه نگه داشتن تاریخ قیمت‌ها (تیکت ۴۱۹، 1405/09/10) =====
+    // روزشمار و هشدار دلار فرم از state.engine.freshness (تاریخ ستون N تب All) می‌خوانند که فقط با باز شدن اپ گرفته می‌شد؛
+    // قیمتی که همین الان در اپ ثبت شد هنوز تاریخ قدیمی داشت و رشد دلار از آن روز (مثلاً +۲٫۱٪ نارنجی) دیده می‌شد.
+    // (۱) ذخیرهٔ جداول قیمت تاریخ همان کلیدها را همان لحظه می‌گذارد؛ (۲) بعد از هر ذخیرهٔ قیمت و با برگشت اپ از پس‌زمینه
+    // getPriceEngineData بی‌صدا دوباره خوانده می‌شود (کش سرور با همان ذخیره باطل شده است). مکعب قیمت دست نمی‌خورد.
+    var ENGINE_REFRESH_MIN_MS_ = 60000;
+    var engineFetch_ = { at: 0, p: null, again: false };
+    function engineRedrawForm_() {
+      if (!document.getElementById('screen-form').classList.contains('active')) return;
+      fillPackageSelect((document.getElementById('inquiry-package') && document.getElementById('inquiry-package').value) || '');
+      applyLocalCalc();
+    }
+    function refreshEngine_(quiet) {
+      if (engineFetch_.p) { if (quiet) engineFetch_.again = true; return engineFetch_.p; }
+      engineFetch_.at = Date.now();
+      engineFetch_.p = (quiet ? runGasQuiet : runGas)('getPriceEngineData').then(function (data) {
+        engineFetch_.p = null;
+        if (data) {
+          state.engine = data;
+          if (pf() && pf().writeEngine) pf().writeEngine(data);
+          engineRedrawForm_();
+        }
+        if (engineFetch_.again) { engineFetch_.again = false; refreshEngine_(true).catch(function () {}); }
+        return data;
+      }, function (err) {
+        engineFetch_.p = null;
+        engineFetch_.again = false;
+        throw err;
+      });
+      return engineFetch_.p;
+    }
+    function engineMarkFresh_(keys, date) {
+      var eng = state.engine, d = String(date || '').trim();
+      if (!eng || !d) return;
+      eng.freshness = eng.freshness || {};
+      var n = 0;
+      (keys || []).forEach(function (k) {
+        k = String(k || '').trim();
+        if (!k) return;
+        eng.freshness[k] = d;
+        if (eng.unavailable) delete eng.unavailable[k];
+        n++;
+      });
+      if (!n) return;
+      try { if (pf() && pf().writeEngine) pf().writeEngine(eng); } catch (e) {}
+      engineRedrawForm_();
+    }
     function puEngineMark(key, action, today) {
       var eng = state.engine;
       if (!eng) return;
@@ -4832,6 +4888,7 @@
       toast(okMsg);
       puEnqueue(function () {
         return runGas('savePriceUpdateDaily', payload).then(function () {
+          refreshEngine_(true).catch(function () {}); // تیکت ۴۱۹: تاریخ تازه در فرم
         }).catch(function (err) {
           it.done = prev.done; it.date = prev.date; it.price = prev.price; it.na = prev.na;
           toast('«' + it.name + '» در شیت ثبت نشد: ' + ((err && err.message) || ''), true);
@@ -4851,6 +4908,7 @@
         return runGas('confirmPriceUpdateGroup', { id: g.id }).then(function (res) {
           var bad = (res && res.mismatches) || [];
           puState.mism[g.id] = bad;
+          refreshEngine_(true).catch(function () {}); // تیکت ۴۱۹: «بدون تغییر» گروه تاریخ همهٔ اقلام را امروز کرد
           // گروه باز: اقلام روی صفحه می‌ماند و بی‌صدا تازه می‌شود (بسته و باز نشود، تیکت ۳۵۲)؛ گروه بسته با باز شدن دوباره خوانده می‌شود
           if (puState.rows[g.id]) { if (puState.open[g.id]) puLoadGroupRows(g.id, true); else delete puState.rows[g.id]; }
           var naOpen = (res && res.naOpen) || 0;
@@ -6029,7 +6087,9 @@
       btn.disabled = true;
       spLsWrite_();
       toast('قیمت‌های مسیر کوتاه ذخیره شد');
-      spQueue_(function () { return runGas('saveShortPathPrices', { rows: rows }); }).catch(function (err) {
+      spQueue_(function () {
+        return runGas('saveShortPathPrices', { rows: rows }).then(function (res) { refreshEngine_(true).catch(function () {}); return res; }); // تیکت ۴۱۹
+      }).catch(function (err) {
         (state.shortPathRows || []).forEach(function (r) { if (prev.hasOwnProperty(r.row)) r.price = prev[r.row]; });
         spLsWrite_();
         if (document.getElementById('screen-short').classList.contains('active')) renderShortPath();
@@ -7886,16 +7946,15 @@
 
     var cachedEngine = pf() && pf().readEngine ? pf().readEngine() : null;
     if (cachedEngine) state.engine = cachedEngine;
-    runGas('getPriceEngineData').then(function (data) {
-      state.engine = data;
-      if (pf() && pf().writeEngine) pf().writeEngine(data);
-      if (document.getElementById('screen-form').classList.contains('active')) {
-        fillPackageSelect((document.getElementById('inquiry-package') && document.getElementById('inquiry-package').value) || '');
-        applyLocalCalc();
-      }
-    }).catch(function (err) {
+    refreshEngine_(false).catch(function (err) {
       if (!cachedEngine) toast((err && err.message) || 'جداول قیمت لود نشد', true);
     });
+    // تیکت ۴۱۹: اپ باز در پس‌زمینه با برگشت (بعد از یک دقیقه) جداول و تاریخ قیمت‌ها را بی‌صدا تازه می‌کند
+    try {
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && Date.now() - engineFetch_.at > ENGINE_REFRESH_MIN_MS_) refreshEngine_(true).catch(function () {});
+      });
+    } catch (e) {}
 
     var notifyWatch = 0;
     function notifyRole() { return 'manager'; }
