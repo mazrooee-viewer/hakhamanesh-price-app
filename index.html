@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261202145044">
+  <meta name="x-build" content="20261202145515">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202145044" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202145515" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -514,6 +514,7 @@
     .do-row.open .do-body { display: grid; }
     .do-f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .do-f > span { font-size: 11.5px; font-weight: 800; color: #334155; unicode-bidi: plaintext; }
+    .do-f > span .do-key { font-size: 10.5px; font-weight: 500; color: #94a3b8; margin-inline-start: 6px; unicode-bidi: isolate; }
     .do-f select, .do-f textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); }
     .do-f textarea { resize: vertical; min-height: 36px; line-height: 1.6; unicode-bidi: plaintext; }
     .do-f.dirty select, .do-f.dirty textarea, .do-f.dirty .do-chips, .do-f.dirty .do-chk { background: #fff2cc; }
@@ -5298,13 +5299,27 @@
       if (same) delete e[k]; else e[k] = v;
       return !same;
     }
+    // تیکت ۴۴۹ (تصمیم مدیر 1405/09/11): نام فارسی ستون بزرگ، نام اصلی ستون شیت کوچک و خاکستری کنارش.
+    // نام فارسی = نام ردیف همان کلید در فرم محاسبه (bootstrap.fields)، و چند ستون ثابت جدول‌ها.
+    var DO_COL_FA_ = { outSheet: 'شیت خروجی', range: 'محدودهٔ چاپ', 'if': 'اگر', 'then': 'آنگاه', 'Have Price': 'دارای قیمت', 'HP Row (کلید ستون A)': 'ردیف فرم (کلید)' };
+    function doColFa_(name) {
+      var n = String(name || '').trim();
+      if (!n || /[\u0600-\u06FF]/.test(n.replace(/\(.*\)/, ''))) return '';
+      if (DO_COL_FA_[n]) return DO_COL_FA_[n];
+      var f = ((state.bootstrap && state.bootstrap.fields) || []).filter(function (x) { return String(x.key || '').trim() === n; })[0];
+      return f && f.header ? String(f.header).replace(/[:：]\s*$/, '').trim() : '';
+    }
+    function doColLabel_(name) {
+      var fa = doColFa_(name);
+      return fa ? escapeHtml(fa) + '<small class="do-key" dir="ltr">' + escapeHtml(String(name).trim()) + '</small>' : escapeHtml(name);
+    }
     function doField(t, ri, j) {
       var col = t.cols[j], v = doVal(t, ri, j), isNew = String(ri).charAt(0) === 'n';
       var r = isNew ? null : doRowOf(t, ri);
       var ro = r && r.f[j];
       var dirty = !isNew && Object.prototype.hasOwnProperty.call(dot.edits[t.id] || {}, ri + ':' + col.c);
       var at = ' data-do-cell="' + ri + ':' + j + '"';
-      var h = '<label class="do-f' + (dirty ? ' dirty' : '') + (ro ? ' ro' : '') + '"><span>' + escapeHtml(col.name) + '</span>';
+      var h = '<label class="do-f' + (dirty ? ' dirty' : '') + (ro ? ' ro' : '') + '"><span>' + doColLabel_(col.name) + '</span>';
       if (ro) h += '<textarea rows="1" readonly title="فرمول — فقط در شیت">' + escapeHtml(v) + '</textarea>';
       else if (col.kind === 'check') h += '<span class="do-chk"><input type="checkbox"' + at + (v ? ' checked' : '') + '> ' + (v ? 'بله' : 'خیر') + '</span>';
       else if (doIsMulti(t, j)) {
