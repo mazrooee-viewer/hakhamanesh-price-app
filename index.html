@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261202143858">
+  <meta name="x-build" content="20261202145044">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202143858" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202145044" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2448,6 +2448,27 @@
       var m = String(at || '').match(/(\d{1,2}):(\d{2})/);
       return m ? usdFaDigits_(m[1] + ':' + m[2]) : '';
     }
+    // تیکت ۴۴۸ (تصمیم مدیر 1405/09/11): ساعت نوار دلار «زمان آخرین به‌روزرسانی نرخ در tgju به وقت تهران» است، نه ساعت الان؛
+    // متن روشن: «به‌روز شده [تاریخ شمسی اگر امروز نیست] ساعت ۱۴:۳۹ به وقت تهران». num: پوشش عدد (bdi).
+    function usdJalaliOf_(at) {
+      var m = String(at || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (!m) return '';
+      try {
+        var parts = new Intl.DateTimeFormat('en-u-ca-persian', { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)));
+        var y = '', mo = '', d = '';
+        parts.forEach(function (x) { if (x.type === 'year') y = x.value; if (x.type === 'month') mo = x.value; if (x.type === 'day') d = x.value; });
+        return y && mo && d ? (y.match(/\d+/) || [''])[0] + '/' + mo + '/' + d : '';
+      } catch (e) { return ''; }
+    }
+    function usdUpdatedText_(at, num) {
+      var t = usdTimeText_(at);
+      if (!t) return '';
+      var jd = usdJalaliOf_(at);
+      var norm = function (x) { return String(x || '').replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }); };
+      var showDate = jd && norm(jd) !== norm(todayJalali());
+      return 'به‌روز شده ' + (showDate ? num(usdFaDigits_(jd)) + ' ' : '') + 'ساعت ' + num(t) + ' به وقت تهران';
+    }
     var AGE_LEVEL_ = { 'age-fresh': 0, 'age-week': 0, 'age-none': 0, 'age-warn': 1, 'age-old': 2 };
     function renderUsdBanner_(stats) {
       var el = document.getElementById('usd-banner');
@@ -2456,8 +2477,8 @@
       if (!latest || !stats.count) { el.hidden = true; return; }
       var num = function (t) { return '<bdi dir="ltr">' + escapeHtml(t) + '</bdi>'; };
       var head = latest.live ? 'دلار الان: ' : 'دلار (آخرین پایانی): ';
-      var tm = latest.live ? usdTimeText_(latest.at) : '';
-      var parts = [head + num(usdRialText_(latest.rate)) + ' ریال' + (tm ? ' · ساعت ' + num(tm) : '')];
+      var tm = latest.live ? usdUpdatedText_(latest.at, num) : '';
+      var parts = [head + num(usdRialText_(latest.rate)) + ' ریال' + (tm ? ' · ' + tm : '')];
       if (stats.bad) parts.push(num(usdFaDigits_(stats.bad)) + ' قلم با رشد دلار ۳٪ یا بیشتر');
       if (stats.warn) parts.push(num(usdFaDigits_(stats.warn)) + ' قلم بین ۲ تا ۳٪');
       if (!stats.bad && !stats.warn) parts.push('رشد دلار همهٔ قلم‌ها ۲٪ یا کمتر');
