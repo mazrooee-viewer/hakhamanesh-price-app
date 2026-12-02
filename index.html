@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261202142245">
+  <meta name="x-build" content="20261202143858">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202142245" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202143858" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3141,7 +3141,51 @@
       }
       if (id !== 'screen-sheets' && typeof osvStop === 'function') osvStop();
       updateBackFab();
+      phoneBackSync_(id);
     }
+
+    // ---- دکمهٔ Back خود گوشی (تیکت ۴۴۷؛ تصمیم مدیر 1405/09/11: مثل دکمهٔ «بازگشت» اپ؛ فقط صفحهٔ اول از اپ بیرون می‌رود) ----
+    // بیرون از صفحهٔ اول همیشه یک ورودی تاریخچه («نگهبان») هست؛ Back گوشی آن را برمی‌دارد و ما triggerAppBack را اجرا می‌کنیم.
+    // اگر هنوز بیرون از صفحهٔ اول ماندیم (هشدار ذخیره‌نشده، صفحهٔ میانی) نگهبان دوباره گذاشته می‌شود. برگشت با دکمهٔ خود اپ
+    // نگهبان را با history.back() مصرف می‌کند تا در صفحهٔ اول یک Back گوشی از اپ خارج شود.
+    // وب‌اپ Apps Script: google.script.history (iframe)؛ PWA: window.history.
+    var phoneBack_ = { armed: false, ignore: 0, inPop: false, last: 0 };
+    function phoneBackGas_() {
+      try { return window.google && google.script && google.script.history && typeof google.script.history.push === 'function' ? google.script.history : null; } catch (e) { return null; }
+    }
+    function phoneBackPush_() {
+      var g = phoneBackGas_();
+      try { if (g) g.push({ plBack: 1 }); else window.history.pushState({ plBack: 1 }, ''); phoneBack_.armed = true; } catch (e) {}
+    }
+    function phoneBackSync_(id) {
+      if (id !== 'screen-home') {
+        if (!phoneBack_.armed && !phoneBack_.inPop) phoneBackPush_();
+      } else if (phoneBack_.armed && !phoneBack_.inPop) {
+        phoneBack_.armed = false;
+        phoneBack_.ignore = Date.now();
+        try { window.history.back(); } catch (e) { phoneBack_.ignore = 0; }
+      }
+    }
+    function phoneBackOnPop_() {
+      var now = Date.now();
+      if (now - phoneBack_.last < 80) return; // popstate و change handler هر دو برای یک Back
+      phoneBack_.last = now;
+      if (phoneBack_.ignore && now - phoneBack_.ignore < 1500) { phoneBack_.ignore = 0; return; }
+      phoneBack_.ignore = 0;
+      phoneBack_.armed = false;
+      var active = document.querySelector('.screen.active');
+      var tb = document.getElementById('tb-layer');
+      phoneBack_.inPop = true;
+      try {
+        if (tb && tb.classList.contains('on') && typeof ticketBoxClose === 'function') ticketBoxClose();
+        else if (active && active.id !== 'screen-home') triggerAppBack();
+      } catch (e) {}
+      phoneBack_.inPop = false;
+      var now2 = document.querySelector('.screen.active');
+      if (now2 && now2.id !== 'screen-home') phoneBackPush_();
+    }
+    window.addEventListener('popstate', phoneBackOnPop_);
+    (function () { var g = phoneBackGas_(); if (g && typeof g.setChangeHandler === 'function') { try { g.setChangeHandler(phoneBackOnPop_); } catch (e) {} } })();
 
     function updateBackFab() {
       var fab = document.getElementById('back-fab');
