@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261202150034">
+  <meta name="x-build" content="20261202150136">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202150034" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202150136" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1196,6 +1196,7 @@
       </div>
 
       <div id="form-dock" class="form-dock">
+        <div class="package-only" id="pkg-issue-badge" style="text-align:center"></div>
         <div class="actions" id="form-main-actions">
           <button class="btn btn-main inquiry-only" id="issue" type="button" onclick="issuePdf()">صدور لیست قیمت</button>
           <button class="btn btn-ghost inquiry-only" id="finish" type="button" onclick="suspendProcess()">تعلیق</button>
@@ -1966,6 +1967,7 @@
       packageLists: [],
       profitTables: {},
       packageIssuing: '',
+      packageIssueAdopted: 0,
       formMode: 'inquiry',
       ignorePackageChange: false,
       profitTableRows: [],
@@ -5896,7 +5898,10 @@
         '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">مشاهده پوشه قیمت</a>';
     }
 
-    function packageBadgesHtml(archived) {
+    function packageBadgesHtml(archived, name) {
+      if (!archived && name && state.packageIssuing === name) {
+        return '<div class="pkg-badges"><span class="issue-badge running pkg-issuing">در حال صدور قیمت</span></div>';
+      }
       if (archived) {
         return '<div class="pkg-badges"><span class="pkg-badge invalid">ابطال شد</span></div>';
       }
@@ -5919,7 +5924,7 @@
           (last ? '<div class="pkg-meta">آخرین صدور: ' + escapeHtml(last.issueDate || '') +
             (last.version ? ' — ورژن ' + escapeHtml(String(last.version)) : '') +
             (last.expiryDate ? ' — اعتبار تا ' + escapeHtml(last.expiryDate) : '') + '</div>' : '<div class="pkg-meta">هنوز صادر نشده</div>') +
-          packageBadgesHtml(isArchived) +
+          packageBadgesHtml(isArchived, pkg.packageName) +
           packageFolderLinkHtml(last, isArchived) +
           '</div>';
       }).join('');
@@ -5961,6 +5966,7 @@
       packageCatalogFetch = runGas('getPackageCatalog').then(function (data) {
         packageCatalogFetch = null;
         applyPackageCatalogData(data);
+        if (data && data.issuing) adoptServerPackageIssue(data.issuing);
         writePackageCatalogCache();
         return data;
       }, function (err) {
@@ -6012,6 +6018,63 @@
       if (!btn) return;
       btn.disabled = !!busy;
       btn.textContent = busy ? 'در حال صدور...' : 'صدور لیست قیمت های پایه';
+    }
+
+    // تیکت‌های ۴۵۱ و ۴۵۲ (1405/09/11): برچسب «در حال صدور قیمت» روی کارت پکیج و بالای پیش‌نمایش؛
+    // صدور در سرور ثبت می‌شود (packageIssueStatus) تا بعد از reload هم برچسب بماند، صدور دوباره بسته شود و پایانش اعلام شود.
+    function renderPackageIssueUi() {
+      setBasePriceIssueBtn(!!state.packageIssuing);
+      var badge = document.getElementById('pkg-issue-badge');
+      if (badge) {
+        badge.innerHTML = (state.packageIssuing && state.previewPackageName === state.packageIssuing)
+          ? '<span class="issue-badge running pkg-issuing">در حال صدور قیمت</span>'
+          : (state.packageIssuing ? '<span class="issue-badge queued">در حال صدور پکیج دیگر: ' + escapeHtml(state.packageIssuing) + '</span>' : '');
+      }
+      var scr = document.getElementById('screen-packages');
+      if (scr && scr.classList.contains('active')) renderPackageCatalog();
+    }
+
+    var pkgIssueWatchTimer = null;
+    // صدوری که این صفحه شروع نکرده (مثلاً بعد از reload): از سرور گرفته و تا پایانش هر ۱۵ ثانیه پیگیری می‌شود.
+    function adoptServerPackageIssue(running) {
+      if (!running || !running.name) return;
+      if (state.packageIssuing && !state.packageIssueAdopted) return;
+      state.packageIssuing = running.name;
+      state.packageIssueAdopted = Number(running.at) || 1;
+      renderPackageIssueUi();
+      if (!pkgIssueWatchTimer) pkgIssueWatchTimer = setTimeout(watchServerPackageIssue, 15000);
+    }
+
+    function watchServerPackageIssue() {
+      pkgIssueWatchTimer = null;
+      runGasQuiet('packageIssueStatus').then(function (st) {
+        if (st && st.running && st.running.name) {
+          adoptServerPackageIssue(st.running);
+          return;
+        }
+        if (!state.packageIssueAdopted) return;
+        var since = state.packageIssueAdopted;
+        var name = state.packageIssuing;
+        state.packageIssuing = '';
+        state.packageIssueAdopted = 0;
+        renderPackageIssueUi();
+        var last = st && st.last;
+        if (last && last.name === name && Number(last.at) >= since) {
+          if (last.error) toast('صدور پکیج «' + (last.displayName || name) + '» انجام نشد: ' + last.error, true);
+          else if ((last.failed || []).length) toast('پکیج «' + (last.displayName || name) + '» صادر شد ولی ناقص: ' + last.failed.join(' و '), true);
+          else toast('لیست قیمت پکیج «' + (last.displayName || name) + '» صادر شد');
+        }
+        loadPackages();
+      }).catch(function () {
+        if (state.packageIssueAdopted && !pkgIssueWatchTimer) pkgIssueWatchTimer = setTimeout(watchServerPackageIssue, 30000);
+      });
+    }
+
+    function checkServerPackageIssue() {
+      if (state.packageIssuing && !state.packageIssueAdopted) return;
+      runGasQuiet('packageIssueStatus').then(function (st) {
+        if (st && st.running) adoptServerPackageIssue(st.running);
+      }).catch(function () {});
     }
 
     // صدور پکیج پایه فقط بعد از دیدن و تأیید جدول تفاوت قیمت (درخواست مدیر ۱۴۰۵/۰۹/۰۵)
@@ -6256,13 +6319,14 @@
       if (!packageName) return toast('پکیج انتخاب نشده', true);
       if (state.packageIssuing) return toast('صبر کنید تا صدور پکیج جاری تمام شود', true);
       state.packageIssuing = packageName;
-      setBasePriceIssueBtn(true);
+      state.packageIssueAdopted = 0;
+      renderPackageIssueUi();
       toast(allowPriceMismatch ? 'ادامه صدور پکیج' : 'بررسی قیمت‌ها و صدور پکیج شروع شد؛ چند دقیقه صبر کنید');
       runGas('issuePackagePrice', packageName, allowPriceMismatch === true).then(function (res) {
         if (res && res.needPriceConfirm) {
           askPriceRuleConfirm(res.messages).then(function (ok) {
             state.packageIssuing = '';
-            setBasePriceIssueBtn(false);
+            renderPackageIssueUi();
             if (!ok) {
               toast('صدور متوقف شد');
               return;
@@ -6277,10 +6341,11 @@
         if (failed.length) toast('صادر شد ولی ناقص: ' + failed.join(' و ') + baseNote, true);
         else toast('لیست قیمت پکیج صادر شد' + baseNote);
         state.packageIssuing = '';
-        setBasePriceIssueBtn(false);
+        renderPackageIssueUi();
+        loadPackages();
       }).catch(function (err) {
         state.packageIssuing = '';
-        setBasePriceIssueBtn(false);
+        renderPackageIssueUi();
         toast((err && err.message) || 'صدور انجام نشد', true);
       });
     }
@@ -6573,6 +6638,7 @@
       showScreen('screen-form');
       loadPackageProfitTable(data.packageName);
       fillInquiryForm(data);
+      renderPackageIssueUi();
     }
 
     function backFromForm() {
@@ -6581,7 +6647,7 @@
         state.previewPackageName = '';
         document.getElementById('screen-form').classList.remove('package-preview');
         document.getElementById('form-back').textContent = 'بازگشت';
-        setBasePriceIssueBtn(false);
+        renderPackageIssueUi();
         openPackages();
         return;
       }
@@ -8161,6 +8227,7 @@
       }
     }
     setTimeout(syncServerIssueQueue, 1500);
+    setTimeout(checkServerPackageIssue, 2500);
     runGas('getSalesBootstrap').then(function (data) {
       state.bootstrap = data;
       if (pf()) pf().writeBootstrap(data);
