@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261202145515">
+  <meta name="x-build" content="20261202150034">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202145515" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202150034" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3206,6 +3206,26 @@
       var now2 = document.querySelector('.screen.active');
       if (now2 && now2.id !== 'screen-home') phoneBackPush_();
     }
+    // ---- روشن ماندن صفحهٔ گوشی تا وقتی اپ جلوی صفحه است (تیکت ۴۵۰؛ تصمیم مدیر 1405/09/11: همیشه روشن) ----
+    // قابلیت روشن نگه‌داشتن صفحهٔ مرورگر؛ با رفتن به برنامهٔ دیگر خودش آزاد می‌شود و با برگشت دوباره گرفته می‌شود.
+    // اگر مرورگر یا قاب گوگل اجازه ندهد، بی‌صدا رد می‌شود (اپ نصب‌شده روی گوشی کار می‌کند).
+    var wakeLock_ = { lock: null, pending: false };
+    function keepScreenAwake_() {
+      try {
+        if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+        if (document.visibilityState !== 'visible' || wakeLock_.lock || wakeLock_.pending) return;
+        wakeLock_.pending = true;
+        navigator.wakeLock.request('screen').then(function (l) {
+          wakeLock_.pending = false;
+          wakeLock_.lock = l;
+          if (l && l.addEventListener) l.addEventListener('release', function () { wakeLock_.lock = null; });
+        }).catch(function () { wakeLock_.pending = false; });
+      } catch (e) { wakeLock_.pending = false; }
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') keepScreenAwake_(); });
+    // بعضی مرورگرها درخواست را فقط بعد از لمس کاربر می‌پذیرند
+    document.addEventListener('pointerdown', keepScreenAwake_, true);
+    setTimeout(keepScreenAwake_, 0);
     window.addEventListener('popstate', phoneBackOnPop_);
     (function () { var g = phoneBackGas_(); if (g && typeof g.setChangeHandler === 'function') { try { g.setChangeHandler(phoneBackOnPop_); } catch (e) {} } })();
 
