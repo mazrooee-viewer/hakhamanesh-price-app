@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261202152203">
+  <meta name="x-build" content="20261202154127">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202152203" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261202154127" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -795,6 +795,12 @@
     .fd-find a { font-size: 11px; color: #0f766e; font-weight: 700; text-decoration: none; }
     .fd-find.fresh { background: linear-gradient(90deg, transparent, #f0fdfa); }
     .fd-info { font-size: 12px; color: var(--muted); line-height: 1.8; }
+    .fd-rb-st { font-size: 12px; line-height: 1.9; color: #334155; }
+    .fd-rb-st .ok { color: #166534; font-weight: 800; }
+    .fd-rb-st .bad { color: #b91c1c; font-weight: 800; }
+    #fd-rb-code { width: 100%; box-sizing: border-box; min-height: 70px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-family: monospace; font-size: 11px; direction: ltr; margin-top: 8px; }
+    .fd-rb-acts { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    body[data-prices-only="1"] #fd-rb-card { display: none; }
     .pu-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .pu-tab { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; text-align: right; font-family: inherit; color: var(--navy); cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
     .pu-tab.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
@@ -1500,7 +1506,18 @@
         <div id="fd-form-wrap" hidden></div>
         <div id="fd-channels"></div>
       </div>
+      <div class="fd-card" id="fd-rb-card">
+        <h3>روبیکا (حساب ایزوله) <span class="fd-sub">فقط خواندن · فاصلهٔ تصادفی ۱۲ تا ۳۵ دقیقه · ۱ تا ۷ صبح خاموش</span></h3>
+        <div class="fd-rb-st" id="fd-rb-status">—</div>
+        <details id="fd-rb-setup"><summary class="fd-sub" style="cursor:pointer;margin-top:6px">ثبت یا تعویض کد نشست</summary>
+          <div class="fd-info" style="margin-top:6px">یک‌بار روی کامپیوتر: <code>pip install rubpy</code> و بعد <code>python rubika_login.py</code> (فایل در ریپو: <code>1-Price list/tools/rubika_login.py</code>). شمارهٔ حساب ایزوله و کد پیامکی را بزنید؛ متن فایل <code>rubika_session.txt</code> را این‌جا بچسبانید. این کد مثل رمز حساب است؛ جای دیگری نفرستید.</div>
+          <textarea id="fd-rb-code" placeholder="کد نشست روبیکا"></textarea>
+          <div class="fd-rb-acts"><button class="btn btn-main" type="button" onclick="fdRbSave()">ذخیره و آزمودن</button></div>
+        </details>
+        <div class="fd-rb-acts"><button class="fd-mini" type="button" onclick="fdRbTest()">آزمودن اتصال</button><button class="fd-mini danger" type="button" id="fd-rb-remove" onclick="fdRbRemove()">حذف نشست</button></div>
+      </div>
       <div class="fd-card fd-info">
+        <b>روبیکا</b> با حساب ایزوله خودکار خوانده می‌شود (کارت بالا)؛ حساب باید عضو کانال تأمین‌کننده باشد. کانال خصوصی: شناسهٔ GUID کانال را به‌جای نشانی بنویسید.<br>
         <b>روبیکا و واتساپ</b> پیش‌نمایش عمومی ندارند و پایش خودکارشان ممکن نیست: پست را به ربات تلگرام هخامنش فوروارد یا Share کنید (از گوشی مدیر یا مسئول قیمت). همین‌طور هر عکس یا PDF که مستقیم به ربات بفرستید خودکار آپلود می‌شود؛ برای نسبت دادن به یک کانال در کپشن بنویسید «کانال: نام تأمین‌کننده». PDFهای کانال تلگرام هم از پیش‌نمایش وب دانلودشدنی نیستند و همین راه را دارند.<br>
         <b>واحد و مالیات</b> اگر «خودکار» باشد به ترتیب از: تنظیم کانال ← مقایسه با قیمت‌های قبلی همان کلیدها در All ← نوشتهٔ لیست (ریال / تومان / بدون مالیات…) ← آخرین لیست همان کانال. اگر قطعی نشود، چیزی ثبت نمی‌شود و فایل در «عکس‌های بررسی» آپلودر می‌ماند.
       </div>
@@ -4596,6 +4613,7 @@
       if (link) { link.href = b.sheetUrl || '#'; link.style.display = puPricesOnly() ? 'none' : ''; }
       document.getElementById('fd-meta').textContent = (b.enabled ? 'پایش روشن · هر ۱۰ دقیقه' : 'پایش خاموش') + ' · ' + puFa((b.channels || []).length) + ' کانال';
       document.getElementById('fd-fresh').textContent = b.fresh ? puFa(b.fresh) + ' تازه' : '';
+      fdRbRender(b.rubika);
       var finds = b.finds || [];
       var fresh = b.fresh || 0, shownFresh = 0;
       document.getElementById('fd-finds').innerHTML = finds.length ? finds.map(function (f) {
@@ -4623,6 +4641,50 @@
           '</b> · واحد: <b>' + escapeHtml(lbl('units', c.unit)) + '</b> · مالیات: <b>' + escapeHtml(lbl('taxes', c.tax)) + '</b><br>' +
           escapeHtml(puFa(c.status || '')) + (c.checked ? ' · بررسی: ' + escapeHtml(puFa(c.checked)) : '') + (c.lastList ? ' · آخرین لیست: ' + escapeHtml(puFa(c.lastList)) : '') + '</div></div>';
       }).join('') : '<div class="empty" style="padding:20px">کانالی ثبت نشده است. «+ افزودن کانال» را بزنید.</div>';
+    }
+    function fdRbRender(rb) {
+      var el = document.getElementById('fd-rb-status');
+      if (!el) return;
+      rb = rb || {};
+      var lines = [];
+      if (!rb.configured) lines.push('<span class="bad">نشست ثبت نشده</span> — تا ثبت نشود، پست‌های روبیکا را به ربات تلگرام فوروارد کنید.');
+      else {
+        lines.push('<span class="ok">متصل</span>' + (rb.name ? ' · حساب: ' + escapeHtml(rb.name) : '') + (rb.phoneTail ? ' · ‎…' + escapeHtml(puFa(rb.phoneTail)) : ''));
+        if (rb.okAt) lines.push('آخرین خواندن موفق: ' + escapeHtml(puFa(new Date(rb.okAt).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', month: 'numeric', day: 'numeric' }))));
+        if (rb.nextAt) lines.push('نوبت بعدی حدود ساعت ' + escapeHtml(puFa(rb.nextAt)));
+        if (rb.coolUntil) lines.push('<span class="bad">مکث بعد از محدودیت روبیکا تا ' + escapeHtml(puFa(rb.coolUntil)) + '</span>');
+      }
+      if (rb.error) lines.push('<span class="bad">' + escapeHtml(rb.error) + '</span>');
+      if (rb.test) lines.push(escapeHtml(rb.test));
+      el.innerHTML = lines.join('<br>');
+      document.getElementById('fd-rb-remove').hidden = !rb.configured;
+      var setup = document.getElementById('fd-rb-setup');
+      if (setup && !rb.configured) setup.open = true;
+    }
+    function fdRbSave() {
+      var code = (document.getElementById('fd-rb-code').value || '').trim();
+      if (!code) { toast('کد نشست را بچسبانید', true); return; }
+      document.getElementById('fd-rb-status').textContent = 'در حال آزمودن نشست...';
+      runGas('savePriceFinderRubikaSession', code).then(function (st) {
+        document.getElementById('fd-rb-code').value = '';
+        document.getElementById('fd-rb-setup').open = false;
+        if (fdState.board) fdState.board.rubika = st;
+        fdRbRender(st); toast('نشست روبیکا ذخیره شد');
+        fdLoad(false);
+      }).catch(function (err) {
+        fdRbRender(fdState.board && fdState.board.rubika);
+        toast((err && err.message) || 'نشست ذخیره نشد', true);
+      });
+    }
+    function fdRbTest() {
+      document.getElementById('fd-rb-status').textContent = 'در حال آزمودن...';
+      runGas('testPriceFinderRubika').then(function (st) { if (fdState.board) fdState.board.rubika = st; fdRbRender(st); })
+        .catch(function (err) { toast((err && err.message) || 'آزمودن انجام نشد', true); fdRbRender(fdState.board && fdState.board.rubika); });
+    }
+    function fdRbRemove() {
+      if (!confirm('نشست روبیکا حذف شود؟ پایش روبیکا متوقف می‌شود.')) return;
+      runGas('removePriceFinderRubikaSession').then(function (st) { if (fdState.board) fdState.board.rubika = st; fdRbRender(st); fdLoad(false); toast('نشست حذف شد'); })
+        .catch(function (err) { toast((err && err.message) || 'حذف نشد', true); });
     }
     function fdOpts(map, sel) {
       var o = (fdState.board && fdState.board.options && fdState.board.options[map]) || {};
