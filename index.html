@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261203142043">
+  <meta name="x-build" content="20261203142202">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203142043" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203142202" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -778,9 +778,22 @@
     .fd-form .fd-acts { grid-column: 1 / -1; display: flex; gap: 8px; }
     .fd-form .fd-acts .btn { flex: 1; }
     .fd-find { border-top: 1px solid #f1f5f9; padding: 10px 0; }
+    .fd-plats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .fd-plats:empty { display: none; }
+    .fd-chip { border: 1px solid var(--line); background: #fff; color: #334155; border-radius: 14px; padding: 4px 11px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .fd-chip b { color: #64748b; font-weight: 700; margin-inline-start: 3px; }
+    .fd-chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .fd-chip.on b { color: #cbd5e1; }
+    .fd-day { font-size: 11px; font-weight: 800; color: #64748b; background: #f1f5f9; border-radius: 8px; padding: 3px 10px; margin: 10px 0 2px; display: inline-block; }
+    .fd-day + .fd-find { border-top: 0; }
+    .fd-find-main { min-width: 0; }
+    .fd-find-file { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--navy); min-width: 0; }
+    .fd-fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fd-ico { flex: none; }
+    .fd-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
     .fd-find:first-of-type { border-top: 0; }
     .fd-find-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .fd-find-title { font-weight: 800; font-size: 13px; color: var(--navy); }
+    .fd-find-title { font-weight: 700; font-size: 12px; color: #334155; margin-top: 2px; }
     .fd-find-time { font-size: 11px; color: var(--muted); direction: rtl; }
     .fd-st { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
     .fd-st.done { background: #dcfce7; color: #166534; }
@@ -1499,6 +1512,8 @@
       </div>
       <div class="fd-card">
         <h3>یافته‌های اخیر <span class="fd-sub" id="fd-fresh"></span></h3>
+        <div class="fd-sub" style="margin:-4px 0 8px">به ترتیب زمان دانلود — جدیدترین بالا</div>
+        <div class="fd-plats" id="fd-plats"></div>
         <div id="fd-finds"><div class="empty">در حال بارگذاری...</div></div>
       </div>
       <div class="fd-card">
@@ -4614,23 +4629,7 @@
       document.getElementById('fd-meta').textContent = (b.enabled ? 'پایش روشن · هر ۱۰ دقیقه' : 'پایش خاموش') + ' · ' + puFa((b.channels || []).length) + ' کانال';
       document.getElementById('fd-fresh').textContent = b.fresh ? puFa(b.fresh) + ' تازه' : '';
       fdRbRender(b.rubika);
-      var finds = b.finds || [];
-      var fresh = b.fresh || 0, shownFresh = 0;
-      document.getElementById('fd-finds').innerHTML = finds.length ? finds.map(function (f) {
-        var isFresh = (f.status === 'ثبت شد' || f.status === 'نیاز به بررسی') && shownFresh++ < fresh;
-        var nums = f.rows !== '' && f.rows != null && String(f.rows) !== '' ? '<div class="fd-nums">' +
-          '<span>ردیف <b>' + puFa(f.rows || 0) + '</b></span><span>تطبیق <b>' + puFa(f.matched || 0) + '</b></span>' +
-          '<span>ثبت شد <b>' + puFa(f.written || 0) + '</b></span><span>بدون تغییر <b>' + puFa(f.unchanged || 0) + '</b></span>' +
-          (Number(f.review) ? '<span>نیاز به بررسی <b>' + puFa(f.review) + '</b></span>' : '') + '</div>' : '';
-        var meta = [f.category, f.brand, f.unit, f.tax].filter(function (x) { return x; }).join(' · ');
-        return '<div class="fd-find' + (isFresh ? ' fresh' : '') + '"><div class="fd-find-top"><div><div class="fd-find-title">' + escapeHtml(f.channel || '') +
-          ' <span class="fd-sub">' + escapeHtml((f.platform || '') + (f.kind ? ' · ' + f.kind : '')) + '</span></div>' +
-          '<div class="fd-find-time">' + escapeHtml(puFa(f.time || '')) + (meta ? ' — ' + escapeHtml(meta) : '') + '</div></div>' +
-          '<span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></div>' + nums +
-          (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') +
-          (f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '') +
-          (f.status === 'نیاز به بررسی' ? ' &nbsp; <a href="#" onclick="event.preventDefault(); openUploader(null);">باز کردن آپلودر ↗</a>' : '') + '</div>';
-      }).join('') : '<div class="empty">هنوز لیستی پیدا نشده است.</div>';
+      fdRenderFinds();
       var chans = b.channels || [];
       var lbl = function (map, k) { return (b.options && b.options[map] && b.options[map][k]) || k; };
       document.getElementById('fd-channels').innerHTML = chans.length ? chans.map(function (c) {
@@ -4641,6 +4640,47 @@
           '</b> · واحد: <b>' + escapeHtml(lbl('units', c.unit)) + '</b> · مالیات: <b>' + escapeHtml(lbl('taxes', c.tax)) + '</b><br>' +
           escapeHtml(puFa(c.status || '')) + (c.checked ? ' · بررسی: ' + escapeHtml(puFa(c.checked)) : '') + (c.lastList ? ' · آخرین لیست: ' + escapeHtml(puFa(c.lastList)) : '') + '</div></div>';
       }).join('') : '<div class="empty" style="padding:20px">کانالی ثبت نشده است. «+ افزودن کانال» را بزنید.</div>';
+    }
+    // یافته‌ها به ترتیب زمان دانلود (سرور مرتب می‌کند)، با سرفصل هر روز و فیلتر پیام‌رسان (1405/09/12)
+    function fdSetPlat(p) { fdState.plat = p; try { localStorage.setItem('pfPlat', p); } catch (e) {} fdRenderFinds(); }
+    function fdRenderFinds() {
+      var b = fdState.board || {};
+      var all = b.finds || [];
+      if (fdState.plat == null) { try { fdState.plat = localStorage.getItem('pfPlat') || ''; } catch (e) { fdState.plat = ''; } }
+      var plats = [];
+      all.forEach(function (f) { if (f.platform && plats.indexOf(f.platform) < 0) plats.push(f.platform); });
+      if (fdState.plat && plats.indexOf(fdState.plat) < 0) fdState.plat = '';
+      var chips = document.getElementById('fd-plats');
+      chips.innerHTML = plats.length > 1 ? [''].concat(plats).map(function (p) {
+        var n = p ? all.filter(function (f) { return f.platform === p; }).length : all.length;
+        return '<button type="button" class="fd-chip' + (fdState.plat === p ? ' on' : '') + '" onclick="fdSetPlat(' + escapeHtml(JSON.stringify(p)) + ')">' +
+          escapeHtml(p || 'همه') + ' <b>' + puFa(n) + '</b></button>';
+      }).join('') : '';
+      var finds = fdState.plat ? all.filter(function (f) { return f.platform === fdState.plat; }) : all;
+      var day = '', html = '';
+      finds.forEach(function (f) {
+        var when = String(f.dlAt || f.time || '');
+        var d = when.split(' ')[0], clock = when.split(' ')[1] || '';
+        if (d !== day) { day = d; html += '<div class="fd-day">' + escapeHtml(puFa(d || 'بدون تاریخ')) + '</div>'; }
+        var nums = f.rows !== '' && f.rows != null && String(f.rows) !== '' ? '<div class="fd-nums">' +
+          '<span>ردیف <b>' + puFa(f.rows || 0) + '</b></span><span>تطبیق <b>' + puFa(f.matched || 0) + '</b></span>' +
+          '<span>ثبت شد <b>' + puFa(f.written || 0) + '</b></span><span>بدون تغییر <b>' + puFa(f.unchanged || 0) + '</b></span>' +
+          (Number(f.review) ? '<span>نیاز به بررسی <b>' + puFa(f.review) + '</b></span>' : '') + '</div>' : '';
+        var meta = [f.category, f.brand, f.unit, f.tax].filter(function (x) { return x; }).join(' · ');
+        var icon = f.kind === 'PDF' ? '📄' : f.kind === 'عکس' ? '🖼' : '📝';
+        var title = f.fileName || ((f.kind || 'فایل') + (f.post ? ' · پست ' + f.post : ''));
+        html += '<div class="fd-find' + (f.fresh ? ' fresh' : '') + '"><div class="fd-find-top"><div class="fd-find-main">' +
+          '<div class="fd-find-file"><span class="fd-ico">' + icon + '</span><span class="fd-fname" dir="auto">' + escapeHtml(title) + '</span></div>' +
+          '<div class="fd-find-title">' + escapeHtml(f.channel || '') + ' <span class="fd-sub">' + escapeHtml(f.platform || '') + '</span></div>' +
+          '<div class="fd-find-time">' + (f.dlAt ? 'دانلود ساعت ' : 'ثبت ساعت ') + escapeHtml(puFa(clock)) + (meta ? ' — ' + escapeHtml(meta) : '') + '</div></div>' +
+          '<span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></div>' + nums +
+          (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') +
+          '<div class="fd-links">' +
+          (f.file ? '<a href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener">مشاهدهٔ فایل ↗</a>' : '') +
+          (f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '') +
+          (f.status === 'نیاز به بررسی' ? '<a href="#" onclick="event.preventDefault(); openUploader(null);">باز کردن آپلودر ↗</a>' : '') + '</div></div>';
+      });
+      document.getElementById('fd-finds').innerHTML = html || '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
     }
     function fdRbRender(rb) {
       var el = document.getElementById('fd-rb-status');
