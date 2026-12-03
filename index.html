@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261203142330">
+  <meta name="x-build" content="20261203142520">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203142330" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203142520" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2784,12 +2784,13 @@
       if (eq(values.floorDoor, 'ندارد')) prices.floorDoor = '0';
       if (door) {
         var doorMul = values.input === 'ساده' ? 1 : 2;
-        prices.floorDoor = fmtPrice(roundToman(door.floorPrice * stops));
+        // درب طبقه و کابین گرد نمی‌شوند (تصمیم مدیر 1405/09/12، مثل ROUND(...,0) فرم محاسبه!D29:D30)
+        prices.floorDoor = fmtPrice(Math.round(door.floorPrice * stops));
         if (!eq(values.floorDoor, 'ندارد')) markFresh_('floorDoor', door.floorKey);
         if (values.cabinDoor === 'ندارد') prices.cabinDoor = '';
         else {
           var cabinRow = eq(doorRowType, 'لولایی') ? hingedCabinDoorRow(values, eng) : door;
-          prices.cabinDoor = fmtPrice(roundToman((cabinRow ? cabinRow.cabinPrice : 0) * doorMul));
+          prices.cabinDoor = fmtPrice(Math.round((cabinRow ? cabinRow.cabinPrice : 0) * doorMul));
           if (cabinRow) markFresh_('cabinDoor', cabinRow.cabinKey);
         }
       }
