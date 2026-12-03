@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261203145843">
+  <meta name="x-build" content="20261203150948">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203145843" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203150948" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3229,8 +3229,12 @@
       pct.textContent = 'دریافت از شیت ' + loadFaDigits_(n) + '٪' + (ids.length > 1 ? ' (' + loadFaDigits_(ids.length) + ')' : '');
       pct.style.display = 'block';
     }
+    // نوار و درصد «دریافت از شیت» به درخواست مدیر برداشته شد (1405/09/12: «لودینگ اذیت‌کننده است»)؛ LOAD_BAR_ON_ = false.
+    // loadBegin/loadTrack سر جایشان می‌مانند (بی‌اثر) تا فراخوان‌ها دست نخورند؛ برای برگرداندن کافی است true شود.
+    var LOAD_BAR_ON_ = false;
     // شروع یک خواندن؛ تابع برگشتی را با ok=true/false در پایان صدا بزن
     function loadBegin(key) {
+      if (!LOAD_BAR_ON_) return function () {};
       var id = ++loadState.seq, t0 = Date.now(), ended = false;
       loadState.jobs[id] = { t0: t0, est: loadEst_(key) };
       if (!loadState.timer) loadState.timer = setInterval(loadPaint_, 150);
