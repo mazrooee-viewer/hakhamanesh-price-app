@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261203143445">
+  <meta name="x-build" content="20261203144501">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203143445" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203144501" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -792,6 +792,26 @@
     a.fd-fname { color: var(--navy); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; }
     .fd-ico { flex: none; }
     .fd-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+    .fd-tbl-wrap { overflow-x: auto; margin: 0 -12px; padding: 0 12px; -webkit-overflow-scrolling: touch; }
+    .fd-tbl { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; }
+    .fd-tbl th { text-align: right; font-size: 10.5px; font-weight: 700; color: #94a3b8; padding: 6px 6px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    .fd-tbl td { padding: 8px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: #334155; }
+    .fd-tbl td b { display: block; font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .fd-tbl td i { display: block; font-style: normal; font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
+    .fd-tr { cursor: pointer; }
+    .fd-tr:hover td { background: #f8fafc; }
+    .fd-tr.fresh td:first-child { box-shadow: inset -3px 0 0 #0f766e; }
+    .fd-tr.open td { background: #f8fafc; border-bottom-color: transparent; }
+    .fd-c-file { max-width: 120px; }
+    .fd-c-ch b { max-width: 74px; overflow: hidden; text-overflow: ellipsis; }
+    .fd-tbl td.fd-c-time, .fd-tbl td.fd-c-st { padding-inline: 4px; }
+    .fd-c-file .fd-ico { font-size: 12px; margin-inline-end: 4px; }
+    .fd-c-file .fd-fname { display: inline-block; max-width: 96px; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fd-c-num { text-align: center; font-weight: 700; white-space: nowrap; }
+    .fd-c-st { white-space: nowrap; }
+    .fd-c-st .fd-st { font-size: 10.5px; padding: 2px 8px; }
+    .fd-tr-detail td { background: #f8fafc; padding: 0 8px 10px; }
+    .fd-det { font-size: 11px; color: #475569; }
     .fd-find:first-of-type { border-top: 0; }
     .fd-find-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .fd-find-title { font-weight: 700; font-size: 12px; color: #334155; margin-top: 2px; }
@@ -4644,6 +4664,7 @@
       }).join('') : '<div class="empty" style="padding:20px">کانالی ثبت نشده است. «+ افزودن کانال» را بزنید.</div>';
     }
     // یافته‌ها به ترتیب زمان دانلود (سرور مرتب می‌کند)، با سرفصل هر روز و فیلتر پیام‌رسان (1405/09/12)
+    function fdToggleRow(id) { fdState.open = fdState.open || {}; fdState.open[id] = !fdState.open[id]; fdRenderFinds(); }
     function fdSetPlat(p) { fdState.plat = p; try { localStorage.setItem('pfPlat', p); } catch (e) {} fdRenderFinds(); }
     function fdRenderFinds() {
       var b = fdState.board || {};
@@ -4659,31 +4680,39 @@
           escapeHtml(p || 'همه') + ' <b>' + puFa(n) + '</b></button>';
       }).join('') : '';
       var finds = fdState.plat ? all.filter(function (f) { return f.platform === fdState.plat; }) : all;
-      var day = '', html = '';
-      finds.forEach(function (f) {
+      // جدول مینیمال: هر فایل یک ردیف؛ توضیح و لینک‌ها با زدن روی ردیف (1405/09/12)
+      fdState.open = fdState.open || {};
+      var rowsHtml = finds.map(function (f) {
         var when = String(f.dlAt || f.time || '');
-        var d = when.split(' ')[0], clock = when.split(' ')[1] || '';
-        if (d !== day) { day = d; html += '<div class="fd-day">' + escapeHtml(puFa(d || 'بدون تاریخ')) + '</div>'; }
-        var nums = f.rows !== '' && f.rows != null && String(f.rows) !== '' ? '<div class="fd-nums">' +
-          '<span>ردیف <b>' + puFa(f.rows || 0) + '</b></span><span>تطبیق <b>' + puFa(f.matched || 0) + '</b></span>' +
-          '<span>ثبت شد <b>' + puFa(f.written || 0) + '</b></span><span>بدون تغییر <b>' + puFa(f.unchanged || 0) + '</b></span>' +
-          (Number(f.review) ? '<span>نیاز به بررسی <b>' + puFa(f.review) + '</b></span>' : '') + '</div>' : '';
-        var meta = [f.category, f.brand, f.unit, f.tax].filter(function (x) { return x; }).join(' · ');
+        var d = when.split(' ')[0] || '', clock = (when.split(' ')[1] || '');
         var icon = f.kind === 'PDF' ? '📄' : f.kind === 'عکس' ? '🖼' : '📝';
-        var title = f.fileName || ((f.kind || 'فایل') + (f.post ? ' · پست ' + f.post : ''));
-        html += '<div class="fd-find' + (f.fresh ? ' fresh' : '') + '"><div class="fd-find-top"><div class="fd-find-main">' +
-          '<div class="fd-find-file"><span class="fd-ico">' + icon + '</span>' + (f.file
-            ? '<a class="fd-fname" dir="auto" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" title="باز کردن در درایو">' + escapeHtml(title) + '</a>'
-            : '<span class="fd-fname" dir="auto">' + escapeHtml(title) + '</span>') + '</div>' +
-          '<div class="fd-find-title">' + escapeHtml(f.channel || '') + ' <span class="fd-sub">' + escapeHtml(f.platform || '') + '</span></div>' +
-          '<div class="fd-find-time">' + (f.dlAt ? 'دانلود ساعت ' : 'ثبت ساعت ') + escapeHtml(puFa(clock)) + (meta ? ' — ' + escapeHtml(meta) : '') + '</div></div>' +
-          '<span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></div>' + nums +
-          (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') +
-          '<div class="fd-links">' +
-          (f.file ? '<a href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener">مشاهدهٔ فایل ↗</a>' : '') +
-          (f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '') +
-          (f.status === 'نیاز به بررسی' ? '<a href="#" onclick="event.preventDefault(); openUploader(null);">باز کردن آپلودر ↗</a>' : '') + '</div></div>';
-      });
+        var title = f.fileName || ((f.kind || 'فایل') + (f.post ? ' ' + f.post : ''));
+        var fileCell = f.file
+          ? '<a class="fd-fname" dir="auto" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</a>'
+          : '<span class="fd-fname" dir="auto" title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</span>';
+        var hasNums = f.rows !== '' && f.rows != null && String(f.rows) !== '';
+        var open = !!fdState.open[f.id];
+        var links = [
+          f.file ? '<a href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener">مشاهدهٔ فایل ↗</a>' : '',
+          f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '',
+          f.status === 'نیاز به بررسی' ? '<a href="#" onclick="event.preventDefault(); openUploader(null);">باز کردن آپلودر ↗</a>' : ''
+        ].filter(function (x) { return x; }).join('');
+        var detail = [f.unit ? 'واحد: ' + escapeHtml(f.unit) : '', f.tax ? 'مالیات: ' + escapeHtml(f.tax) : '',
+          hasNums && Number(f.unchanged) ? 'بدون تغییر: ' + puFa(f.unchanged) : '', hasNums && Number(f.review) ? 'نیاز به بررسی: ' + puFa(f.review) : '']
+          .filter(function (x) { return x; }).join(' · ');
+        return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + '" onclick="fdToggleRow(' + escapeHtml(JSON.stringify(f.id)) + ')">' +
+          '<td class="fd-c-time"><b>' + escapeHtml(puFa(clock.slice(0, 5))) + '</b><i>' + escapeHtml(puFa(d.slice(5))) + '</i></td>' +
+          '<td class="fd-c-ch" title="' + escapeHtml(f.channel || '') + '"><b>' + escapeHtml(f.channel || '') + '</b><i>' + escapeHtml(f.platform || '') + '</i></td>' +
+          '<td class="fd-c-file"><span class="fd-ico">' + icon + '</span>' + fileCell + '</td>' +
+          '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
+          '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
+          '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
+          '<td class="fd-c-num">' + (hasNums ? puFa(f.written || 0) : '—') + '</td>' +
+          '</tr>' +
+          (open ? '<tr class="fd-tr-detail"><td colspan="7">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
+            (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</td></tr>' : '');
+      }).join('');
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th>فایل</th><th>وضعیت</th><th>برند</th><th>تطبیق</th><th>ثبت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
       document.getElementById('fd-finds').innerHTML = html || '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
     }
     function fdRbRender(rb) {
