@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261203142520">
+  <meta name="x-build" content="20261203143445">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203142520" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203143445" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -789,6 +789,7 @@
     .fd-find-main { min-width: 0; }
     .fd-find-file { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--navy); min-width: 0; }
     .fd-fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    a.fd-fname { color: var(--navy); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; }
     .fd-ico { flex: none; }
     .fd-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
     .fd-find:first-of-type { border-top: 0; }
@@ -4671,7 +4672,9 @@
         var icon = f.kind === 'PDF' ? '📄' : f.kind === 'عکس' ? '🖼' : '📝';
         var title = f.fileName || ((f.kind || 'فایل') + (f.post ? ' · پست ' + f.post : ''));
         html += '<div class="fd-find' + (f.fresh ? ' fresh' : '') + '"><div class="fd-find-top"><div class="fd-find-main">' +
-          '<div class="fd-find-file"><span class="fd-ico">' + icon + '</span><span class="fd-fname" dir="auto">' + escapeHtml(title) + '</span></div>' +
+          '<div class="fd-find-file"><span class="fd-ico">' + icon + '</span>' + (f.file
+            ? '<a class="fd-fname" dir="auto" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" title="باز کردن در درایو">' + escapeHtml(title) + '</a>'
+            : '<span class="fd-fname" dir="auto">' + escapeHtml(title) + '</span>') + '</div>' +
           '<div class="fd-find-title">' + escapeHtml(f.channel || '') + ' <span class="fd-sub">' + escapeHtml(f.platform || '') + '</span></div>' +
           '<div class="fd-find-time">' + (f.dlAt ? 'دانلود ساعت ' : 'ثبت ساعت ') + escapeHtml(puFa(clock)) + (meta ? ' — ' + escapeHtml(meta) : '') + '</div></div>' +
           '<span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></div>' + nums +
