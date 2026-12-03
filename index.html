@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261203144501">
+  <meta name="x-build" content="20261203144956">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203144501" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203144956" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -792,25 +792,27 @@
     a.fd-fname { color: var(--navy); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; }
     .fd-ico { flex: none; }
     .fd-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
-    .fd-tbl-wrap { overflow-x: auto; margin: 0 -12px; padding: 0 12px; -webkit-overflow-scrolling: touch; }
-    .fd-tbl { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; }
-    .fd-tbl th { text-align: right; font-size: 10.5px; font-weight: 700; color: #94a3b8; padding: 6px 6px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
-    .fd-tbl td { padding: 8px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: #334155; }
+    .fd-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; direction: ltr; }
+    .fd-tbl { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; direction: ltr; border: 1px solid #e2e8f0; }
+    .fd-tbl th { text-align: left; font-size: 10.5px; font-weight: 700; color: #94a3b8; padding: 6px 7px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    .fd-tbl td { text-align: left; padding: 8px 7px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: #334155; }
+    .fd-tbl th + th, .fd-tbl td + td { border-left: 1px solid #e2e8f0; }
     .fd-tbl td b { display: block; font-weight: 700; color: var(--navy); white-space: nowrap; }
     .fd-tbl td i { display: block; font-style: normal; font-size: 10.5px; color: #94a3b8; white-space: nowrap; }
     .fd-tr { cursor: pointer; }
     .fd-tr:hover td { background: #f8fafc; }
-    .fd-tr.fresh td:first-child { box-shadow: inset -3px 0 0 #0f766e; }
+    .fd-tr.fresh td:first-child { box-shadow: inset 3px 0 0 #0f766e; }
     .fd-tr.open td { background: #f8fafc; border-bottom-color: transparent; }
     .fd-c-file { max-width: 120px; }
     .fd-c-ch b { max-width: 74px; overflow: hidden; text-overflow: ellipsis; }
     .fd-tbl td.fd-c-time, .fd-tbl td.fd-c-st { padding-inline: 4px; }
     .fd-c-file .fd-ico { font-size: 12px; margin-inline-end: 4px; }
     .fd-c-file .fd-fname { display: inline-block; max-width: 96px; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .fd-c-num { text-align: center; font-weight: 700; white-space: nowrap; }
+    .fd-tbl td.fd-c-num, .fd-tbl th.fd-h-num { text-align: center; font-weight: 700; white-space: nowrap; }
+    .fd-tbl td b, .fd-tbl td i, .fd-tbl .fd-fname, .fd-tbl .fd-st { unicode-bidi: plaintext; }
     .fd-c-st { white-space: nowrap; }
     .fd-c-st .fd-st { font-size: 10.5px; padding: 2px 8px; }
-    .fd-tr-detail td { background: #f8fafc; padding: 0 8px 10px; }
+    .fd-tr-detail td { background: #f8fafc; padding: 0 8px 10px; direction: rtl; text-align: right; }
     .fd-det { font-size: 11px; color: #475569; }
     .fd-find:first-of-type { border-top: 0; }
     .fd-find-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -4712,7 +4714,7 @@
           (open ? '<tr class="fd-tr-detail"><td colspan="7">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th>فایل</th><th>وضعیت</th><th>برند</th><th>تطبیق</th><th>ثبت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th>فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">تطبیق</th><th class="fd-h-num">ثبت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
       document.getElementById('fd-finds').innerHTML = html || '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
     }
     function fdRbRender(rb) {
