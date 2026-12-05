@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261205220333">
+  <meta name="x-build" content="20261205221912">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205220333" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205221912" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -6654,14 +6654,66 @@
       });
     }
 
+    // تیکت ۴۷۳ (1405/09/14): صدوری که همین صفحه شروع کرد، اگر پاسخ درخواست به گوشی نرسید (قطع اینترنت، بسته شدن موقت برنامه)،
+    // برچسب «در حال صدور قیمت» می‌ماند. تا برچسب هست هر ۳۰ ثانیه وضعیت سرور (packageIssueStatus) پرسیده می‌شود؛
+    // پایان صدور روی سرور = برچسب برداشته و نتیجه اعلام می‌شود. پاسخ دیرِ همان درخواست بعد از آن نادیده گرفته می‌شود.
+    var PKG_OWN_WATCH_MS_ = 30000;
+    var PKG_OWN_GIVEUP_MS_ = 10 * 60 * 1000;
+    function watchOwnPackageIssue(token) {
+      setTimeout(function () {
+        var w = state.packageOwnIssue;
+        if (!w || w.token !== token || state.packageIssuing !== w.name) return;
+        runGasQuiet('packageIssueStatus').then(function (st) {
+          w = state.packageOwnIssue;
+          if (!w || w.token !== token || state.packageIssuing !== w.name) return;
+          var skew = st && Number(st.now) > 0 ? Number(st.now) - Date.now() : 0;
+          var run = st && st.running;
+          if (run && run.name === w.name) { w.serverAt = Number(run.at) || w.serverAt; return watchOwnPackageIssue(token); }
+          var last = st && st.last;
+          var since = w.serverAt || (w.startedAt + skew - 5000);
+          if (last && last.name === w.name && Number(last.at) >= since) {
+            finishOwnPackageIssue(token, function () {
+              if (last.error) toast('صدور پکیج «' + (last.displayName || w.name) + '» انجام نشد: ' + last.error, true);
+              else if ((last.failed || []).length) toast('پکیج «' + (last.displayName || w.name) + '» صادر شد ولی ناقص: ' + last.failed.join(' و '), true);
+              else toast('لیست قیمت پکیج «' + (last.displayName || w.name) + '» صادر شد');
+            });
+            return;
+          }
+          if (Date.now() - w.startedAt > PKG_OWN_GIVEUP_MS_) {
+            finishOwnPackageIssue(token, function () { toast('وضعیت صدور پکیج «' + w.name + '» از سرور معلوم نشد؛ صفحه را بازخوانی کنید', true); });
+            return;
+          }
+          watchOwnPackageIssue(token);
+        }).catch(function () { watchOwnPackageIssue(token); });
+      }, PKG_OWN_WATCH_MS_);
+    }
+    function finishOwnPackageIssue(token, announce) {
+      var w = state.packageOwnIssue;
+      if (!w || w.token !== token) return false;
+      state.packageOwnIssue = null;
+      state.packageIssuing = '';
+      renderPackageIssueUi();
+      if (announce) announce();
+      loadPackages();
+      return true;
+    }
+
     function issuePackageFromApp(packageName, allowPriceMismatch) {
       if (!packageName) return toast('پکیج انتخاب نشده', true);
       if (state.packageIssuing) return toast('صبر کنید تا صدور پکیج جاری تمام شود', true);
       state.packageIssuing = packageName;
       state.packageIssueAdopted = 0;
+      var token = (state.packageOwnToken = (state.packageOwnToken || 0) + 1);
+      state.packageOwnIssue = { token: token, name: packageName, startedAt: Date.now(), serverAt: 0 };
       renderPackageIssueUi();
+      watchOwnPackageIssue(token);
+      // پاسخی که بعد از اعلام پایان از راه سرور برسد، کاری نمی‌کند.
+      var mine = function () { var w = state.packageOwnIssue; return !!(w && w.token === token); };
+      var release = function () { if (mine()) state.packageOwnIssue = null; };
       toast(allowPriceMismatch ? 'ادامه صدور پکیج' : 'بررسی قیمت‌ها و صدور پکیج شروع شد؛ چند دقیقه صبر کنید');
       runGas('issuePackagePrice', packageName, allowPriceMismatch === true).then(function (res) {
+        if (!mine()) return;
+        release();
         if (res && res.needPriceConfirm) {
           askPriceRuleConfirm(res.messages).then(function (ok) {
             state.packageIssuing = '';
@@ -6683,6 +6735,8 @@
         renderPackageIssueUi();
         loadPackages();
       }).catch(function (err) {
+        if (!mine()) return;
+        release();
         state.packageIssuing = '';
         renderPackageIssueUi();
         toast((err && err.message) || 'صدور انجام نشد', true);
