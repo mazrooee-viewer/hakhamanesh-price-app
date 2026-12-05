@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261205215524">
+  <meta name="x-build" content="20261205220333">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205215524" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205220333" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -507,6 +507,26 @@
     .home-pkg { background: #efe7f8; color: #3b2060; border-color: #6b4c9a; }
     .home-reset-hp { background: #fde8e8; color: #6b1d1d; border-color: #b91c1c; }
     .home-hp-ex { background: #fef3c7; color: #5b3a06; border-color: #b45309; }
+    .home-tickets { background: #ecfdf5; color: #064e3b; border-color: #059669; }
+    /* ===== بخش «تیکت‌ها» (TicketList.js؛ 1405/09/15) ===== */
+    .tk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+    .tk-chip { font-family: inherit; font-size: 12.5px; font-weight: 800; border: 1px solid var(--line); background: #fff; color: #334155; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    .tk-chip b { margin-inline-start: 6px; font-weight: 800; opacity: .8; }
+    .tk-chip.on { background: #0f172a; border-color: #0f172a; color: #fff; }
+    .tk-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; }
+    .tk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .tk-subj { font-weight: 800; font-size: 14px; line-height: 1.6; word-break: break-word; unicode-bidi: plaintext; }
+    .tk-st { flex-shrink: 0; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 800; background: #fef3c7; color: #92400e; }
+    .tk-st.fix { background: #dbeafe; color: #1e40af; }
+    .tk-st.done { background: #dcfce7; color: #166534; }
+    .tk-st.manual { background: #fde8e8; color: #9b1c1c; }
+    .tk-st.rej { background: #e2e8f0; color: #334155; }
+    .tk-meta { color: var(--muted); font-size: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    .tk-detail, .tk-note { font-size: 13px; line-height: 1.8; margin-top: 8px; white-space: pre-wrap; word-break: break-word; unicode-bidi: plaintext; color: #1e293b; }
+    .tk-card:not(.open) .tk-detail { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tk-note { display: none; background: #f0fdf4; border-radius: 10px; padding: 8px 10px; }
+    .tk-card.open .tk-note { display: block; }
+    .tk-warn { background: #fff7ed; color: #9a3412; border-radius: 12px; padding: 8px 12px; font-size: 12.5px; margin-bottom: 10px; }
     /* ===== جداول Data_Offers (DataOffersTables.js؛ 1405/09/07) ===== */
     .home-do { background: #e0e7ff; color: #1e1b4b; border-color: #4338ca; }
     .do-row { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 10px; }
@@ -1061,6 +1081,10 @@
           استعلام دلخواه
           <span class="count" id="count-custom">—</span>
         </button>
+        <button class="home-btn home-tickets" type="button" onclick="openTickets()">
+          تیکت‌ها
+          <span class="count" id="count-tickets">در حال بررسی، در حال اصلاح، انجام شد و …</span>
+        </button>
 
         <!-- دکمهٔ «مسیر کوتاه» حذف شد (تیکت ۴۴۱، 1405/09/10): ثبت قیمت و «تعویض کالا» در زبانهٔ روزانهٔ «به روز رسانی قیمت ها» است -->
         <button class="home-btn home-tables" type="button" onclick="openPriceTables()">
@@ -1374,6 +1398,27 @@
       <div class="actions">
         <button class="btn btn-main" id="save-short-path" type="button" onclick="saveShortPath()" disabled>ذخیره قیمت‌ها</button>
         <button class="btn btn-ghost" type="button" onclick="loadShortPath()">بازخوانی</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-tickets" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
+          <h1>تیکت‌ها</h1>
+          <div class="meta">همهٔ تیکت‌های پروژهٔ قیمت · جدیدترین بالا</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="tk-chips" id="tk-chips"></div>
+      <input class="pt-search" id="tk-q" type="search" placeholder="جستجو: کد، موضوع، شرح یا فرستنده…" autocomplete="off" oninput="tkRender()">
+      <div id="tk-body"><div class="empty">در حال بارگذاری...</div></div>
+      <div class="pt-bar">
+        <button class="btn btn-ghost" type="button" onclick="tkLoad()">بازخوانی</button>
       </div>
     </div>
   </section>
@@ -3743,6 +3788,99 @@
       else document.getElementById('list').innerHTML = '<div class="empty">در حال بارگذاری...</div>';
       loadInbox();
     }
+
+    // ---- بخش «تیکت‌ها» (درخواست مدیر 1405/09/15): همهٔ تیکت‌های پروژهٔ قیمت با دکمه‌های وضعیت و شمارش (TicketList.js) ----
+    var tk = { items: [], filter: 'همه', loaded: false };
+    var TK_ORDER = ['در حال بررسی', 'در حال اصلاح', 'نیازمند بررسی دستی', 'انجام شد', 'رد شد'];
+    function tkStClass(st) {
+      st = String(st || '').trim();
+      if (st === 'انجام شد') return 'done';
+      if (st === 'در حال اصلاح') return 'fix';
+      if (st === 'نیازمند بررسی دستی') return 'manual';
+      if (st === 'رد شد') return 'rej';
+      return '';
+    }
+    function tkCounts(items) {
+      var c = {};
+      (items || []).forEach(function (t) { c[t.status] = (c[t.status] || 0) + 1; });
+      return c;
+    }
+    function tkHomeCount(items) {
+      var el = document.getElementById('count-tickets');
+      if (!el) return;
+      var c = tkCounts(items);
+      var open = (items || []).length - (c['انجام شد'] || 0) - (c['رد شد'] || 0);
+      el.textContent = open + ' باز · ' + (c['انجام شد'] || 0) + ' انجام شد · ' + (items || []).length + ' تیکت';
+    }
+    function tkRenderChips() {
+      var box = document.getElementById('tk-chips');
+      if (!box) return;
+      var c = tkCounts(tk.items);
+      var list = TK_ORDER.filter(function (s) { return c[s]; });
+      Object.keys(c).forEach(function (s) { if (list.indexOf(s) < 0) list.push(s); });
+      if (tk.filter !== 'همه' && !c[tk.filter]) tk.filter = 'همه';
+      box.innerHTML = ['همه'].concat(list).map(function (s) {
+        var n = s === 'همه' ? tk.items.length : c[s];
+        return '<button type="button" class="tk-chip' + (tk.filter === s ? ' on' : '') + '" data-st="' + escapeHtml(s) + '">' + escapeHtml(s) + '<b>' + n + '</b></button>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('.tk-chip'), function (b) {
+        b.onclick = function () { tk.filter = b.getAttribute('data-st'); tkRender(); };
+      });
+    }
+    function tkRender() {
+      tkRenderChips();
+      var body = document.getElementById('tk-body');
+      if (!body) return;
+      var q = String((document.getElementById('tk-q') || {}).value || '').trim();
+      var rows = tk.items.filter(function (t) {
+        if (tk.filter !== 'همه' && t.status !== tk.filter) return false;
+        if (!q) return true;
+        return [t.code, t.subject, t.detail, t.reporter, t.source, t.note].join(' ').indexOf(q) >= 0;
+      });
+      var warn = tk.hubError ? '<div class="tk-warn">شیت مشکلات مرکزی خوانده نشد؛ فقط تیکت‌های همین پروژه نشان داده شده‌اند.</div>' : '';
+      if (!rows.length) { body.innerHTML = warn + '<div class="empty">' + (tk.items.length ? 'تیکتی با این وضعیت یا جستجو نیست.' : 'هنوز تیکتی ثبت نشده است.') + '</div>'; return; }
+      body.innerHTML = warn + rows.map(function (t) {
+        var meta = [];
+        if (t.code) meta.push('کد ' + escapeHtml(t.code));
+        if (t.date) meta.push('ثبت ' + escapeHtml(t.date));
+        if (t.reporter) meta.push(escapeHtml(t.reporter));
+        if (t.source) meta.push(escapeHtml(t.source));
+        if (t.fixed) meta.push('رفع ' + escapeHtml(t.fixed));
+        if (t.archived) meta.push('آرشیو');
+        return '<div class="tk-card" onclick="this.classList.toggle(\'open\')">' +
+          '<div class="tk-head"><div class="tk-subj">' + escapeHtml(t.subject || '(بدون موضوع)') + '</div>' +
+          '<span class="tk-st ' + tkStClass(t.status) + '">' + escapeHtml(t.status) + '</span></div>' +
+          '<div class="tk-meta">' + meta.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>' +
+          (t.detail ? '<div class="tk-detail">' + escapeHtml(t.detail) + '</div>' : '') +
+          (t.note ? '<div class="tk-note">' + escapeHtml(t.note) + '</div>' : '') +
+          '</div>';
+      }).join('');
+    }
+    function tkApply(res) {
+      tk.items = (res && res.tickets) || [];
+      tk.hubError = (res && res.hubError) || '';
+      tk.loaded = true;
+      tkHomeCount(tk.items);
+    }
+    function tkLoad() {
+      var body = document.getElementById('tk-body');
+      if (body && !tk.loaded) body.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+      return runGas('getPriceTickets').then(function (res) {
+        tkApply(res);
+        tkRender();
+      }).catch(function (e) {
+        if (body && !tk.loaded) body.innerHTML = '<div class="empty">تیکت‌ها خوانده نشد: ' + escapeHtml(e && e.message ? e.message : e) + '</div>';
+        else toast('تیکت‌ها تازه نشد', true);
+      });
+    }
+    function openTickets() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-tickets');
+      if (tk.loaded) tkRender();
+      tkLoad();
+    }
+    // شمارش روی دکمهٔ صفحهٔ اول: یک بار، بی‌صدا، کمی بعد از باز شدن اپ
+    setTimeout(function () { runGasQuiet('getPriceTickets').then(function (res) { if (!tk.loaded) tkApply(res); }).catch(function () {}); }, 4000);
 
     function showHome() {
       setHeaderDates(todayJalali());
