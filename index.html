@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261205212407">
+  <meta name="x-build" content="20261205213247">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205212407" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205213247" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -430,7 +430,11 @@
     .age-none { background: #e2e8f0; color: #64748b; }
     /* منبع قیمت (1405/09/09): تپ روی کپسول روزشمار → برچسب کوچک زیر آن؛ تپ دوباره → پنهان */
     .price-wrap { position: relative; }
-    .age-src { position: absolute; top: calc(100% + 1px); left: 0; z-index: 6; max-width: 150px; padding: 1px 7px; border-radius: 999px; background: #0f172a; color: #fff; font-size: 9.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; box-shadow: 0 2px 6px rgba(15, 23, 42, .18); }
+    .age-src { position: absolute; top: calc(100% + 1px); left: 0; z-index: 6; max-width: 190px; padding: 1px 7px; border-radius: 999px; background: #0f172a; color: #fff; font-size: 9.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; box-shadow: 0 2px 6px rgba(15, 23, 42, .18); }
+    /* سند قیمت (1405/09/14): لینک درایو فایلی که قیمت از آن آمد؛ تپ = باز شدن سند در زبانهٔ تازه */
+    .age-src.has-doc { display: inline-flex; align-items: center; gap: 5px; pointer-events: auto; }
+    .age-src .age-src-t { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .age-src .age-src-doc { flex: none; color: #0f172a; background: #fde68a; border-radius: 999px; padding: 0 7px; text-decoration: none; font-weight: 800; cursor: pointer; }
     .age .age-usd { display: block; font-size: 9px; line-height: 1.3; direction: ltr; unicode-bidi: isolate; opacity: .92; }
     .usd-banner .usd-part { white-space: nowrap; }
     .usd-banner .usd-sep { opacity: .5; }
@@ -2623,10 +2627,20 @@
       if (!rec || !rec.s) return '';
       return !priceDate || !rec.d || rec.d >= priceDate ? String(rec.s) : '';
     }
+    // سند قیمت (1405/09/14): لینک درایو همان رکورد منبع (u)، با همان شرط تاریخ منبع.
+    function priceDocOf_(key, priceDate) {
+      var map = (state.engine && state.engine.sources) || {};
+      var rec = map[String(key || '').trim()];
+      if (!rec || !rec.s || !rec.u || !/^https:\/\/(drive|docs)\.google\.com\//.test(String(rec.u))) return '';
+      return !priceDate || !rec.d || rec.d >= priceDate ? String(rec.u) : '';
+    }
     function markSource_(field, key, priceDate) {
       state.priceSources = state.priceSources || {};
+      state.priceDocs = state.priceDocs || {};
       var s = priceSourceOf_(key, priceDate);
       if (s) state.priceSources[field] = s; else delete state.priceSources[field];
+      var u = s ? priceDocOf_(key, priceDate) : '';
+      if (u) state.priceDocs[field] = u; else delete state.priceDocs[field];
     }
     function markFresh_(field, key) {
       markForecast_(field, key);
@@ -2788,6 +2802,7 @@
       state.priceNA = {};
       state.priceForecast = {};
       state.priceSources = {};
+      state.priceDocs = {};
       if (!eng) return prices;
 
       var motor = findMotor(values);
@@ -2988,6 +3003,7 @@
         delete state.priceNA[f.key];
         delete state.priceForecast[f.key];
         if (state.priceSources) delete state.priceSources[f.key];
+        if (state.priceDocs) delete state.priceDocs[f.key];
       });
       return prices;
     }
@@ -6973,7 +6989,7 @@
       if (autoLocked) applyConditionTable();
       setOutSheet(data.suggestedOutSheet || 'Traction');
       if (state.engine) applyLocalCalc();
-      else { state.priceDates = {}; state.priceNA = {}; state.priceForecast = {}; state.priceSources = {}; applyPriceHighlight(data.values || {}); applyAgeBadges(); }
+      else { state.priceDates = {}; state.priceNA = {}; state.priceForecast = {}; state.priceSources = {}; state.priceDocs = {}; applyPriceHighlight(data.values || {}); applyAgeBadges(); }
       var ageBox = document.getElementById('form-fields');
       if (ageBox && !ageBox._ageBound) {
         ageBox._ageBound = true;
@@ -7338,6 +7354,29 @@
       if (s) return 'منبع: ' + s;
       return (state.priceDates && state.priceDates[key]) ? 'منبع: ثبت نشده' : 'منبع: —';
     }
+    function ageSourceDoc_(key) {
+      if (manualPriceOf(key) != null) return '';
+      return (state.priceDocs && state.priceDocs[key]) || '';
+    }
+    // متن منبع + در صورت وجود، «سند» قابل تپ (لینک درایو در زبانهٔ تازه)
+    function fillAgeSource_(chip, key) {
+      chip.textContent = '';
+      var doc = ageSourceDoc_(key);
+      chip.className = 'age-src' + (doc ? ' has-doc' : '');
+      if (!doc) { chip.textContent = ageSourceText_(key); return; }
+      var t = document.createElement('span');
+      t.className = 'age-src-t';
+      t.textContent = ageSourceText_(key);
+      var a = document.createElement('a');
+      a.className = 'age-src-doc';
+      a.href = doc;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'سند';
+      a.title = 'باز کردن سند این قیمت در گوگل درایو';
+      chip.appendChild(t);
+      chip.appendChild(a);
+    }
     function hideAgeSource_() {
       var old = document.querySelectorAll('#form-fields .age-src');
       for (var i = 0; i < old.length; i++) if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
@@ -7348,7 +7387,7 @@
       var age = document.getElementById('age-' + key);
       var chip = document.querySelector('#form-fields .age-src');
       if (!age || !chip || chip.parentNode !== age.parentNode) { hideAgeSource_(); state.ageSrcOpen = ''; return; }
-      chip.textContent = ageSourceText_(key);
+      fillAgeSource_(chip, key);
     }
     function toggleAgeSource_(key) {
       var wasOpen = state.ageSrcOpen === key && document.querySelector('#form-fields .age-src');
@@ -7358,8 +7397,7 @@
       var age = document.getElementById('age-' + key);
       if (!age || !age.parentNode) return;
       var chip = document.createElement('span');
-      chip.className = 'age-src';
-      chip.textContent = ageSourceText_(key);
+      fillAgeSource_(chip, key);
       age.parentNode.appendChild(chip);
       state.ageSrcOpen = key;
     }
