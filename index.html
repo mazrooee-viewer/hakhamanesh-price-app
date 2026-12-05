@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261205213247">
+  <meta name="x-build" content="20261205214437">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205213247" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205214437" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -397,6 +397,8 @@
     .calc-row input.text-field { font-size: 12px; text-align: center; border: 1px solid var(--line); min-width: 0; width: 100%; box-sizing: border-box; }
     .calc-row .age.age-hidden { visibility: hidden; }
     .calc-row input.price.price-zero-default { visibility: hidden; }
+    /* جدول Have Price: گزینهٔ انتخابی ردیف «NO» است → باکس قیمت و برچسب تاریخ پنهان (تیکت ۴۶۸) */
+    .calc-row input.price.price-hp-off, .calc-row .age.price-hp-off { visibility: hidden; }
     .calc-row input.price.price-na, .calc-row input.price[readonly].price-na { background: #fee2e2; color: #b91c1c; font-weight: 800; font-size: 10.5px; direction: rtl; }
     .price-wrap { display: flex; align-items: center; gap: 4px; min-width: 0; }
     .price-wrap .price { flex: 1; min-width: 0; width: auto; }
@@ -1382,13 +1384,13 @@
         <div>
           <button class="back" type="button" onclick="event.preventDefault(); hpmLeave();">بازگشت</button>
           <h1>Have Price</h1>
-          <div class="meta">پیش‌فرض: ستون Have Price فرم · استثناها: Data_Offers</div>
+          <div class="meta">مرجع: جدول Have Price در Data_Offers</div>
         </div>
         <div class="date-badge" data-date-slot></div>
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">پیش‌فرض هر ردیف همان ستون Have Price فرم محاسبه است. هر گزینه‌ای که با پیش‌فرض فرق دارد پررنگ است و در جدول استثنا (Data_Offers) ذخیره می‌شود. ویژگی خالی همیشه NO است.</div>
+      <div class="hpm-hint">مرجع قیمت‌دار بودن «جدول Have Price» در Data_Offers است: برای هر ردیف فرم یک خط «پیش‌فرض ردیف» و یک خط برای هر گزینه. هر گزینه‌ای که با پیش‌فرض ردیف فرق دارد پررنگ است. ردیف یا گزینهٔ تازهٔ فرم محاسبه خودکار به جدول اضافه می‌شود (ردیف تازه با پیش‌فرض ستون Have Price فرم، گزینهٔ تازه با پیش‌فرض ردیف). ویژگی خالی همیشه NO است.</div>
       <div class="hpm-legend"><span><i style="background:#dcfce7"></i>همان پیش‌فرض</span><span><i style="background:#16a34a"></i><i style="background:#dc2626"></i>استثنا</span><span><i style="background:#fff2cc"></i>ذخیره‌نشده</span></div>
       <input class="pt-search" id="hpm-q" type="search" placeholder="جستجو: ردیف یا گزینه…" autocomplete="off">
       <div id="hpm-body"><div class="empty">در حال بارگذاری...</div></div>
@@ -3043,15 +3045,15 @@
       };
     }
     // ردیف‌های Have Price = NO قیمتی در جمع ندارند (همان قاعدهٔ ستون D فرم محاسبه).
-    function dropNeverPriced(prices) {
+    function dropNeverPriced(prices, values) {
       var out = {};
-      Object.keys(prices || {}).forEach(function (k) { if (!fieldNeverPriced(k)) out[k] = prices[k]; });
+      Object.keys(prices || {}).forEach(function (k) { if (!fieldNeverPriced(k, values)) out[k] = prices[k]; });
       return out;
     }
 
     function applyLocalCalc() {
       var payload = collectPayload();
-      var prices = dropNeverPriced(computeLocalPrices(payload.values));
+      var prices = dropNeverPriced(computeLocalPrices(payload.values), payload.values);
       state.tablePrices = Object.assign({}, prices);
       prices = overlayManualPrices(prices);
       state.lastPrices = prices;
@@ -5522,7 +5524,7 @@
     }
     // تیکت ۴۴۹ (تصمیم مدیر 1405/09/11): نام فارسی ستون بزرگ، نام اصلی ستون شیت کوچک و خاکستری کنارش.
     // نام فارسی = نام ردیف همان کلید در فرم محاسبه (bootstrap.fields)، و چند ستون ثابت جدول‌ها.
-    var DO_COL_FA_ = { outSheet: 'شیت خروجی', range: 'محدودهٔ چاپ', 'if': 'اگر', 'then': 'آنگاه', 'Have Price': 'دارای قیمت', 'HP Row (کلید ستون A)': 'ردیف فرم (کلید)' };
+    var DO_COL_FA_ = { outSheet: 'شیت خروجی', range: 'محدودهٔ چاپ', 'if': 'اگر', 'then': 'آنگاه', 'Have Price': 'دارای قیمت', 'HP Row (کلید ستون A)': 'ردیف فرم (کلید)', 'جدول Have Price': 'ردیف فرم (کلید)' };
     function doColFa_(name) {
       var n = String(name || '').trim();
       if (!n || /[\u0600-\u06FF]/.test(n.replace(/\(.*\)/, ''))) return '';
@@ -6033,7 +6035,7 @@
           hpm.rows = snap;
           Object.keys(edits).forEach(function (k) { if (!hpm.edits[k]) hpm.edits[k] = edits[k]; });
           hpmRender();
-          toast('استثناهای Have Price در شیت ذخیره نشد: ' + ((err && err.message) || '') + ' — تغییرها ماند', true);
+          toast('جدول Have Price در شیت ذخیره نشد: ' + ((err && err.message) || '') + ' — تغییرها ماند', true);
         });
       });
       hpm.chain = chain;
@@ -6313,7 +6315,7 @@
           var values = JSON.parse(JSON.stringify(pkg.values || {}));
           values.caps = cap;
           values.stop = stop;
-          var prices = dropNeverPriced(computeLocalPrices(values));
+          var prices = dropNeverPriced(computeLocalPrices(values), values);
           var sum = 0;
           var items = {};
           Object.keys(prices).forEach(function (k) {
@@ -7011,10 +7013,28 @@
       return values;
     }
 
-    function fieldNeverPriced(key) {
+    // values (اختیاری): مقدارهای فعلی فرم؛ ردیفی که در جدول Have Price گزینه‌به‌گزینه فرق دارد («auto» با hp)
+    // با گزینهٔ انتخابی قیمت‌دار یا بی‌قیمت می‌شود (تیکت ۴۶۸). بدون values فقط ردیف همیشه-NO بی‌قیمت است.
+    function fieldNeverPriced(key, values) {
       if (key === 'motorDesign' || key === 'cabinBrand' || key === 'cabinCode' || key === 'installCity') return true;
       var cells = (state.bootstrap && state.bootstrap.priceCells) || {};
-      return !!(cells[key] && cells[key].have === 'no');
+      var c = cells[key];
+      if (!c) return false;
+      if (c.have === 'no') return true;
+      if (c.have === 'auto' && c.hp && values) return havePriceEffective(c.hp, values[key]) === 'no';
+      return false;
+    }
+
+    function havePriceNorm(s) {
+      return String(s == null ? '' : s).replace(/[\s\u200c\u00a0\u200f\u200e]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLowerCase();
+    }
+
+    // hp: { b: پیش‌فرض ردیف، o: { گزینهٔ نرمال: 'yes'|'no' } } (همان قاعدهٔ effectiveHavePrice_ سرور)
+    function havePriceEffective(hp, value) {
+      var v = havePriceNorm(value);
+      if (!v) return 'no';
+      if (hp && hp.o && hp.o[v]) return hp.o[v];
+      return (hp && hp.b) || '';
     }
 
     function applyPriceHighlight(values) {
@@ -7055,10 +7075,15 @@
         var hide = cur === def && parseNum(el.value) === 0 && !(el.classList && el.classList.contains && el.classList.contains('price-na'));
         if (hide) el.classList.add('price-zero-default');
         else el.classList.remove('price-zero-default');
+        var hpOff = fieldNeverPriced(f.key, values);
+        el.classList.toggle('price-hp-off', hpOff);
         // ردیفی که Have Price آن روی پیش‌فرض NO است (فرمولی، «auto») روی پیش‌فرض کپسول تاریخ «—» هم نشان نمی‌دهد (درخواست مدیر 1405/08/23)
         var age = document.getElementById('age-' + f.key);
         var have = ((b.priceCells || {})[f.key] || {}).have;
-        if (age && age.classList) age.classList.toggle('age-hidden', hide && (have === 'auto' || have === 'no'));
+        if (age && age.classList) {
+          age.classList.toggle('age-hidden', hide && (have === 'auto' || have === 'no'));
+          age.classList.toggle('price-hp-off', hpOff);
+        }
       });
     }
 
