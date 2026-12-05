@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261203152749">
+  <meta name="x-build" content="20261205212407">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","issueQueueAdd","issueQueueRunJob","issueQueueStatus","issueQueueAck","issueQueueSetFinish","issueQueueConfirm","issueQueueCancel","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261203152749" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205212407" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -7778,7 +7778,6 @@
 
     function haltIssueQueueOnMismatch(job, res) {
       var dropped = state.issueJobs.filter(function (j) { return j !== job; });
-      if (dropped.length) gasQuiet('issueQueueCancel', { ids: dropped.map(function (j) { return j.id; }), message: 'لغو از صف (مغایرت)' });
       state.issueJobs = [];
       state.issueRunning = false;
       state.finishQueued = false;
@@ -7858,7 +7857,6 @@
     }
 
     function cancelIssueJob(job, reason, message) {
-      gasQuiet('issueQueueConfirm', { id: job.id, allow: false }, function () { ackIssueJob(job); });
       var same = issueFormIsOpen(job.key);
       removeIssueJob(job);
       if (same) {
@@ -7915,40 +7913,13 @@
       } else {
         syncIssueState();
         toast('لیست قیمت ' + (res && res.pdfIndex ? res.pdfIndex + ' ' : '') + 'برای «' + (job.label || '') + '» صادر شد');
-        if (job.finishAfter && !(res && res.finished)) finishInBackground(job);
+        if (job.finishAfter) finishInBackground(job);
         loadInbox(true);
       }
       processIssueQueue();
     }
 
-    // ---- صف صدور سرور (تیکت ۲۸۶): هر کار صف اپ روی سرور هم ثبت می‌شود (IssueQueue.js)؛ با بستن اپ، تریگر سرور بقیه را صادر می‌کند ----
-    function serverIssueJob(job) {
-      return { id: job.id, key: job.key, label: job.label, custom: !!job.custom, payload: job.payload, finishAfter: !!job.finishAfter };
-    }
-    function gasQuiet(fn, arg, ok) {
-      try {
-        google.script.run.withSuccessHandler(function (r) { if (ok) ok(r); }).withFailureHandler(function () {})[fn](arg);
-      } catch (e) {}
-    }
-    function saveIssueJobsOnServer(jobs) {
-      jobs = (jobs || []).filter(function (j) { return !j.saved; });
-      if (!jobs.length) return;
-      gasQuiet('issueQueueAdd', { jobs: jobs.map(serverIssueJob) }, function () { jobs.forEach(function (j) { j.saved = true; }); });
-    }
-    function ackIssueJob(job) { if (job && job.id) gasQuiet('issueQueueAck', { ids: [job.id] }); }
-    // کاری که تریگر سرور برداشته: تا نتیجه بیاید هر چند ثانیه وضعیت خوانده می‌شود
-    function waitServerIssueJob(job, onRes, onErr) {
-      runGas('issueQueueStatus').then(function (st) {
-        var sj = ((st && st.jobs) || []).filter(function (x) { return x.id === job.id; })[0];
-        if (!sj) return onErr(new Error('کار صدور در صف سرور پیدا نشد'));
-        if (sj.status === 'queued' || sj.status === 'running') return setTimeout(function () { waitServerIssueJob(job, onRes, onErr); }, 5000);
-        if (sj.status === 'done') return onRes(Object.assign({}, sj.result || {}, { queueId: sj.id }));
-        if (sj.status === 'mismatch') return onRes(Object.assign({}, sj.result || {}, { sheetMismatch: true, queueId: sj.id }));
-        if (sj.status === 'needConfirm') return onRes({ needPriceConfirm: true, messages: sj.messages || [], queueId: sj.id });
-        onErr(new Error(sj.error || 'صدور لیست قیمت انجام نشد'));
-      }).catch(function () { setTimeout(function () { waitServerIssueJob(job, onRes, onErr); }, 8000); });
-    }
-
+    // صدور فقط از خود اپ (تصمیم مدیر 1405/09/15): صف سرور تیکت ۲۸۶ برداشته شد؛ تا صف خالی نشده اپ باز بماند.
     var ISSUE_LOCK_RETRY_MS = 15000, ISSUE_LOCK_MAX_TRIES = 20;
     function isIssueLockBusy(err) {
       return /Lock timeout|holding the lock|IQ_LOCK_BUSY/i.test(String((err && err.message) || err || ''));
@@ -7966,14 +7937,17 @@
       };
       var onFail = function (err) {
         if (isIssueLockBusy(err) && (job.lockTries || 0) < ISSUE_LOCK_MAX_TRIES) return retryLater();
-        ackIssueJob(job); completeIssueJob(job, null, err);
+        completeIssueJob(job, null, err);
       };
       var run = google.script.run
         .withSuccessHandler(function onRes(res) {
-          if (res && res.retryLater) { retryLater(); return; }
+          if (res && res.retryLater) {
+            // استعلام دلخواهی که ردیفش ساخته شد ولی قفل آزاد نشد: تلاش بعدی همان ردیف را صادر می‌کند، ردیف تازه نمی‌سازد
+            if (res.retryPayload) job.retryPayload = res.retryPayload;
+            retryLater();
+            return;
+          }
           job.lockTries = 0;
-          if (res && res.queueBusy) { waitServerIssueJob(job, onRes, onFail); return; }
-          if (!(res && res.needPriceConfirm)) ackIssueJob(job);
           if (res && res.sheetMismatch) {
             haltIssueQueueOnMismatch(job, res);
             return;
@@ -7989,19 +7963,19 @@
           completeIssueJob(job, res, null);
         })
         .withFailureHandler(onFail);
-      job.saved = true;
-      run.issueQueueRunJob({ job: serverIssueJob(job), id: job.id, allowPriceMismatch: !!allowMismatch });
+      if (job.retryPayload) run.issuePriceList(JSON.parse(JSON.stringify(job.retryPayload)));
+      else if (job.custom) run.issueCustomInquiry(payload);
+      else run.issuePriceList(payload);
     }
 
     function processIssueQueue() {
       if (state.issueRunning) return;
       var job = state.issueJobs[0];
       if (!job) { syncIssueState(); return; }
-      if (job.confirmed === false || (job.confirmed === undefined && job.waitConfirm)) return;
       state.issueRunning = true;
       job.running = true;
       syncIssueState();
-      runIssueJob(job, !!job.confirmed);
+      runIssueJob(job, false);
     }
 
     function enqueueIssueJob(payload, isCustom) {
@@ -8018,50 +7992,15 @@
       };
       var waitingBehind = state.issueJobs.length;
       state.issueJobs.push(job);
-      saveIssueJobsOnServer([job]);
       toast(waitingBehind ? 'در صف صدور قرار گرفت؛ می‌توانید کارت دیگری را باز کنید' : 'صدور شروع شد؛ می‌توانید کارت دیگری را باز کنید');
       syncIssueState();
       processIssueQueue();
     }
 
-    // کارهای صف روی سرور ثبت شده‌اند و با بستن اپ ادامه می‌یابند؛ هشدار فقط برای کاری که هنوز به سرور نرسیده
+    // صدور فقط در خود اپ انجام می‌شود: تا کاری در صف است، بستن صفحه هشدار می‌دهد
     window.addEventListener('beforeunload', function (e) {
-      if (state.issueJobs.some(function (j) { return !j.saved; })) { e.preventDefault(); e.returnValue = ''; }
+      if (state.issueJobs.length) { e.preventDefault(); e.returnValue = ''; }
     });
-    // ضربان: تا اپ باز و صف پر است سرور می‌داند خود اپ صف را جلو می‌برد (تریگر کنار می‌ایستد و اعلان تلگرام نمی‌دهد)
-    setInterval(function () {
-      if (state.issueJobs.length && !document.hidden) gasQuiet('issueQueueStatus', null);
-    }, 20000);
-    // نتیجهٔ صدورهایی که بعد از بستن اپ روی سرور تمام شدند، و کارهای هنوز مانده در صف سرور
-    function syncServerIssueQueue() {
-      runGas('issueQueueStatus').then(function (st) {
-        var jobs = (st && st.jobs) || [];
-        var finished = [];
-        jobs.forEach(function (sj) {
-          if (state.issueJobs.some(function (j) { return j.id === sj.id; })) return;
-          if (sj.status === 'queued' || sj.status === 'running' || sj.status === 'needConfirm') {
-            var job = { id: sj.id, key: sj.key, payload: sj.payload, custom: !!sj.custom, label: sj.label, running: false, finishAfter: !!sj.finishAfter, saved: true, waitConfirm: sj.status === 'needConfirm' };
-            state.issueJobs.push(job);
-            if (sj.status === 'needConfirm') {
-              askPriceRuleConfirm(['کارفرما: ' + (job.label || '')].concat(sj.messages || [])).then(function (ok) {
-                if (!ok) return cancelIssueJob(job, 'هشدار قیمت تأیید نشد', 'مدیر ادامهٔ صدور را تأیید نکرد — ' + (sj.messages || []).join('؛ '));
-                job.confirmed = true;
-                processIssueQueue();
-              });
-            }
-          } else finished.push(sj);
-        });
-        if (finished.length) {
-          var ok = finished.filter(function (x) { return x.status === 'done'; }).length;
-          var bad = finished.length - ok;
-          toast('صدورهای پس‌زمینه: ' + ok + ' صادر شد' + (bad ? ' — ' + bad + ' صادر نشد (کارت‌های «صادر نشده»)' : ''), bad > 0);
-          gasQuiet('issueQueueAck', { ids: finished.map(function (x) { return x.id; }) });
-          loadInbox(true);
-        }
-        syncIssueState();
-        processIssueQueue();
-      }).catch(function () {});
-    }
     var employerEl = document.getElementById('employer');
     if (employerEl) employerEl.addEventListener('input', function () { if (state.customNew) syncIssueState(); });
 
@@ -8201,10 +8140,7 @@
       if (state.issuing) {
         state.finishQueued = true;
         var pendingJob = pendingIssueJob(currentIssueKey());
-        if (pendingJob) {
-          pendingJob.finishAfter = true;
-          gasQuiet('issueQueueSetFinish', { id: pendingJob.id });
-        }
+        if (pendingJob) pendingJob.finishAfter = true;
         var finish = document.getElementById('finish');
         finish.disabled = true;
         finish.textContent = 'منتظر صدور...';
@@ -8426,7 +8362,6 @@
         setHeaderDates(todayJalali());
       }
     }
-    setTimeout(syncServerIssueQueue, 1500);
     setTimeout(checkServerPackageIssue, 2500);
     runGas('getSalesBootstrap').then(function (data) {
       state.bootstrap = data;
