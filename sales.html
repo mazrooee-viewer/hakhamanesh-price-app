@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261205214437">
+  <meta name="x-build" content="20261205215524">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205214437" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205215524" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1062,6 +1062,44 @@
     }).catch(function () { return cachedList(reporter); });
   }
 
+  /* وضعیت تیکت از شیت مشکلات (1405/09/15): ردیف‌های سوپابیس فقط موقع ثبت ساخته می‌شوند و وضعیتشان
+     همیشه «در حال بررسی» می‌ماند. فهرست شیت (با وضعیت مرکزی) روی کش گوشی و سوپابیس نوشته می‌شود.
+     تطبیق: همان موضوع و شرح شیت که با شرح ردیف سوپابیس شروع شود (شیت لینک اسکرین‌شات را ته شرح می‌افزاید). */
+  function syncStatuses(sheetItems) {
+    sheetItems = sheetItems || [];
+    if (!sheetItems.length) return Promise.resolve(0);
+    function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+    return idbAll().then(function (rows) {
+      var chain = Promise.resolve(0);
+      rows.forEach(function (r) {
+        var subj = norm(r.subject), det = norm(r.detail);
+        if (!subj && !det) return;
+        var hit = null;
+        for (var i = 0; i < sheetItems.length; i++) {
+          var it = sheetItems[i];
+          if (norm(it.subject) !== subj) continue;
+          var sd = norm(it.detail);
+          if (det ? sd.indexOf(det) === 0 : !sd) { hit = it; break; }
+        }
+        var st = hit && norm(hit.status);
+        if (!st || st === norm(r.status)) return;
+        r.status = st;
+        chain = chain.then(function (n) {
+          return idbPut(r).then(function () {
+            if (enabled() && r.id) {
+              return rest("/rest/v1/tickets?id=eq." + encodeURIComponent(r.id), {
+                method: "PATCH",
+                headers: { Prefer: "return=minimal" },
+                body: JSON.stringify({ status: st, updated_at: new Date().toISOString() })
+              }).catch(function () {});
+            }
+          }).then(function () { return n + 1; });
+        });
+      });
+      return chain;
+    });
+  }
+
   /* ---- لیست قیمت: صف مدیر از آینهٔ Supabase (price_inbox_cards) ----
      قرارداد: اگر Supabase پیکربندی نشده، در دسترس نیست، فیلتر شده یا دیر جواب داد (timeout)،
      Promise رد می‌شود و صدازننده از مسیر قبلی (google.script.run + کش مرورگر) ادامه می‌دهد.
@@ -1145,6 +1183,7 @@
     optimisticAdd: optimisticAdd,
     submitTicket: submitTicket,
     pullTickets: pullTickets,
+    syncStatuses: syncStatuses,
     pullInboxCards: pullInboxCards,
     pullSalesCards: pullSalesCards,
     isPaused: function () { return downUntil() > Date.now(); }
@@ -2523,6 +2562,44 @@
     }).catch(function () { return cachedList(reporter); });
   }
 
+  /* وضعیت تیکت از شیت مشکلات (1405/09/15): ردیف‌های سوپابیس فقط موقع ثبت ساخته می‌شوند و وضعیتشان
+     همیشه «در حال بررسی» می‌ماند. فهرست شیت (با وضعیت مرکزی) روی کش گوشی و سوپابیس نوشته می‌شود.
+     تطبیق: همان موضوع و شرح شیت که با شرح ردیف سوپابیس شروع شود (شیت لینک اسکرین‌شات را ته شرح می‌افزاید). */
+  function syncStatuses(sheetItems) {
+    sheetItems = sheetItems || [];
+    if (!sheetItems.length) return Promise.resolve(0);
+    function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+    return idbAll().then(function (rows) {
+      var chain = Promise.resolve(0);
+      rows.forEach(function (r) {
+        var subj = norm(r.subject), det = norm(r.detail);
+        if (!subj && !det) return;
+        var hit = null;
+        for (var i = 0; i < sheetItems.length; i++) {
+          var it = sheetItems[i];
+          if (norm(it.subject) !== subj) continue;
+          var sd = norm(it.detail);
+          if (det ? sd.indexOf(det) === 0 : !sd) { hit = it; break; }
+        }
+        var st = hit && norm(hit.status);
+        if (!st || st === norm(r.status)) return;
+        r.status = st;
+        chain = chain.then(function (n) {
+          return idbPut(r).then(function () {
+            if (enabled() && r.id) {
+              return rest("/rest/v1/tickets?id=eq." + encodeURIComponent(r.id), {
+                method: "PATCH",
+                headers: { Prefer: "return=minimal" },
+                body: JSON.stringify({ status: st, updated_at: new Date().toISOString() })
+              }).catch(function () {});
+            }
+          }).then(function () { return n + 1; });
+        });
+      });
+      return chain;
+    });
+  }
+
   /* ---- لیست قیمت: صف مدیر از آینهٔ Supabase (price_inbox_cards) ----
      قرارداد: اگر Supabase پیکربندی نشده، در دسترس نیست، فیلتر شده یا دیر جواب داد (timeout)،
      Promise رد می‌شود و صدازننده از مسیر قبلی (google.script.run + کش مرورگر) ادامه می‌دهد.
@@ -2606,6 +2683,7 @@
     optimisticAdd: optimisticAdd,
     submitTicket: submitTicket,
     pullTickets: pullTickets,
+    syncStatuses: syncStatuses,
     pullInboxCards: pullInboxCards,
     pullSalesCards: pullSalesCards,
     isPaused: function () { return downUntil() > Date.now(); }
@@ -2925,11 +3003,12 @@
         .withFailureHandler(function () { ticketBoxShowList([]); })
         .webListProblemTickets(window.__ticketReporter || '');
     }
-    function sendSheetBackground() {
+    function sendSheetBackground(after) {
       google.script.run
         .withSuccessHandler(function (res) {
           // ردیف در شیت همین پروژه ثبت شد ولی به شیت مرکزی نرسید: تایمر ۱۰ دقیقه‌ای دوباره می‌فرستد (1405/09/10)
           if (!res || !res.ok) ticketBoxSheetWarn((res && res.error) || '', true);
+          if (after) after();
         })
         .withFailureHandler(function (e) { ticketBoxSheetWarn(e && e.message ? e.message : '', false); })
         .webSubmitProblemTicket(subject, detail, window.__ticketReporter || '', shot, ticketBoxSource());
@@ -2939,9 +3018,24 @@
         .then(function () { return window.FastLayer.cachedList(payload.reporter); })
         .then(function (items) {
           ticketBoxShowList(items);
-          sendSheetBackground();
+          // وضعیت درست از شیت مشکلات مرکزی (1405/09/15): بعد از نشستن تیکت تازه در شیت، لیست سریع را
+          // جایگزین و کش گوشی/سوپابیس را اصلاح می‌کند (قبلاً همهٔ تیکت‌ها «در حال بررسی» می‌ماندند)
+          var tbSheetShown = false;
+          sendSheetBackground(function () {
+            google.script.run
+              .withSuccessHandler(function (sheetItems) {
+                if (!sheetItems || !sheetItems.length) return;
+                tbSheetShown = true;
+                if (ticketBoxEl('tb-list').classList.contains('on')) ticketBoxShowList(sheetItems);
+                if (window.FastLayer.syncStatuses) window.FastLayer.syncStatuses(sheetItems);
+              })
+              .withFailureHandler(function () {})
+              .webListProblemTickets(payload.reporter);
+          });
           if (window.FastLayer.enabled()) {
-            window.FastLayer.pullTickets(payload.reporter).then(ticketBoxShowList);
+            window.FastLayer.pullTickets(payload.reporter).then(function (items2) {
+              if (!tbSheetShown) ticketBoxShowList(items2);
+            });
           }
         })
         .catch(function () {
