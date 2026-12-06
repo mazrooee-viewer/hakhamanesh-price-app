@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261206114721">
+  <meta name="x-build" content="20261206120249">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261206114721" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261206120249" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2156,10 +2156,11 @@
       return row;
     }
     // === DOOR_BRAND_ROWS_END ===
+    // 1405/09/15: ردیف «اینکودر» جای مدل AC1/VVVF آمد؛ اینکودر دارد = تابلو CLOSE، ندارد = OPEN.
     function panelSheetModel(model) {
-      var m = String(model || '').trim();
-      if (m === 'AC2' || m === 'AC1') return 'OPEN';
-      if (m === 'VVVF') return 'CLOSE';
+      var m = canonMotorModel(model);
+      if (m === 'ندارد') return 'OPEN';
+      if (m === 'دارد') return 'CLOSE';
       return m;
     }
     function motorKind(values) {
@@ -2184,16 +2185,20 @@
       var n = String(parseInt(cap, 10));
       return (n && n !== 'NaN' && row.prices[n]) || 0;
     }
-    // تصمیم مدیر 1405/08/17: AC2 همه‌جا AC1 شد؛ استعلام قدیمی با AC2 همان AC1 است.
+    // 1405/09/15: اینکودر دارد/ندارد؛ استعلام قدیمی: AC1/AC2 = ندارد، VVVF = دارد (همتای canonicalMotorModel_ سرور).
     function canonMotorModel(model) {
-      var m = String(model == null ? '' : model).trim();
-      return m === 'AC2' ? 'AC1' : m;
+      var m = String(model == null ? '' : model).replace(/\s+/g, ' ').trim();
+      var u = m.toUpperCase();
+      if (u === 'AC1' || u === 'AC2' || m === 'اینکودر ندارد') return 'ندارد';
+      if (u === 'VVVF' || m === 'اینکودر دارد') return 'دارد';
+      return m;
     }
     // تیکت ۴۶۲ (1405/09/11): هیدرولیک چند طول تراول برای یک توقف دارد؛ از ردیف‌های قیمت‌دار، تازه‌ترین تاریخ All
     // و در تاریخ برابر پایین‌ترین تراول (همان فرمول D «برند موتور» در فرم محاسبه). تراول = بخش ششم کلید.
     function hydTravelOfKey_(key) {
+      // کلید هیدرولیک «هیدرولیک/ظرفیت/سرعت/برند/تراول/توقف» (1405/09/15؛ قبلاً با بخش VVVF): تراول یکی مانده به آخر.
       var p = String(key || '').split('/');
-      return Number(p[5]) || 0;
+      return p.length >= 6 ? (Number(p[p.length - 2]) || 0) : 0;
     }
     function pickHydMotor_(cands) {
       var priced = cands.filter(function (m) { return Number(m.price) > 0; });
@@ -7339,7 +7344,7 @@
       }
     }
 
-    // کشوی «مدل» وابسته به نوع موتور و برند (تصمیم مدیر 1405/08/15: بهران AC2 ندارد و فقط AC1 و VVVF دارد).
+    // کشوی «اینکودر» (دارد/ندارد) وابسته به نوع موتور و برند (1405/09/15؛ گیرلس و هیدرولیک فقط «دارد»).
     function applyModelList(values) {
       var b = state.bootstrap || {};
       var el = document.getElementById('f-model');
@@ -7351,7 +7356,7 @@
       var brand = String((brandEl && brandEl.value) || '').trim();
       var map = b.motorModelsByBrand || {};
       var list = map[type + '|' + brand] || (b.options && b.options.model) || [];
-      var cur = String((values && values.model) || el.value || '').trim();
+      var cur = canonMotorModel((values && values.model) || el.value || '');
       fillSelect('f-model', list, list.indexOf(cur) >= 0 ? cur : (list[0] || ''));
     }
 
