@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261206124023">
+  <meta name="x-build" content="20261206125331">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261206124023" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261206125331" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1435,7 +1435,7 @@
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">مرجع قیمت‌دار بودن «جدول Have Price» در Data_Offers است: برای هر ردیف فرم یک خط «پیش‌فرض ردیف» و یک خط برای هر گزینه. هر گزینه‌ای که با پیش‌فرض ردیف فرق دارد پررنگ است. ردیف یا گزینهٔ تازهٔ فرم محاسبه خودکار به جدول اضافه می‌شود (ردیف تازه با پیش‌فرض ستون Have Price فرم، گزینهٔ تازه با پیش‌فرض ردیف). ویژگی خالی همیشه NO است.</div>
+      <div class="hpm-hint">مرجع قیمت‌دار بودن «جدول Have Price» در Data_Offers است: برای هر ردیف فرم یک خط برای هر گزینه، با YES یا NO. ردیف یا گزینهٔ تازهٔ فرم محاسبه خودکار با NO به جدول اضافه می‌شود (برچسب «تازه») تا اگر لازم بود YES کنید. گزینه‌ای که در جدول نیست و ویژگی خالی همیشه NO است. ستون Have Price فرم محاسبه از همین جدول خوانده می‌شود.</div>
       <div class="hpm-legend"><span><i style="background:#dcfce7"></i>همان پیش‌فرض</span><span><i style="background:#16a34a"></i><i style="background:#dc2626"></i>استثنا</span><span><i style="background:#fff2cc"></i>ذخیره‌نشده</span></div>
       <input class="pt-search" id="hpm-q" type="search" placeholder="جستجو: ردیف یا گزینه…" autocomplete="off">
       <div id="hpm-body"><div class="empty">در حال بارگذاری...</div></div>
@@ -6052,25 +6052,18 @@
     }
     function hpmDirtyCount() {
       var n = 0;
-      Object.keys(hpm.edits).forEach(function (k) { var e = hpm.edits[k]; if (e.base) n++; n += Object.keys(e.opts).length; });
+      Object.keys(hpm.edits).forEach(function (k) { n += Object.keys(hpm.edits[k].opts).length; });
       return n;
     }
     function hpmRow(key) { for (var i = 0; i < hpm.rows.length; i++) if (hpm.rows[i].key === key) return hpm.rows[i]; return null; }
     function hpmEdit(key) { return hpm.edits[key] || (hpm.edits[key] = { opts: {} }); }
-    function hpmTidy(key) { var e = hpm.edits[key]; if (e && !e.base && !Object.keys(e.opts).length) delete hpm.edits[key]; }
-    function hpmBase(r) { var e = hpm.edits[r.key]; return (e && e.base) || r.base; }
-    // مقدار صریح یک گزینه ('' = پیرو پیش‌فرض)
-    function hpmExplicit(r, o) {
+    function hpmTidy(key) { var e = hpm.edits[key]; if (e && !Object.keys(e.opts).length) delete hpm.edits[key]; }
+    // بی‌«پیش‌فرض ردیف» (تصمیم مدیر 1405/09/16): هر گزینه مقدار خودش را دارد؛ گزینهٔ بی‌خط NO است.
+    function hpmShown(r, o) {
       var e = hpm.edits[r.key];
       if (e && Object.prototype.hasOwnProperty.call(e.opts, o.o)) return e.opts[o.o];
-      return o.ex || '';
+      return o.ex || 'NO';
     }
-    function hpmShown(r, o) {
-      var ex = hpmExplicit(r, o), base = hpmBase(r);
-      if (r.formula) return ex || 'AUTO';
-      return ex && ex !== base ? ex : base;
-    }
-    function hpmIsEx(r, o) { var ex = hpmExplicit(r, o); return !!ex && (r.formula || ex !== hpmBase(r)); }
     function hpmSeg(vals, cur, attrs, isEx, ro) {
       return '<span class="hpm-seg' + (ro ? ' ro' : '') + '">' + vals.map(function (v) {
         var cls = v === 'YES' ? 'yes' : v === 'NO' ? 'no' : 'auto';
@@ -6079,33 +6072,26 @@
     }
     function hpmCard(r, i, q) {
       var e = hpm.edits[r.key];
-      var base = hpmBase(r);
       var opts = r.options.filter(function (o) { return !q || ptNorm(r.label + ' ' + r.key + ' ' + o.o).indexOf(q) >= 0; });
       if (q && !opts.length && ptNorm(r.label + ' ' + r.key).indexOf(q) < 0) return '';
       if (q && !opts.length) opts = r.options;
-      var nEx = r.options.filter(function (o) { return hpmIsEx(r, o); }).length;
+      var nYes = r.options.filter(function (o) { return hpmShown(r, o) === 'YES'; }).length;
+      var nFresh = r.options.filter(function (o) { return o.fresh; }).length;
       var open = !!q || !!hpm.open[r.key];
-      var baseHtml = r.formula
-        ? '<div class="hpm-base"><span>پیش‌فرض (فرمول شیت)</span>' + hpmSeg(['YES', 'NO'], base, '', false, true) + '</div>'
-        : '<div class="hpm-base"><span>پیش‌فرض ردیف</span>' + hpmSeg(['YES', 'NO'], base, 'data-hpm-base="' + i + '"', !!(e && e.base), false) + '</div>';
       var html = '<section class="hpm-card' + (open ? ' open' : '') + (e ? ' chg' : '') + '">' +
         '<div class="hpm-head" data-hpm-toggle="' + i + '"><div class="hpm-title"><b>' + escapeHtml(r.label) + '</b><small><bdi>' + escapeHtml(r.key) + '</bdi> · ' +
-        puFa(r.options.length) + ' گزینه' + (nEx ? ' · <span class="hpm-n">' + puFa(nEx) + ' استثنا</span>' : '') + (e ? ' · <span class="hpm-n">ذخیره‌نشده</span>' : '') + '</small></div>' + baseHtml + '</div>';
+        puFa(r.options.length) + ' گزینه · ' + puFa(nYes) + ' قیمت‌دار' + (nFresh ? ' · <span class="hpm-n">' + puFa(nFresh) + ' گزینهٔ تازه</span>' : '') + (e ? ' · <span class="hpm-n">ذخیره‌نشده</span>' : '') + '</small></div></div>';
       if (open) {
-        if (!base && !r.formula) html += '<div class="hpm-opt"><div class="hpm-on" style="color:var(--muted)">این ردیف در شیت پیش‌فرض ندارد؛ اول پیش‌فرض را YES یا NO کنید.</div></div>';
-        else {
-          html += opts.map(function (o) {
-            var j = r.options.indexOf(o);
-            var dirty = e && Object.prototype.hasOwnProperty.call(e.opts, o.o);
-            var isEx = hpmIsEx(r, o);
-            var vals = r.formula ? ['AUTO', 'YES', 'NO'] : ['YES', 'NO'];
-            return '<div class="hpm-opt' + (isEx ? ' ex' : '') + (dirty ? ' dirty' : '') + '"><div class="hpm-on">' + escapeHtml(o.o) +
-              (o.extra ? '<span class="hpm-tag">در کشوی فرم نیست</span>' : '') + (isEx ? '<small>برعکس پیش‌فرض</small>' : '') + '</div>' +
-              hpmSeg(vals, hpmShown(r, o), 'data-hpm-opt="' + i + ':' + j + '"', isEx, false) + '</div>';
-          }).join('');
-          if (!r.options.length) html += '<div class="hpm-opt"><div class="hpm-on" style="color:var(--muted)">این ردیف کشوی گزینه ندارد؛ فقط پیش‌فرض ردیف حساب می‌شود.</div></div>';
-          html += '<div class="hpm-add"><input type="text" data-hpm-new="' + i + '" placeholder="گزینهٔ دیگر (متن دقیق ستون ویژگی)"><button type="button" data-hpm-addbtn="' + i + '">افزودن</button></div>';
-        }
+        html += opts.map(function (o) {
+          var j = r.options.indexOf(o);
+          var dirty = e && Object.prototype.hasOwnProperty.call(e.opts, o.o);
+          var shown = hpmShown(r, o);
+          return '<div class="hpm-opt' + (shown === 'YES' ? ' ex' : '') + (dirty ? ' dirty' : '') + '"><div class="hpm-on">' + escapeHtml(o.o) +
+            (o.extra ? '<span class="hpm-tag">در کشوی فرم نیست</span>' : '') + (o.fresh ? '<span class="hpm-tag">تازه</span>' : '') + '</div>' +
+            hpmSeg(['YES', 'NO'], shown, 'data-hpm-opt="' + i + ':' + j + '"', false, false) + '</div>';
+        }).join('');
+        if (!r.options.length) html += '<div class="hpm-opt"><div class="hpm-on" style="color:var(--muted)">این ردیف کشوی گزینه ندارد؛ با «افزودن» گزینه اضافه کنید.</div></div>';
+        html += '<div class="hpm-add"><input type="text" data-hpm-new="' + i + '" placeholder="گزینهٔ دیگر (متن دقیق ستون ویژگی)"><button type="button" data-hpm-addbtn="' + i + '">افزودن</button></div>';
       }
       return html + '</section>';
     }
@@ -6144,22 +6130,12 @@
       hpm.edits = {};
       showHome();
     }
-    function hpmSetBase(i, v) {
-      var r = hpm.rows[i];
-      if (!r || r.formula) return;
-      var e = hpmEdit(r.key);
-      if (v === r.base) delete e.base; else e.base = v;
-      hpmTidy(r.key);
-      hpmRender();
-    }
     function hpmSetOpt(i, j, v) {
       var r = hpm.rows[i], o = r && r.options[j];
-      if (!o) return;
-      // همان پیش‌فرض = پیرو پیش‌فرض ('')؛ اگر نتیجه با حالت ذخیره‌شده یکی است، تغییری ثبت نمی‌شود
-      var norm = function (x) { x = x === 'AUTO' ? '' : (x || ''); return (!r.formula && x === hpmBase(r)) ? '' : x; };
-      var want = norm(v);
+      if (!o || (v !== 'YES' && v !== 'NO')) return;
       var e = hpmEdit(r.key);
-      if (want === norm(o.ex)) delete e.opts[o.o]; else e.opts[o.o] = want;
+      // گزینهٔ تازه (هنوز خطی در جدول ندارد) با هر دو مقدار تغییر حساب می‌شود تا خطش ذخیره شود
+      if (v === (o.ex || 'NO') && !o.extraNew) delete e.opts[o.o]; else e.opts[o.o] = v;
       hpmTidy(r.key);
       hpmRender();
     }
@@ -6169,10 +6145,8 @@
       var t = String((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
       if (!r || !t) return;
       if (r.options.some(function (o) { return ptNorm(o.o) === ptNorm(t); })) { toast('این گزینه در فهرست هست', true); return; }
-      r.options.push({ o: t, ex: '', extra: true });
-      var base = hpmBase(r);
-      // گزینهٔ تازه برعکس پیش‌فرض اضافه می‌شود (برای همین افزوده شده است)
-      hpmEdit(r.key).opts[t] = r.formula ? 'NO' : (base === 'YES' ? 'NO' : 'YES');
+      r.options.push({ o: t, ex: 'NO', extra: true, extraNew: true });
+      hpmEdit(r.key).opts[t] = 'NO';
       hpm.open[r.key] = true;
       hpmRender();
     }
@@ -6182,19 +6156,16 @@
       var edits = hpm.edits;
       var snap = JSON.parse(JSON.stringify(hpm.rows));
       var changes = Object.keys(edits).map(function (key) {
-        var r = hpmRow(key), e = edits[key];
+        var r = hpmRow(key);
         var opts = {};
-        r.options.forEach(function (o) { var ex = hpmExplicit(r, o); if (ex) opts[o.o] = ex; });
-        var c = { key: key, opts: opts };
-        if (e.base) c.base = e.base;
-        return c;
+        r.options.forEach(function (o) { opts[o.o] = hpmShown(r, o); });
+        return { key: key, opts: opts };
       });
       // همان لحظه روی ردیف‌ها
       changes.forEach(function (c) {
         var r = hpmRow(c.key);
         if (!r) return;
-        if (c.base) r.base = c.base;
-        r.options.forEach(function (o) { o.ex = c.opts[o.o] || ''; o.extra = false; });
+        r.options.forEach(function (o) { o.ex = c.opts[o.o] || 'NO'; o.extra = false; o.extraNew = false; o.fresh = false; });
       });
       hpm.edits = {};
       hpm.pend = (hpm.pend || 0) + 1;
@@ -6217,13 +6188,11 @@
     }
     document.addEventListener('click', function (ev) {
       var scr = document.getElementById('screen-hp-ex');
-      var t = ev.target.closest && ev.target.closest('[data-hpm-base],[data-hpm-opt],[data-hpm-toggle],[data-hpm-addbtn]');
+      var t = ev.target.closest && ev.target.closest('[data-hpm-opt],[data-hpm-toggle],[data-hpm-addbtn]');
       if (!t || !scr.contains(t)) return;
-      if (t.hasAttribute('data-hpm-base')) { ev.stopPropagation(); hpmSetBase(+t.getAttribute('data-hpm-base'), t.getAttribute('data-v')); }
-      else if (t.hasAttribute('data-hpm-opt')) { var p = t.getAttribute('data-hpm-opt').split(':'); hpmSetOpt(+p[0], +p[1], t.getAttribute('data-v')); }
+      if (t.hasAttribute('data-hpm-opt')) { var p = t.getAttribute('data-hpm-opt').split(':'); hpmSetOpt(+p[0], +p[1], t.getAttribute('data-v')); }
       else if (t.hasAttribute('data-hpm-addbtn')) hpmAddOpt(+t.getAttribute('data-hpm-addbtn'));
       else if (t.hasAttribute('data-hpm-toggle')) {
-        if (ev.target.closest('.hpm-base')) return;
         var r = hpm.rows[+t.getAttribute('data-hpm-toggle')];
         if (r) { hpm.open[r.key] = !hpm.open[r.key]; hpmRender(); }
       }
@@ -7257,12 +7226,12 @@
       return String(s == null ? '' : s).replace(/[\s\u200c\u00a0\u200f\u200e]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLowerCase();
     }
 
-    // hp: { b: پیش‌فرض ردیف، o: { گزینهٔ نرمال: 'yes'|'no' } } (همان قاعدهٔ effectiveHavePrice_ سرور)
+    // hp: { b: مقدار گزینهٔ بی‌خط (همیشه no از 1405/09/16)، o: { گزینهٔ نرمال: 'yes'|'no' } } (همان قاعدهٔ effectiveHavePrice_ سرور)
     function havePriceEffective(hp, value) {
       var v = havePriceNorm(value);
       if (!v) return 'no';
       if (hp && hp.o && hp.o[v]) return hp.o[v];
-      return (hp && hp.b) || '';
+      return (hp && hp.b) || 'no';
     }
 
     function applyPriceHighlight(values) {
