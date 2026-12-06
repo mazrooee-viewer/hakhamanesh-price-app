@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261205221912">
+  <meta name="x-build" content="20261206114721">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261205221912" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261206114721" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -4848,6 +4848,36 @@
       }).join('') : '<div class="empty" style="padding:20px">کانالی ثبت نشده است. «+ افزودن کانال» را بزنید.</div>';
     }
     // یافته‌ها به ترتیب زمان دانلود (سرور مرتب می‌کند)، با سرفصل هر روز و فیلتر پیام‌رسان (1405/09/12)
+    // بازبینی یک قلم «نیاز به بررسی» (1405/09/15): همان پیام دوباره با منطق پرایس فایندر خوانده می‌شود
+    // و فقط ردیف‌های ثبت‌نشده‌اش مثل آپلودر نشان داده می‌شود (getPriceFinderReviewData؛ تا «تایید انتقال» چیزی نوشته نمی‌شود).
+    function fdOpenReview(id) {
+      var win = upFrameWin();
+      if (win && win.__uploaderHasPending && win.__uploaderHasPending() &&
+          !confirm('پیش‌نمایش قبلی آپلودر هنوز منتقل نشده. کنار گذاشته شود؟')) return;
+      openUploader(null);
+      document.getElementById('up-meta').textContent = 'بازبینی پرایس فایندر: فقط ردیف‌های ثبت‌نشده';
+      var req = upState.pfReq = { id: id, data: null };
+      upDeliverPfReview();
+      runGas('getPriceFinderReviewData', id).then(function (res) {
+        if (upState.pfReq !== req) return;
+        req.data = res || { ok: false, error: 'پاسخی از سرور نیامد' };
+        upDeliverPfReview();
+      }, function (err) {
+        if (upState.pfReq !== req) return;
+        req.data = { ok: false, error: (err && err.message) || 'ارتباط با سرور برقرار نشد' };
+        upDeliverPfReview();
+      });
+    }
+    // وقتی قاب آپلودر آماده است تحویل می‌دهد (اول حالت «در حال خواندن»، بعد ردیف‌ها)؛ در غیر این صورت با «ready» دوباره صدا زده می‌شود.
+    function upDeliverPfReview() {
+      var req = upState.pfReq;
+      var win = upFrameWin();
+      if (!req || !win || typeof win.__uploaderOpenPfReview !== 'function') return false;
+      if (req.data && req.data.ok === false) toast(req.data.error, true);
+      try { win.__uploaderOpenPfReview(req.data); } catch (e) { return false; }
+      if (req.data) upState.pfReq = null;
+      return true;
+    }
     function fdToggleRow(id) { fdState.open = fdState.open || {}; fdState.open[id] = !fdState.open[id]; fdRenderFinds(); }
     function fdSetPlat(p) { fdState.plat = p; try { localStorage.setItem('pfPlat', p); } catch (e) {} fdRenderFinds(); }
     function fdRenderFinds() {
@@ -4879,7 +4909,7 @@
         var links = [
           f.file ? '<a href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener">مشاهدهٔ فایل ↗</a>' : '',
           f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '',
-          f.status === 'نیاز به بررسی' ? '<a href="#" onclick="event.preventDefault(); openUploader(null);">باز کردن آپلودر ↗</a>' : ''
+          f.status === 'نیاز به بررسی' && f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + escapeHtml(JSON.stringify(f.id)) + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : ''
         ].filter(function (x) { return x; }).join('');
         var detail = [f.unit ? 'واحد: ' + escapeHtml(f.unit) : '', f.tax ? 'مالیات: ' + escapeHtml(f.tax) : '',
           hasNums && Number(f.unchanged) ? 'بدون تغییر: ' + puFa(f.unchanged) : '', hasNums && Number(f.review) ? 'نیاز به بررسی: ' + puFa(f.review) : '']
@@ -5514,7 +5544,7 @@
     // صفحهٔ آپلودر یک بار با getUploaderPage گرفته و در قاب گذاشته می‌شود و تا بسته شدن اپ زنده می‌ماند.
     // همهٔ google.script.run آپلودر از __uploaderBridge همین صفحه (runGas) رد می‌شود؛ فقط توابع UP_FNS_ مجازند.
     var UP_CAT_ = { 'موتور': 'motors', 'تابلو فرمان': 'tablo', 'درب': 'doors', 'ریل': 'rails', 'کابین': 'cabin', 'کارسلینگ': 'cabinFrame', 'خرده‌ریز': 'parts' };
-    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true };
+    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true, closePriceFinderReview: true };
     var upState = { loaded: false, loading: false, prefill: null, groupKey: '', from: 'screen-home', committed: false };
     window.__uploaderBridge = {
       call: function (fn, argsJson, ok, fail) {
@@ -5529,7 +5559,8 @@
       },
       prefill: function () { return JSON.stringify(upState.prefill); },
       notify: function (type, json) {
-        if (type === 'ready') { upHideLoading(); upDeliverShared(); return; }
+        if (type === 'ready') { upHideLoading(); upDeliverShared(); upDeliverPfReview(); return; }
+        if (type === 'pfReviewClosed') { try { fdLoad(false); } catch (e) {} return; }
         if (type === 'committed') {
           upState.committed = true;
           loadPriceUpdate(true);
