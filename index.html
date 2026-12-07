@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261207231549">
+  <meta name="x-build" content="20261207231645">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207231549" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207231645" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -6659,6 +6659,30 @@
       });
     }
 
+    // صدور پکیج (تصمیم مدیر 1405/09/17): ظرفیت/توقفی که ردیف قیمت‌دار (Have Price = YES) آن صفر یا خالی بود ساخته نشد؛
+    // فهرستش در همان پنجرهٔ قاعدهٔ قیمت، فقط با دکمهٔ «باشه»، نشان داده می‌شود.
+    function showPriceMissing(lines) {
+      if (!lines || !lines.length) return;
+      var modal = document.getElementById('price-rule-modal');
+      var box = document.getElementById('price-rule-text');
+      var q = modal.querySelector('.price-rule-q');
+      var noBtn = document.getElementById('price-rule-no');
+      var yesBtn = document.getElementById('price-rule-yes');
+      var oldYes = yesBtn.textContent;
+      box.innerHTML = lines.map(function (line) { return '<p>' + escapeHtml(line) + '</p>'; }).join('');
+      if (q) q.style.display = 'none';
+      noBtn.style.display = 'none';
+      yesBtn.textContent = 'باشه';
+      modal.style.display = 'flex';
+      yesBtn.onclick = function () {
+        modal.style.display = 'none';
+        if (q) q.style.display = '';
+        noBtn.style.display = '';
+        yesBtn.textContent = oldYes;
+        yesBtn.onclick = null;
+      };
+    }
+
     // تیکت ۴۷۳ (1405/09/14): صدوری که همین صفحه شروع کرد، اگر پاسخ درخواست به گوشی نرسید (قطع اینترنت، بسته شدن موقت برنامه)،
     // برچسب «در حال صدور قیمت» می‌ماند. تا برچسب هست هر ۳۰ ثانیه وضعیت سرور (packageIssueStatus) پرسیده می‌شود؛
     // پایان صدور روی سرور = برچسب برداشته و نتیجه اعلام می‌شود. پاسخ دیرِ همان درخواست بعد از آن نادیده گرفته می‌شود.
@@ -6681,6 +6705,7 @@
               if (last.error) toast('صدور پکیج «' + (last.displayName || w.name) + '» انجام نشد: ' + last.error, true);
               else if ((last.failed || []).length) toast('پکیج «' + (last.displayName || w.name) + '» صادر شد ولی ناقص: ' + last.failed.join(' و '), true);
               else toast('لیست قیمت پکیج «' + (last.displayName || w.name) + '» صادر شد');
+              if ((last.priceMissing || []).length) showPriceMissing(last.priceMissing);
             });
             return;
           }
@@ -6715,7 +6740,7 @@
       // پاسخی که بعد از اعلام پایان از راه سرور برسد، کاری نمی‌کند.
       var mine = function () { var w = state.packageOwnIssue; return !!(w && w.token === token); };
       var release = function () { if (mine()) state.packageOwnIssue = null; };
-      toast(allowPriceMismatch ? 'ادامه صدور پکیج' : 'بررسی قیمت‌ها و صدور پکیج شروع شد؛ چند دقیقه صبر کنید');
+      toast(allowPriceMismatch ? 'ادامه صدور پکیج' : 'صدور پکیج شروع شد؛ چند دقیقه صبر کنید');
       runGas('issuePackagePrice', packageName, allowPriceMismatch === true).then(function (res) {
         if (!mine()) return;
         release();
@@ -6736,6 +6761,7 @@
         var baseNote = baseCards ? (' — ' + baseCards + ' استعلام بازاریاب با قیمت پایه صادر شد') : '';
         if (failed.length) toast('صادر شد ولی ناقص: ' + failed.join(' و ') + baseNote, true);
         else toast('لیست قیمت پکیج صادر شد' + baseNote);
+        if (res && res.priceMissing && res.priceMissing.length) showPriceMissing(res.priceMissing);
         state.packageIssuing = '';
         renderPackageIssueUi();
         loadPackages();
