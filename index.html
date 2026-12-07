@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261207231645">
+  <meta name="x-build" content="20261207233526">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207231645" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207233526" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3737,9 +3737,12 @@
         var attach = c.attachment
           ? '<a class="attach" href="' + escapeHtml(c.attachment) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">مشاهده پیوست</a>'
           : '';
-        var pdf = c.pdf1
-          ? '<a class="pdf-link" href="' + escapeHtml(c.pdf1) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">لیست قیمت ۱</a>'
-          : '';
+        // همهٔ لیست‌های قیمت کارت (نه فقط اولی؛ صدور دوباره لیست ۲، ۳ و ۴ می‌سازد — کارت ۲۱۲، 1405/09/17)
+        var cardPdfList = (c.pdfs && c.pdfs.length) ? c.pdfs : (c.pdf1 ? [c.pdf1] : []);
+        var pdf = cardPdfList.map(function (url, i) {
+          if (!url) return '';
+          return '<a class="pdf-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">لیست قیمت ' + (i + 1) + '</a>';
+        }).filter(Boolean).join(' ');
         var isIssued = (c.status === 'صادر شد' || c.status === 'صادر شده');
         var baseBadge = (isIssued && isBasePriceNote(c.note)) ? '<div class="base-badge">صادر با قیمت پایه</div>' : '';
         var reopenBtnHtml = isIssued
