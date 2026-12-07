@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261207233526">
+  <meta name="x-build" content="20261207234514">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207233526" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207234514" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -666,6 +666,7 @@
   }
 
   function applyOptimisticStatus(list, salesperson, row, status, extra) {
+    var reopen = status === 'بازگشایی';
     status = optimisticStatusName(status);
     var next = [];
     (list || []).forEach(function (c) {
@@ -680,6 +681,13 @@
       if (status === 'تعلیق شده') item.sent = false;
       item.pendingSync = true;
       if (status === 'در صف بررسی') item.suspendUntil = '';
+      // بازگشت کارت صادرشده به صف: لیست‌های قیمت قبلی و درصد سود صدور پاک می‌شوند (تصمیم مدیر 1405/09/17)
+      if (reopen) {
+        item.pdf1 = '';
+        item.pdfs = ['', '', '', ''];
+        item.issuePct = '';
+        if (item.inquiry) item.inquiry.pdfs = ['', '', '', ''];
+      }
       if (extra) Object.keys(extra).forEach(function (k) { item[k] = extra[k]; });
       next.push(item);
     });

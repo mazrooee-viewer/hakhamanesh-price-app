@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261207233526">
+  <meta name="x-build" content="20261207234514">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207233526" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207234514" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1826,6 +1826,7 @@
   }
 
   function applyOptimisticStatus(list, salesperson, row, status, extra) {
+    var reopen = status === 'بازگشایی';
     status = optimisticStatusName(status);
     var next = [];
     (list || []).forEach(function (c) {
@@ -1840,6 +1841,13 @@
       if (status === 'تعلیق شده') item.sent = false;
       item.pendingSync = true;
       if (status === 'در صف بررسی') item.suspendUntil = '';
+      // بازگشت کارت صادرشده به صف: لیست‌های قیمت قبلی و درصد سود صدور پاک می‌شوند (تصمیم مدیر 1405/09/17)
+      if (reopen) {
+        item.pdf1 = '';
+        item.pdfs = ['', '', '', ''];
+        item.issuePct = '';
+        if (item.inquiry) item.inquiry.pdfs = ['', '', '', ''];
+      }
       if (extra) Object.keys(extra).forEach(function (k) { item[k] = extra[k]; });
       next.push(item);
     });
@@ -6999,7 +7007,8 @@
         sheetMismatch: card.sheetMismatch || '',
         issueError: card.issueError || '',
         values: card.inquiry.values,
-        totals: {},
+        // کارت صادرشده: درصد سود همان صدور (issuePct)؛ وگرنه خالی = خودکار
+        totals: card.issuePct ? { profitPct: card.issuePct } : {},
         prices: {},
         pdfs: card.inquiry.pdfs || [],
         suggestedOutSheet: card.inquiry.suggestedOutSheet || ''
@@ -7007,7 +7016,7 @@
     }
 
     function inquiryFingerprint(d) {
-      return JSON.stringify([d.employer, d.values, d.note, d.extraNote, d.pdfs, d.attachment, d.status, d.packageName, d.sheetMismatch || '', d.issueError || '']);
+      return JSON.stringify([d.employer, d.values, d.note, d.extraNote, d.pdfs, d.attachment, d.status, d.packageName, d.sheetMismatch || '', d.issueError || '', (d.totals && d.totals.profitPct) || '']);
     }
 
     // درصد سود پیش‌نمایش پکیج فقط در همین مرورگر می‌ماند (پیش‌نمایش دیگر به فرم محاسبهٔ شیت دست نمی‌زند).
@@ -7776,12 +7785,13 @@
     }
 
     function reopenCard(salesperson, row, employer) {
-      if (!confirm('آیا مایلید استعلام «' + (employer || '') + '» جهت اصلاح مجدداً به صف بررسی منتقل شود؟')) return;
+      if (!confirm('آیا مایلید استعلام «' + (employer || '') + '» جهت اصلاح مجدداً به صف بررسی منتقل شود؟\nلیست‌های قیمت قبلی این کارت پاک می‌شوند.')) return;
       var payload = { salesperson: salesperson, row: row, statusAction: 'بازگشایی' };
       var prev = snapshotCardFor(salesperson, row);
       var job = pf() ? pf().enqueueStatus(payload, prev) : { id: String(Date.now()), payload: payload, prev: prev };
       if (pf()) {
-        state.allCards = pf().applyOptimisticStatus(state.allCards, salesperson, row, 'در صف بررسی');
+        // «بازگشایی» = صف بررسی + پاک شدن لیست‌های قیمت قبلی و درصد سود صدور (مثل clearInquiryIssuedPdfs_ سرور)
+        state.allCards = pf().applyOptimisticStatus(state.allCards, salesperson, row, 'بازگشایی');
         pf().writeInbox(state.allCards);
         updateHomeCounts();
         if (document.getElementById('screen-inbox').classList.contains('active')) renderInboxList();
