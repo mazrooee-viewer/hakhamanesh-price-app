@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208152805">
+  <meta name="x-build" content="20261208171313">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208152805" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208171313" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -553,6 +553,20 @@
     .do-chip.odd.on { background: #b45309; border-color: #b45309; }
     .do-tools { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
     .do-add { width: 100%; margin: 4px 0 10px; }
+    /* تیکت ۴۸۳ (1405/09/17): زبانهٔ «جدول Have Price» مثل همان جدول شیت؛ ستون Have Price با YES سبز / NO قرمز */
+    .do-grid-wrap { overflow-x: auto; border: 1px solid #c7d2e0; border-radius: 12px; background: #fff; margin-bottom: 10px; }
+    .do-grid { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 13px; }
+    .do-grid th { background: #3c78d8; color: #fff; font-weight: 800; font-size: 12px; padding: 7px 5px; border: 1px solid #2f5fb0; text-align: right; white-space: nowrap; position: sticky; top: 0; z-index: 1; }
+    .do-grid td { border: 1px solid #e2e8f0; padding: 0; vertical-align: middle; background: #fff; }
+    .do-grid td.do-f { display: table-cell; }
+    .do-grid td textarea, .do-grid td select { display: block; width: 100%; box-sizing: border-box; border: 0; border-radius: 0; background: transparent; padding: 6px 5px; font: inherit; font-size: 12.5px; color: var(--navy); resize: none; min-height: 0; line-height: 1.5; unicode-bidi: plaintext; field-sizing: content; min-width: 36px; overflow: hidden; white-space: pre; }
+    .do-grid td.dirty, .do-grid td.dirty textarea, .do-grid td.dirty select { background: #fff2cc; }
+    .do-grid td.ro, .do-grid td.ro textarea { background: #f1f5f9; color: var(--muted); }
+    .do-grid td.do-yn { text-align: center; padding: 3px 4px; width: 1%; white-space: nowrap; }
+    .do-grid td.do-yn .hpm-seg button { min-width: 34px; padding: 5px 5px; font-size: 11.5px; }
+    .do-grid td.do-rn { color: #94a3b8; font-size: 11px; text-align: center; width: 1%; padding: 0 4px; white-space: nowrap; background: #f8fafc; }
+    .do-grid tr.new td { background: #eef2ff; }
+    .do-grid .do-x { border: 0; background: transparent; color: #b91c1c; font-size: 15px; font-weight: 800; cursor: pointer; padding: 0 4px; }
     .home-sheets { background: #e0f2fe; color: #0c3b5c; border-color: #0369a1; }
     /* نمای زندهٔ شیت‌های خروجی (OutputSheetsView.js) */
     .osv-tabs { display: flex; gap: 6px; margin: 4px 0 10px; }
@@ -5956,6 +5970,51 @@
       }
       return h + '</div></div>';
     }
+    // تیکت ۴۸۳ (تصمیم مدیر 1405/09/17): «جدول Have Price» دقیقاً مثل جدول شیت — جدول سطر و ستونی با همان سرستون‌های شیت
+    // و سرستون آبی؛ ستون آخر (Have Price) دکمهٔ YES سبز / NO قرمز مثل صفحهٔ استثناهای Have Price. ذخیره و جستجو مثل بقیهٔ زبانه‌ها.
+    function doIsGrid_(t) { return !!t && t.id === 'havePrice'; }
+    function doIsYn_(t, j) { return j === t.cols.length - 1 && /have\s*price/i.test(String(t.cols[j].name || '')); }
+    function doGridCell(t, ri, j) {
+      var col = t.cols[j], v = doVal(t, ri, j), isNew = String(ri).charAt(0) === 'n';
+      var r = isNew ? null : doRowOf(t, ri);
+      var ro = !!(r && r.f[j]);
+      var dirty = !isNew && Object.prototype.hasOwnProperty.call(dot.edits[t.id] || {}, ri + ':' + col.c);
+      var sv = String(v == null ? '' : v);
+      if (doIsYn_(t, j)) {
+        var cur = sv.trim().toUpperCase();
+        return '<td class="do-f do-yn' + (dirty ? ' dirty' : '') + (ro ? ' ro' : '') + '"><span class="hpm-seg' + (ro ? ' ro' : '') + '">' + ['YES', 'NO'].map(function (x) {
+          return '<button type="button" class="' + (x === 'YES' ? 'yes' : 'no') + (cur === x ? ' on ex' : '') + '"' +
+            (ro ? ' disabled' : ' data-do-yn="' + ri + ':' + j + '" data-v="' + x + '"') + '>' + x + '</button>';
+        }).join('') + '</span></td>';
+      }
+      var h = '<td class="do-f' + (dirty ? ' dirty' : '') + (ro ? ' ro' : '') + '">';
+      if (ro) h += '<textarea rows="1" readonly title="فرمول — فقط در شیت">' + escapeHtml(sv) + '</textarea>';
+      else if (col.kind === 'list' && col.options.length) {
+        var list = col.options.slice();
+        if (sv && list.indexOf(sv) < 0) list.unshift(sv);
+        h += '<select data-do-cell="' + ri + ':' + j + '"><option value=""' + (sv ? '' : ' selected') + '>—</option>' + list.map(function (o) {
+          return '<option value="' + escapeHtml(o) + '"' + (o === sv ? ' selected' : '') + '>' + escapeHtml(o) + '</option>';
+        }).join('') + '</select>';
+      } else h += '<textarea rows="1" wrap="off" data-do-cell="' + ri + ':' + j + '">' + escapeHtml(sv) + '</textarea>';
+      return h + '</td>';
+    }
+    function doGridRow(t, ri, isNew) {
+      var h = '<tr class="do-row' + (isNew ? ' new' : '') + '" data-do-row="' + escapeHtml(t.id + '|' + ri) + '"><td class="do-rn">' +
+        (isNew ? '<button type="button" class="do-x" title="حذف این ردیف تازه" data-do-drop="' + ri + '">×</button>' : puFa(ri)) + '</td>';
+      for (var j = 0; j < t.cols.length; j++) h += doGridCell(t, ri, j);
+      return h + '</tr>';
+    }
+    function doGridHtml(t, q) {
+      var shown = 0, body = '';
+      t.rows.forEach(function (r) {
+        if (q && !r.v.some(function (v) { return ptNorm(String(v)).indexOf(q) >= 0; })) return;
+        body += doGridRow(t, r.r, false);
+        shown++;
+      });
+      (dot.adds[t.id] || []).forEach(function (row, i) { body += doGridRow(t, 'n' + i, true); });
+      var head = '<tr><th>#</th>' + t.cols.map(function (c) { return '<th>' + escapeHtml(c.name) + '</th>'; }).join('') + '</tr>';
+      return { shown: shown, html: '<div class="do-grid-wrap"><table class="do-grid"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' };
+    }
     function doRender() {
       var tabs = document.getElementById('do-tabs'), body = document.getElementById('do-body'), info = document.getElementById('do-info');
       if (!dot.tables.length) { tabs.innerHTML = ''; body.innerHTML = '<div class="empty">جدولی در شیت Data_Offers پیدا نشد</div>'; doSyncBar(); return; }
@@ -5968,14 +6027,18 @@
       var edits = dot.edits[t.id] || {};
       var html = '';
       var shown = 0;
-      t.rows.forEach(function (r) {
+      if (doIsGrid_(t)) {
+        var g = doGridHtml(t, q);
+        html = g.html;
+        shown = g.shown;
+      } else t.rows.forEach(function (r) {
         if (q && !r.v.some(function (v) { return ptNorm(String(v)).indexOf(q) >= 0; })) return;
         var nDirty = 0;
         t.cols.forEach(function (c) { if (Object.prototype.hasOwnProperty.call(edits, r.r + ':' + c.c)) nDirty++; });
         html += doRowHtml(t, r.r, doVal(t, r.r, 0), nDirty, false);
         shown++;
       });
-      (dot.adds[t.id] || []).forEach(function (row, i) { html += doRowHtml(t, 'n' + i, row[0], 0, true); });
+      if (!doIsGrid_(t)) (dot.adds[t.id] || []).forEach(function (row, i) { html += doRowHtml(t, 'n' + i, row[0], 0, true); });
       html += '<button type="button" class="btn btn-ghost do-add" data-do-addrow="1">+ افزودن ردیف تازه به «' + escapeHtml(t.title) + '»</button>';
       body.innerHTML = html;
       info.textContent = puFa(t.cols.length) + ' ستون · ' + puFa(shown) + ' ردیف' + (q ? ' (جستجو)' : '') + ' · خانه‌های زرد ذخیره نشده‌اند · ردیف تازه زیر آخرین ردیف همین جدول در شیت نوشته می‌شود';
@@ -6061,7 +6124,7 @@
     }
     document.addEventListener('click', function (ev) {
       var scr = document.getElementById('screen-do-tables');
-      var el = ev.target.closest && ev.target.closest('[data-do-tab],[data-do-toggle],[data-do-chip],[data-do-addrow],[data-do-drop]');
+      var el = ev.target.closest && ev.target.closest('[data-do-tab],[data-do-toggle],[data-do-chip],[data-do-addrow],[data-do-drop],[data-do-yn]');
       if (!el || !scr.contains(el)) return;
       var t = doTable(dot.tab);
       if (el.hasAttribute('data-do-tab')) { dot.tab = el.getAttribute('data-do-tab'); doRender(); }
@@ -6074,6 +6137,10 @@
         if (rows.length) { rows[rows.length - 1].scrollIntoView({ block: 'start', behavior: 'smooth' }); var f = rows[rows.length - 1].querySelector('textarea,select'); if (f) f.focus(); }
       } else if (el.hasAttribute('data-do-drop') && t) {
         dot.adds[t.id].splice(+String(el.getAttribute('data-do-drop')).slice(1), 1);
+        doRender();
+      } else if (el.hasAttribute('data-do-yn') && t) {
+        var py = el.getAttribute('data-do-yn').split(':');
+        doSet(t, py[0], +py[1], el.getAttribute('data-v'));
         doRender();
       } else if (el.hasAttribute('data-do-chip') && t) {
         var p = el.getAttribute('data-do-chip').split(':'), o = el.getAttribute('data-v');
@@ -6095,7 +6162,7 @@
         var dirty = doSet(t, p[0], +p[1], el.value);
         var lab = el.closest('.do-f');
         if (lab && String(p[0]).charAt(0) !== 'n') lab.classList.toggle('dirty', dirty);
-        if (+p[1] === 0) { var head = el.closest('.do-row').querySelector('.do-t'); if (head) head.textContent = el.value || '(بدون نام)'; }
+        if (+p[1] === 0) { var rowEl = el.closest('.do-row'), head = rowEl && rowEl.querySelector('.do-t'); if (head) head.textContent = el.value || '(بدون نام)'; }
         doRefreshRowBadge(t, p[0]);
       }
     });
@@ -8419,9 +8486,30 @@
     function isIssueLockBusy(err) {
       return /Lock timeout|holding the lock|IQ_LOCK_BUSY/i.test(String((err && err.message) || err || ''));
     }
+    // تیکت‌های ۴۷۶، ۴۸۵ و ۴۸۶ (1405/09/17): اگر جواب درخواست صدور به گوشی نرسید (قطع لحظه‌ای اینترنت → Failed to fetch،
+    // یا جوابی که هیچ‌وقت نمی‌رسد و برچسب «در حال صدور» می‌ماند)، اپ وضعیت همین صدور را با شناسهٔ issueToken از سرور
+    // می‌پرسد (issueJobStatus): از ۴۵ ثانیه بعد هر ۲۰ ثانیه. پایان صدور روی سرور = همان جواب، انگار مستقیم رسیده است.
+    // سرور هنوز چیزی از این صدور ندیده و اتصال قطع شد = یک بار خودکار دوباره فرستاده می‌شود.
+    var ISSUE_WATCH_FIRST_MS = 45000, ISSUE_WATCH_EVERY_MS = 20000;
+    var ISSUE_WATCH_LOST_MS = 60000, ISSUE_WATCH_STALE_MS = 8 * 60 * 1000, ISSUE_WATCH_GIVEUP_MS = 12 * 60 * 1000;
+    function isIssueNetworkErr(err) {
+      return /Failed to fetch|NetworkError|Load failed|network error|ERR_INTERNET|ERR_NETWORK|پاسخ نامعتبر سرور/i.test(String((err && err.message) || err || ''));
+    }
     function runIssueJob(job, allowMismatch) {
       var payload = JSON.parse(JSON.stringify(job.payload));
       if (allowMismatch) payload.allowPriceMismatch = true;
+      job.attempt = (job.attempt || 0) + 1;
+      var att = { token: String(job.id) + '-' + job.attempt, startedAt: Date.now(), settled: false, netFailAt: 0, seenAt: 0, timer: 0 };
+      job.att = att;
+      payload.issueToken = att.token;
+      var settle = function (fn) {
+        return function (x) {
+          if (att.settled || job.att !== att) return;
+          att.settled = true;
+          if (att.timer) clearTimeout(att.timer);
+          fn(x);
+        };
+      };
       // تعداد کارت‌های دیگر صف برای ردیف نتیجهٔ بلوک «کد کارت» فرم محاسبه (1405/09/16)
       var queueLeft = Math.max(0, state.issueJobs.length - 1);
       payload.queueLeft = queueLeft;
@@ -8437,8 +8525,7 @@
         if (isIssueLockBusy(err) && (job.lockTries || 0) < ISSUE_LOCK_MAX_TRIES) return retryLater();
         completeIssueJob(job, null, err);
       };
-      var run = google.script.run
-        .withSuccessHandler(function onRes(res) {
+      var onRes = function (res) {
           if (res && res.retryLater) {
             // استعلام دلخواهی که ردیفش ساخته شد ولی قفل آزاد نشد: تلاش بعدی همان ردیف را صادر می‌کند، ردیف تازه نمی‌سازد
             if (res.retryPayload) job.retryPayload = res.retryPayload;
@@ -8459,15 +8546,67 @@
             return;
           }
           completeIssueJob(job, res, null);
-        })
-        .withFailureHandler(onFail);
-      if (job.retryPayload) {
-        var retryP = JSON.parse(JSON.stringify(job.retryPayload));
-        retryP.queueLeft = queueLeft;
-        run.issuePriceList(retryP);
-      }
-      else if (job.custom) run.issueCustomInquiry(payload);
-      else run.issuePriceList(payload);
+      };
+      var resOnce = settle(function (res) {
+        if (res && res.slim) loadInbox(true);
+        onRes(res);
+      });
+      var failOnce = settle(onFail);
+      var send = function () {
+        var run = google.script.run
+          .withSuccessHandler(resOnce)
+          .withFailureHandler(function (err) {
+            if (att.settled || job.att !== att) return;
+            // قطع اتصال: شاید سرور کار را گرفته باشد؛ تصمیم با پرسش وضعیت است، نه خطای فوری
+            if (isIssueNetworkErr(err)) {
+              att.netFailAt = Date.now();
+              att.lastErr = err;
+              if (att.timer) clearTimeout(att.timer);
+              att.timer = setTimeout(watch, 5000);
+              return;
+            }
+            failOnce(err);
+          });
+        if (job.retryPayload) {
+          var retryP = JSON.parse(JSON.stringify(job.retryPayload));
+          retryP.queueLeft = queueLeft;
+          retryP.issueToken = att.token;
+          run.issuePriceList(retryP);
+        }
+        else if (job.custom) run.issueCustomInquiry(payload);
+        else run.issuePriceList(payload);
+      };
+      var watch = function () {
+        if (att.settled || job.att !== att) return;
+        runGasQuiet('issueJobStatus', att.token).then(function (r) {
+          if (att.settled || job.att !== att) return;
+          var st = r && r.status;
+          var now = Date.now();
+          if (st && st.state === 'done') return resOnce(st.res || { ok: true });
+          if (st && st.state === 'error') return failOnce(new Error(st.error || 'صدور لیست قیمت انجام نشد'));
+          if (st && st.state === 'running') {
+            att.seenAt = att.seenAt || now;
+            // اجرای سرور بیش از ۶ دقیقه طول نمی‌کشد؛ «در حال اجرا»ی کهنه یعنی سرور وسط کار متوقف شده است
+            if (now - att.seenAt > ISSUE_WATCH_STALE_MS) return failOnce(new Error('صدور روی سرور تمام نشد (زمان اجرا گذشت)؛ کارت را دوباره صادر کنید'));
+          } else if (att.netFailAt && !att.seenAt && now - att.netFailAt > ISSUE_WATCH_LOST_MS) {
+            // درخواست اصلاً به سرور نرسید: یک بار دوباره بفرست
+            if (!job.netResends) {
+              job.netResends = 1;
+              att.netFailAt = 0;
+              att.startedAt = now;
+              send();
+            } else return failOnce(att.lastErr || new Error('اتصال به سرور برقرار نشد'));
+          }
+          if (now - att.startedAt > ISSUE_WATCH_GIVEUP_MS) return failOnce(att.lastErr || new Error('وضعیت صدور از سرور معلوم نشد؛ فهرست را تازه کنید'));
+          att.timer = setTimeout(watch, ISSUE_WATCH_EVERY_MS);
+        }).catch(function () {
+          if (att.settled || job.att !== att) return;
+          if (Date.now() - att.startedAt > ISSUE_WATCH_GIVEUP_MS) return failOnce(att.lastErr || new Error('اتصال به سرور برقرار نشد'));
+          att.timer = setTimeout(watch, ISSUE_WATCH_EVERY_MS);
+        });
+      };
+      att.timer = setTimeout(watch, ISSUE_WATCH_FIRST_MS);
+      send();
     }
 
     function processIssueQueue() {
