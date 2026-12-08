@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208195250">
+  <meta name="x-build" content="20261208202354">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208195250" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208202354" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5148,7 +5148,8 @@
         ].filter(function (x) { return x; }).join('');
         // نام فایل دیگر در جدول نیست (درخواست مدیر 1405/09/17: «آیکن به تنهایی کافیست»)؛ در جزئیات ردیف و راهنمای آیکن می‌ماند
         var detail = ['فایل: <span dir="auto">' + escapeHtml(title) + '</span>', f.unit ? 'واحد: ' + escapeHtml(f.unit) : '', f.tax ? 'مالیات: ' + escapeHtml(f.tax) : '',
-          hasNums && Number(f.unchanged) ? 'بدون تغییر: ' + puFa(f.unchanged) : '', hasNums && Number(f.review) ? 'نیاز به بررسی: ' + puFa(f.review) : '']
+          hasNums && Number(f.unchanged) ? 'بدون تغییر: ' + puFa(f.unchanged) : '', hasNums && Number(f.review) ? 'نیاز به بررسی: ' + puFa(f.review) : '',
+          f.ticket ? 'تیکت خودکار: ' + escapeHtml(puFa(f.ticket)) : '']
           .filter(function (x) { return x; }).join(' · ');
         return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + (idx % 2 ? ' alt' : '') + '" onclick="fdToggleRow(' + idJs + ')">' +
           '<td class="fd-c-time"><b>' + escapeHtml(puFa(clock.slice(0, 5))) + '</b><i>' + escapeHtml(puFa(d.slice(5))) + '</i></td>' +
