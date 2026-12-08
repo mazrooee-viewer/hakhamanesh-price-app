@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208202354">
+  <meta name="x-build" content="20261208203403">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208202354" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208203403" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2343,13 +2343,18 @@
       return best;
     }
     function findMotor(values) {
+      // جدول موتور ردیف ادغام‌شدهٔ «MR=MRL» دارد (MotorCompact.js، 1405/09/18)؛ ورودی MR یا MRL به همان ردیف می‌رسد
+      var motorTableType = function (t) {
+        var s = String(t == null ? '' : t).replace(/\s+/g, '');
+        return (s === 'MR' || s === 'MRL' || s === 'MR=MRL') ? 'MR=MRL' : String(t == null ? '' : t).trim();
+      };
       var list = (state.engine && state.engine.motors) || [];
       var type = motorKind(values);
       var hyd = isHyd(values);
       var cands = [];
       for (var i = 0; i < list.length; i++) {
         var m = list[i];
-        if (!eq(m.brand, values.motorBrand) || !eq(m.type, type) || !eq(canonMotorModel(m.model), canonMotorModel(values.model))) continue;
+        if (!eq(m.brand, values.motorBrand) || !eq(motorTableType(m.type), motorTableType(type)) || !eq(canonMotorModel(m.model), canonMotorModel(values.model))) continue;
         if (!eq(m.cap, values.caps) || !eq(m.speed, values.speed)) continue;
         if (hyd && m.stop && !eq(m.stop, values.stop)) continue;
         if (!hyd) return m;
@@ -4499,7 +4504,7 @@
     function ptDirtyCount() { return Object.keys(ptState.edits).length; }
     // ترتیب ردیف‌های هر برند موتور بر حسب ظرفیت (درخواست مدیر 1405/09/07): همهٔ ۶ نفره‌ها (گیربکس، MR، MRL، 1:1) بعد ۸ نفره و…
     // سرور (ptBuildTables_) هم همین ترتیب را می‌فرستد؛ اینجا برای دادهٔ کش‌شدهٔ قدیمی هم اعمال می‌شود.
-    var PT_MOTOR_TYPES_ = ['گیربکس', 'MR', 'MRL', '1:1'];
+    var PT_MOTOR_TYPES_ = ['گیربکس', 'MR', 'MR=MRL', 'MRL', '1:1'];
     function ptSortMotor_(d) {
       ((d && d.tables) || []).forEach(function (t) {
         if (String(t.cat || '').indexOf('موتور') !== 0 || t.group === 'type') return;
