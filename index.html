@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208145023">
+  <meta name="x-build" content="20261208152805">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208145023" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208152805" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -873,11 +873,12 @@
     .fd-tbl td b, .fd-tbl td i { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
     .fd-tbl td.fd-c-time b, .fd-tbl td.fd-c-time i, .fd-tbl td.fd-c-num, .fd-tbl td.fd-c-num i { white-space: nowrap; }
     .fd-tbl th { white-space: normal; }
-    .fd-c-ch b, .fd-c-ch i { max-width: 70px; }
+    .fd-c-ch b, .fd-c-ch i { max-width: 84px; }
     /* فونت ستون کانال کوچک‌تر (درخواست مدیر 1405/09/17) */
-    .fd-tbl td.fd-c-ch b { font-size: 11.5px; }
+    .fd-tbl td.fd-c-ch b { font-size: 11.5px; overflow-wrap: break-word; word-break: normal; line-height: 1.5; }
+    .fd-tbl td.fd-c-ch b .fd-paren { white-space: nowrap; display: inline-block; }
     .fd-tbl td.fd-c-ch i { font-size: 10px; }
-    .fd-tbl td.fd-c-ch { min-width: 56px; max-width: 70px; }
+    .fd-tbl td.fd-c-ch { min-width: 56px; max-width: 84px; }
     .fd-tbl td.fd-c-file { white-space: normal; text-align: center; padding-inline: 6px; }
     .fd-fwrap { display: flex; align-items: center; justify-content: center; }
     .fd-tbl th.fd-h-file { text-align: center; }
@@ -895,15 +896,26 @@
     .fd-tbl tr.fd-tr.alt td { background: #f3f6fa; }
     .fd-tbl td b { font-size: 13px; font-weight: 800; color: #0f172a; }
     .fd-tbl td i { font-size: 11.5px; color: #52637a; margin-top: 2px; }
-    .fd-tbl td.fd-c-time, .fd-tbl td.fd-c-st { padding-inline: 7px; }
+    .fd-tbl td.fd-c-time { padding-inline: 7px; }
+    .fd-tbl td.fd-c-st { padding-inline: 4px; text-align: center; }
     .fd-tbl td.fd-c-file { white-space: nowrap; max-width: none; }
     .fd-c-file .fd-fname { max-width: 92px; font-weight: 700; }
     .fd-c-ch b { max-width: 78px; }
-    .fd-c-st .fd-st { font-size: 12px; padding: 3px 10px; border: 1px solid currentColor; }
+    .fd-c-st .fd-st { font-size: 11.5px; padding: 3px 6px; border: 1px solid currentColor; }
     .fd-tr:hover td, .fd-tbl tr.fd-tr.alt:hover td { background: #e8f1fc; }
     .fd-tr.fresh td:first-child { box-shadow: inset 4px 0 0 #0f766e; }
     .fd-tr.open td, .fd-tbl tr.fd-tr.alt.open td { background: #e8f1fc; border-bottom-color: transparent; }
     .fd-tr-detail td { background: #e8f1fc; padding: 2px 12px 12px; border-bottom: 2px solid #94a3b8; }
+    /* جزئیات ردیف دقیقاً هم‌عرض قاب جدول (درخواست مدیر 1405/09/17): پهنای ذاتی صفر، پس متن بلند جدول را پهن نمی‌کند
+       و در همان عرض به سطر بعد می‌رود */
+    .fd-det-box { width: 0; min-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+    /* عرض قاب دیدنی جدول، نه کل جدول اسکرول‌خور: با واحد ظرف (cqw) هم‌عرض قاب و چسبیده به لبهٔ دیدنی هنگام اسکرول افقی */
+    .fd-tbl-wrap { container-type: inline-size; }
+    @supports (width: 1cqw) {
+      .fd-tbl .fd-tr-detail td { direction: ltr; }
+      .fd-det-box { width: calc(100cqw - 24px); min-width: 0; position: sticky; left: 12px; direction: rtl; text-align: right; }
+    }
+    .fd-det-box .fd-links { row-gap: 6px; }
     .fd-det, .fd-tr-detail .fd-note { font-size: 12.5px; color: #1e293b; line-height: 1.9; }
     .fd-tk { font-size: 12px; padding: 5px 10px; border-width: 1.5px; }
     .fd-rb-st { font-size: 12px; line-height: 1.9; color: #334155; }
@@ -5058,8 +5070,18 @@
         '<rect x="6.5" y="9" width="11" height="9" fill="#2f86e8"/>' +
         '<circle cx="9.4" cy="11.6" r="1.2" fill="#fff"/>' +
         '<path d="M6.5 18l3.7-4.1 2.3 2.4 2-1.9 3 3.6z" fill="#cfe5ff"/></svg>';
-      return box('#2563eb',
-        '<path d="M4.5 2.5h10.5l4.5 4.5v14.5h-15z" fill="#fff"/><path d="M15 2.5v4.5h4.5" fill="none" stroke="#2563eb" stroke-width="1"/><path d="M7.5 11h9M7.5 14h9M7.5 17h6" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>', 'متن');
+      // متن (درخواست مدیر 1405/09/17): هم‌اندازهٔ آیکن پی‌دی‌اف و عکس (همان قاب برگه)، زمینهٔ آبی با برگهٔ سفید و خط‌های آبی
+      return '<svg class="pg" viewBox="0 0 24 24" role="img" aria-label="متن">' +
+        '<rect x="4.5" y="1.5" width="15" height="21" rx="2.2" fill="#2563eb"/>' +
+        '<path d="M6.3 3.3h8.2l3.2 3.2v14.2H6.3z" fill="#fff"/><path d="M14.5 3.3v3.2h3.2" fill="#dbe6f8"/>' +
+        '<path d="M8.3 10.5h7.4M8.3 13.3h7.4M8.3 16.1h5" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round"/></svg>';
+    }
+    // نام کانال (درخواست مدیر 1405/09/17): شکستن فقط بین واژه‌ها، و بخش داخل پرانتز یکجا در سطر خودش
+    // مثل «پارسیان / آسانسور / (حامد رضایی)»؛ پرانتزی که به واژهٔ قبل چسبیده هم جدا می‌شود.
+    function fdChannelHtml(name) {
+      return escapeHtml(String(name || '').trim()).replace(/\s*\(([^)]*)\)/g, function (_, x) {
+        return ' <span class="fd-paren">(' + x.trim() + ')</span>';
+      });
     }
     function fdRenderFinds() {
       var b = fdState.board || {};
@@ -5095,20 +5117,19 @@
           .filter(function (x) { return x; }).join(' · ');
         return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + (idx % 2 ? ' alt' : '') + '" onclick="fdToggleRow(' + idJs + ')">' +
           '<td class="fd-c-time"><b>' + escapeHtml(puFa(clock.slice(0, 5))) + '</b><i>' + escapeHtml(puFa(d.slice(5))) + '</i></td>' +
-          '<td class="fd-c-ch" title="' + escapeHtml(f.channel || '') + '"><b>' + escapeHtml(f.channel || '') + '</b><i>' + escapeHtml(f.platform || '') + '</i></td>' +
+          '<td class="fd-c-ch" title="' + escapeHtml(f.channel || '') + '"><b>' + fdChannelHtml(f.channel) + '</b><i>' + escapeHtml(f.platform || '') + '</i></td>' +
           '<td class="fd-c-file"><div class="fd-fwrap">' + (f.file
             ? '<a class="fd-fico" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '">' + icon + '</a>'
             : '<span class="fd-fico" title="' + escapeHtml(title) + '">' + icon + '</span>') + '</div></td>' +
           '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
-          '<td class="fd-c-num">' + (hasNums ? puFa(f.written || 0) : '—') + '</td>' +
           '<td class="fd-c-tk"><button class="fd-tk" type="button" onclick="event.stopPropagation(); fdTicket(' + idJs + ')">تیکت</button></td>' +
           '</tr>' +
-          (open ? '<tr class="fd-tr-detail"><td colspan="8">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
-            (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</td></tr>' : '');
+          (open ? '<tr class="fd-tr-detail"><td colspan="7"><div class="fd-det-box">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
+            (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</div></td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">تطبیق</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
       var empty = '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
       // هر دو جا (کارت صفحهٔ پرایس فایندر و صفحهٔ جدا) یک جدول و یک فیلتر دارند
       document.getElementById('fd-plats').innerHTML = chipsHtml;
