@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208131049">
+  <meta name="x-build" content="20261208131510">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208131049" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208131510" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -867,6 +867,19 @@
     .fd-fico { display: inline-flex; width: 26px; height: 26px; flex: none; vertical-align: middle; margin-inline-end: 7px; border-radius: 6px; box-shadow: 0 1px 2px rgba(15,23,42,.25); }
     .fd-fico svg { width: 26px; height: 26px; display: block; }
     a.fd-fico:active { transform: scale(.94); }
+    .fd-fico:has(svg.pg) { box-shadow: none; border-radius: 0; }
+    /* شکستن متن خانه‌ها (درخواست مدیر 1405/09/17: «فرمت ستون‌ها wrap باشد»): نام فایل، کانال، برند و پیام‌رسان
+       به‌جای بریده شدن با «…» به سطر بعد می‌روند؛ هر ستون پهنای سقف دارد تا جدول پهن نشود. زمان، وضعیت و عددها یک‌خطی می‌مانند. */
+    .fd-tbl td b, .fd-tbl td i { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
+    .fd-tbl td.fd-c-time b, .fd-tbl td.fd-c-time i, .fd-tbl td.fd-c-num, .fd-tbl td.fd-c-num i { white-space: nowrap; }
+    .fd-tbl th { white-space: normal; }
+    .fd-c-ch b, .fd-c-ch i { max-width: 70px; }
+    .fd-tbl td.fd-c-ch { min-width: 56px; max-width: 70px; }
+    .fd-tbl td.fd-c-file { white-space: normal; min-width: 92px; max-width: 110px; }
+    .fd-fwrap { display: flex; align-items: center; gap: 7px; width: 112px; }
+    .fd-fwrap .fd-fico { margin-inline-end: 0; }
+    .fd-c-file .fd-fname { display: block; max-width: none; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
+    .fd-tbl td.fd-c-brand { min-width: 70px; max-width: 100px; }
     #fd-more { width: 100%; margin-top: 10px; }
     #fd-more[hidden] { display: none; }
     /* وضوح بیشتر جدول یافته‌ها (درخواست مدیر 1405/09/17: «چشمانم هنوز اذیت می‌شود»):
@@ -5022,7 +5035,7 @@
         context: lines.join('\n')
       });
     }
-    // آیکن نوع فایل جدول یافته‌ها (1405/09/17): پی‌دی‌اف = مربع قرمز با پیچک سفید، عکس = منظرهٔ سبز، متن = برگهٔ آبی با خط‌ها
+    // آیکن نوع فایل جدول یافته‌ها (1405/09/17): پی‌دی‌اف = مربع قرمز با پیچک سفید، عکس = برگهٔ سفید با تصویر آبی، متن = برگهٔ آبی با خط‌ها
     function fdFileIcon(kind) {
       var k = String(kind || '');
       var box = function (bg, inner, title) {
@@ -5030,8 +5043,13 @@
       };
       if (/pdf/i.test(k)) return box('#d7191f',
         '<path d="M5.5 17.5c2.6.4 4.2-1.6 5.2-4.4.9-2.6 1.6-6.6 4.3-7 1.7-.2 2.6 1.5 1.5 2.8-1.6 1.9-6 1.5-7.6 4-1.1 1.7.4 3.5 2.6 3 2.2-.4 3.6-2.6 5.6-2.4 1.3.1 1.8 1.4.9 2.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>', 'پی‌دی‌اف');
-      if (k === 'عکس') return box('#16a34a',
-        '<circle cx="8.3" cy="8.4" r="2" fill="#fff"/><path d="M4.5 18.5l4.6-5.6 3.1 3.5 2.6-3 4.7 5.1z" fill="#fff"/>', 'عکس');
+      // عکس (درخواست مدیر 1405/09/17، طبق نمونه): برگهٔ سفید با گوشهٔ تاخورده و تصویر منظرهٔ آبی
+      if (k === 'عکس') return '<svg class="pg" viewBox="0 0 24 24" role="img" aria-label="عکس">' +
+        '<path d="M4.5 1.5h10.5l4.5 4.5v16.5h-15z" fill="#fff" stroke="#8a9bb0" stroke-width="1" stroke-linejoin="round"/>' +
+        '<path d="M15 1.5v4.5h4.5" fill="#e6ebf2" stroke="#8a9bb0" stroke-width="1" stroke-linejoin="round"/>' +
+        '<rect x="6.5" y="9" width="11" height="9" fill="#2f86e8"/>' +
+        '<circle cx="9.4" cy="11.6" r="1.2" fill="#fff"/>' +
+        '<path d="M6.5 18l3.7-4.1 2.3 2.4 2-1.9 3 3.6z" fill="#cfe5ff"/></svg>';
       return box('#2563eb',
         '<path d="M7 5.5h7l3 3v10H7z" fill="#fff"/><path d="M14 5.5v3h3" fill="none" stroke="#2563eb" stroke-width="1"/><path d="M9 11.5h6M9 14h6M9 16.5h4" stroke="#2563eb" stroke-width="1.2" stroke-linecap="round"/>', 'متن');
     }
@@ -5072,9 +5090,9 @@
         return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + (idx % 2 ? ' alt' : '') + '" onclick="fdToggleRow(' + idJs + ')">' +
           '<td class="fd-c-time"><b>' + escapeHtml(puFa(clock.slice(0, 5))) + '</b><i>' + escapeHtml(puFa(d.slice(5))) + '</i></td>' +
           '<td class="fd-c-ch" title="' + escapeHtml(f.channel || '') + '"><b>' + escapeHtml(f.channel || '') + '</b><i>' + escapeHtml(f.platform || '') + '</i></td>' +
-          '<td class="fd-c-file">' + (f.file
+          '<td class="fd-c-file"><div class="fd-fwrap">' + (f.file
             ? '<a class="fd-fico" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="باز کردن فایل">' + icon + '</a>'
-            : '<span class="fd-fico">' + icon + '</span>') + fileCell + '</td>' +
+            : '<span class="fd-fico">' + icon + '</span>') + fileCell + '</div></td>' +
           '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
