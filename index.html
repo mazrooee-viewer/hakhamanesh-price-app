@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208134429">
+  <meta name="x-build" content="20261208134923">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208134429" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208134923" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5039,7 +5039,7 @@
         context: lines.join('\n')
       });
     }
-    // آیکن نوع فایل جدول یافته‌ها (1405/09/17): پی‌دی‌اف = مربع قرمز با پیچک سفید، عکس = برگهٔ سفید با تصویر آبی، متن = برگهٔ آبی با خط‌ها
+    // آیکن نوع فایل جدول یافته‌ها (1405/09/17): پی‌دی‌اف = برگهٔ سفید با نوار قرمز، عکس = برگهٔ سفید با تصویر آبی، متن = مربع آبی با برگهٔ بزرگ سفید (حاشیهٔ آبی کم)
     function fdFileIcon(kind) {
       var k = String(kind || '');
       var box = function (bg, inner, title) {
@@ -5059,7 +5059,7 @@
         '<circle cx="9.4" cy="11.6" r="1.2" fill="#fff"/>' +
         '<path d="M6.5 18l3.7-4.1 2.3 2.4 2-1.9 3 3.6z" fill="#cfe5ff"/></svg>';
       return box('#2563eb',
-        '<path d="M7 5.5h7l3 3v10H7z" fill="#fff"/><path d="M14 5.5v3h3" fill="none" stroke="#2563eb" stroke-width="1"/><path d="M9 11.5h6M9 14h6M9 16.5h4" stroke="#2563eb" stroke-width="1.2" stroke-linecap="round"/>', 'متن');
+        '<path d="M4.5 2.5h10.5l4.5 4.5v14.5h-15z" fill="#fff"/><path d="M15 2.5v4.5h4.5" fill="none" stroke="#2563eb" stroke-width="1"/><path d="M7.5 11h9M7.5 14h9M7.5 17h6" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>', 'متن');
     }
     function fdRenderFinds() {
       var b = fdState.board || {};
