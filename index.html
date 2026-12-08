@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261207234514">
+  <meta name="x-build" content="20261208122401">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207234514" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208122401" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -857,6 +857,14 @@
     .fd-find a { font-size: 11px; color: #0f766e; font-weight: 700; text-decoration: none; }
     .fd-find.fresh { background: linear-gradient(90deg, transparent, #f0fdfa); }
     .fd-info { font-size: 12px; color: var(--muted); line-height: 1.8; }
+    /* صفحهٔ جدای «یافته‌های اخیر» و دکمهٔ «تیکت» هر ردیف (1405/09/17) */
+    .fd-finds-head { cursor: pointer; }
+    .fd-finds-head .fd-open-full { flex: none; }
+    .fd-tbl td.fd-c-tk { text-align: center; padding-inline: 4px; }
+    .fd-tk { border: 1px solid #fecaca; background: #fff; color: #b91c1c; border-radius: 8px; padding: 4px 8px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .fd-tk:active { background: #fee2e2; }
+    #fd-more { width: 100%; margin-top: 10px; }
+    #fd-more[hidden] { display: none; }
     .fd-rb-st { font-size: 12px; line-height: 1.9; color: #334155; }
     .fd-rb-st .ok { color: #166534; font-weight: 800; }
     .fd-rb-st .bad { color: #b91c1c; font-weight: 800; }
@@ -1607,7 +1615,7 @@
         <div class="fd-row"><button class="btn btn-main" type="button" style="flex:1" id="fd-run" onclick="fdRunNow()">بررسی همهٔ کانال‌ها الآن</button><a class="fd-mini" id="fd-sheet-link" target="_blank" rel="noopener" style="text-decoration:none">شیت</a></div>
       </div>
       <div class="fd-card">
-        <h3>یافته‌های اخیر <span class="fd-sub" id="fd-fresh"></span></h3>
+        <h3 class="fd-finds-head" onclick="fdOpenFinds()" title="باز کردن در صفحهٔ جدا"><span>یافته‌های اخیر <span class="fd-sub" id="fd-fresh"></span></span><button class="fd-mini fd-open-full" type="button" onclick="event.stopPropagation(); fdOpenFinds()">صفحهٔ کامل ←</button></h3>
         <div class="fd-sub" style="margin:-4px 0 8px">به ترتیب زمان دانلود — جدیدترین بالا</div>
         <div class="fd-plats" id="fd-plats"></div>
         <div id="fd-finds"><div class="empty">در حال بارگذاری...</div></div>
@@ -1631,6 +1639,26 @@
         <b>روبیکا</b> با حساب ایزوله خودکار خوانده می‌شود (کارت بالا)؛ حساب باید عضو کانال تأمین‌کننده باشد. کانال خصوصی: شناسهٔ GUID کانال را به‌جای نشانی بنویسید.<br>
         <b>روبیکا و واتساپ</b> پیش‌نمایش عمومی ندارند و پایش خودکارشان ممکن نیست: پست را به ربات تلگرام هخامنش فوروارد یا Share کنید (از گوشی مدیر یا مسئول قیمت). همین‌طور هر عکس یا PDF که مستقیم به ربات بفرستید خودکار آپلود می‌شود؛ برای نسبت دادن به یک کانال در کپشن بنویسید «کانال: نام تأمین‌کننده». PDFهای کانال تلگرام هم از پیش‌نمایش وب دانلودشدنی نیستند و همین راه را دارند.<br>
         <b>واحد و مالیات</b> اگر «خودکار» باشد به ترتیب از: تنظیم کانال ← مقایسه با قیمت‌های قبلی همان کلیدها در All ← نوشتهٔ لیست (ریال / تومان / بدون مالیات…) ← آخرین لیست همان کانال. اگر قطعی نشود، چیزی ثبت نمی‌شود و فایل در «عکس‌های بررسی» آپلودر می‌ماند.
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-finds" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); fdLeaveFinds();">بازگشت</button>
+          <h1>یافته‌های اخیر</h1>
+          <div class="meta" id="fd-finds-meta">به ترتیب زمان دانلود — جدیدترین بالا</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="fd-card">
+        <div class="fd-plats" id="fd-plats-full"></div>
+        <div id="fd-finds-full"><div class="empty">در حال بارگذاری...</div></div>
+        <button class="btn btn-ghost" type="button" id="fd-more" hidden onclick="fdMore()">بیشتر</button>
       </div>
     </div>
   </section>
@@ -3427,6 +3455,7 @@
       else if (id === 'screen-uploader') closeUploader();
       else if (id === 'screen-tables') ptLeave();
       else if (id === 'screen-do-tables') doLeave();
+      else if (id === 'screen-finds') fdLeaveFinds();
       else if (id === 'screen-finder' && puPricesOnly()) openPriceUpdate();
       else showHome();
     }
@@ -4809,14 +4838,16 @@
     function fdLoad(markSeen) {
       if (fdState.loading) return Promise.resolve();
       fdState.loading = true;
-      return runGas('getPriceFinderBoard', { role: fdRole(), markSeen: !!markSeen }).then(function (b) {
+      return runGas('getPriceFinderBoard', { role: fdRole(), markSeen: !!markSeen, findsLimit: fdState.limit || undefined }).then(function (b) {
         fdState.loading = false;
-        fdState.board = b;
+        fdSetBoard(b);
         fdRender();
         if (markSeen) fdSetBadge(0);
       }).catch(function (err) {
         fdState.loading = false;
-        document.getElementById('fd-finds').innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری نشد') + '</div>';
+        var msg = '<div class="empty">' + escapeHtml((err && err.message) || 'بارگذاری نشد') + '</div>';
+        document.getElementById('fd-finds').innerHTML = msg;
+        if (!(fdState.board && (fdState.board.finds || []).length)) document.getElementById('fd-finds-full').innerHTML = msg;
       });
     }
     function fdSetBadge(n, last) {
@@ -4896,6 +4927,65 @@
     }
     function fdToggleRow(id) { fdState.open = fdState.open || {}; fdState.open[id] = !fdState.open[id]; fdRenderFinds(); }
     function fdSetPlat(p) { fdState.plat = p; try { localStorage.setItem('pfPlat', p); } catch (e) {} fdRenderFinds(); }
+    // صفحهٔ جدای «یافته‌های اخیر» (1405/09/17): همان جدول در تمام صفحه با دکمهٔ «بیشتر»؛ پاسخ‌های بدون findsLimit
+    // (ذخیرهٔ کانال یا تنظیمات) فهرست بلندتری را که با «بیشتر» آمده کوتاه نمی‌کنند: قلم‌های قدیمی‌تر نگه داشته می‌شوند.
+    function fdSetBoard(b) {
+      var prev = fdState.board && fdState.board.finds;
+      if (b && prev && (b.finds || []).length < prev.length) {
+        var seen = {};
+        (b.finds || []).forEach(function (f) { seen[f.id] = true; });
+        var last = (b.finds || [])[(b.finds || []).length - 1];
+        var lastKey = last ? String(last.dlAt || last.time || '') : '';
+        b.finds = (b.finds || []).concat(prev.filter(function (f) {
+          return !seen[f.id] && (!lastKey || String(f.dlAt || f.time || '') <= lastKey);
+        }));
+        if (fdState.board.findsMore) b.findsMore = true;
+      }
+      fdState.board = b;
+    }
+    function fdOpenFinds() {
+      showScreen('screen-finds');
+      fdRenderFinds();
+      if (!fdState.board) fdLoad(false);
+    }
+    function fdLeaveFinds() {
+      showScreen('screen-finder');
+      if (fdState.board) fdRender();
+    }
+    function fdMore() {
+      var btn = document.getElementById('fd-more');
+      if (fdState.loading) return;
+      fdState.limit = Math.max(fdState.limit || 60, ((fdState.board && fdState.board.finds) || []).length) + 60;
+      btn.disabled = true; btn.textContent = 'در حال خواندن...';
+      fdLoad(false).then(function () { btn.disabled = false; btn.textContent = 'بیشتر'; });
+    }
+    // دکمهٔ «تیکت» هر ردیف: فرم تیکت اپ با نام و مشخصات همان یافته باز می‌شود؛ کاربر فقط شرح مشکل را می‌نویسد.
+    function fdTicket(id) {
+      var f = ((fdState.board && fdState.board.finds) || []).filter(function (x) { return x.id === id; })[0];
+      if (!f) { toast('این ردیف پیدا نشد؛ صفحه را تازه کنید', true); return; }
+      if (typeof window.ticketBoxOpenFormWith !== 'function') { toast('فرم تیکت در دسترس نیست', true); return; }
+      var title = f.fileName || ((f.kind || 'فایل') + (f.post ? ' ' + f.post : ''));
+      var hasNums = f.rows !== '' && f.rows != null && String(f.rows) !== '';
+      var lines = [
+        'مشخصات یافتهٔ پرایس فایندر:',
+        'کانال: ' + (f.channel || '—') + (f.platform ? ' (' + f.platform + ')' : ''),
+        'فایل: ' + title,
+        'زمان دانلود: ' + (f.dlAt || f.time || '—'),
+        'وضعیت: ' + (f.status || '—'),
+        (f.brand || f.category) ? 'برند و دسته: ' + [f.brand, f.category].filter(function (x) { return x; }).join(' · ') : '',
+        hasNums ? 'تطبیق ' + (f.matched || 0) + ' از ' + (f.rows || 0) + ' · ثبت ' + (f.written || 0) +
+          (Number(f.review) ? ' · نیاز به بررسی ' + f.review : '') : '',
+        (f.unit || f.tax) ? 'واحد و مالیات: ' + [f.unit, f.tax].filter(function (x) { return x; }).join(' · ') : '',
+        f.note ? 'یادداشت: ' + f.note : '',
+        f.file ? 'لینک فایل: ' + f.file : '',
+        f.link ? 'لینک پست: ' + f.link : '',
+        'شناسهٔ یافته: ' + f.id
+      ].filter(function (x) { return x; });
+      window.ticketBoxOpenFormWith({
+        subject: ('پرایس فایندر — ' + (f.channel || '') + ' — ' + title).slice(0, 120),
+        context: lines.join('\n')
+      });
+    }
     function fdRenderFinds() {
       var b = fdState.board || {};
       var all = b.finds || [];
@@ -4903,8 +4993,7 @@
       var plats = [];
       all.forEach(function (f) { if (f.platform && plats.indexOf(f.platform) < 0) plats.push(f.platform); });
       if (fdState.plat && plats.indexOf(fdState.plat) < 0) fdState.plat = '';
-      var chips = document.getElementById('fd-plats');
-      chips.innerHTML = plats.length > 1 ? [''].concat(plats).map(function (p) {
+      var chipsHtml = plats.length > 1 ? [''].concat(plats).map(function (p) {
         var n = p ? all.filter(function (f) { return f.platform === p; }).length : all.length;
         return '<button type="button" class="fd-chip' + (fdState.plat === p ? ' on' : '') + '" onclick="fdSetPlat(' + escapeHtml(JSON.stringify(p)) + ')">' +
           escapeHtml(p || 'همه') + ' <b>' + puFa(n) + '</b></button>';
@@ -4922,15 +5011,16 @@
           : '<span class="fd-fname" dir="auto" title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</span>';
         var hasNums = f.rows !== '' && f.rows != null && String(f.rows) !== '';
         var open = !!fdState.open[f.id];
+        var idJs = escapeHtml(JSON.stringify(f.id));
         var links = [
           f.file ? '<a href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener">مشاهدهٔ فایل ↗</a>' : '',
           f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '',
-          f.status === 'نیاز به بررسی' && f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + escapeHtml(JSON.stringify(f.id)) + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : ''
+          f.status === 'نیاز به بررسی' && f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + idJs + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : ''
         ].filter(function (x) { return x; }).join('');
         var detail = [f.unit ? 'واحد: ' + escapeHtml(f.unit) : '', f.tax ? 'مالیات: ' + escapeHtml(f.tax) : '',
           hasNums && Number(f.unchanged) ? 'بدون تغییر: ' + puFa(f.unchanged) : '', hasNums && Number(f.review) ? 'نیاز به بررسی: ' + puFa(f.review) : '']
           .filter(function (x) { return x; }).join(' · ');
-        return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + '" onclick="fdToggleRow(' + escapeHtml(JSON.stringify(f.id)) + ')">' +
+        return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + '" onclick="fdToggleRow(' + idJs + ')">' +
           '<td class="fd-c-time"><b>' + escapeHtml(puFa(clock.slice(0, 5))) + '</b><i>' + escapeHtml(puFa(d.slice(5))) + '</i></td>' +
           '<td class="fd-c-ch" title="' + escapeHtml(f.channel || '') + '"><b>' + escapeHtml(f.channel || '') + '</b><i>' + escapeHtml(f.platform || '') + '</i></td>' +
           '<td class="fd-c-file"><span class="fd-ico">' + icon + '</span>' + fileCell + '</td>' +
@@ -4938,12 +5028,22 @@
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.written || 0) : '—') + '</td>' +
+          '<td class="fd-c-tk"><button class="fd-tk" type="button" onclick="event.stopPropagation(); fdTicket(' + idJs + ')">تیکت</button></td>' +
           '</tr>' +
-          (open ? '<tr class="fd-tr-detail"><td colspan="7">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
+          (open ? '<tr class="fd-tr-detail"><td colspan="8">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th>فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">تطبیق</th><th class="fd-h-num">ثبت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
-      document.getElementById('fd-finds').innerHTML = html || '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th>فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">تطبیق</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var empty = '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
+      // هر دو جا (کارت صفحهٔ پرایس فایندر و صفحهٔ جدا) یک جدول و یک فیلتر دارند
+      document.getElementById('fd-plats').innerHTML = chipsHtml;
+      document.getElementById('fd-finds').innerHTML = html || empty;
+      document.getElementById('fd-plats-full').innerHTML = chipsHtml;
+      if (fdState.board) document.getElementById('fd-finds-full').innerHTML = html || empty;
+      var more = document.getElementById('fd-more');
+      more.hidden = !(fdState.board && b.findsMore);
+      var meta = document.getElementById('fd-finds-meta');
+      if (meta && fdState.board) meta.textContent = puFa(all.length) + ' یافته · جدیدترین بالا' + (b.fresh ? ' · ' + puFa(b.fresh) + ' تازه' : '');
     }
     function fdRbRender(rb) {
       var el = document.getElementById('fd-rb-status');
@@ -5020,23 +5120,23 @@
       var v = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
       var ch = { row: fdState.editRow || 0, platform: v('fd-f-platform'), channel: v('fd-f-channel'), title: v('fd-f-title'), category: v('fd-f-category'),
         brand: v('fd-f-brand'), unit: v('fd-f-unit'), tax: v('fd-f-tax'), on: document.getElementById('fd-f-on').checked };
-      runGas('savePriceFinderChannel', ch).then(function (b) { fdState.board = b; fdCloseForm(); fdRender(); toast('کانال ذخیره شد'); })
+      runGas('savePriceFinderChannel', ch).then(function (b) { fdSetBoard(b); fdCloseForm(); fdRender(); toast('کانال ذخیره شد'); })
         .catch(function (err) { toast((err && err.message) || 'ذخیره نشد', true); });
     }
     function fdRemoveChannel(row) {
       if (!confirm('این کانال از Price Finder حذف شود؟')) return;
-      runGas('savePriceFinderChannel', { row: row, remove: true }).then(function (b) { fdState.board = b; fdCloseForm(); fdRender(); toast('حذف شد'); })
+      runGas('savePriceFinderChannel', { row: row, remove: true }).then(function (b) { fdSetBoard(b); fdCloseForm(); fdRender(); toast('حذف شد'); })
         .catch(function (err) { toast((err && err.message) || 'حذف نشد', true); });
     }
     function fdSaveSettings(o) {
-      runGas('savePriceFinderSettings', o).then(function (b) { fdState.board = b; fdRender(); toast('ذخیره شد'); })
+      runGas('savePriceFinderSettings', o).then(function (b) { fdSetBoard(b); fdRender(); toast('ذخیره شد'); })
         .catch(function (err) { toast((err && err.message) || 'ذخیره نشد', true); fdRender(); });
     }
     function fdRunNow(row, takeLast) {
       var btn = document.getElementById('fd-run');
       if (btn) { btn.disabled = true; btn.textContent = 'در حال بررسی... (تا چند دقیقه)'; }
       runGas('runPriceFinderNow', row ? { row: row, takeLast: !!takeLast } : {}).then(function (b) {
-        fdState.board = b; fdRender();
+        fdSetBoard(b); fdRender();
         var r = b.scan || (b.run && b.run.ok === false ? { error: b.run.error, busy: b.run.busy } : null);
         if (r && (r.deferred || r.busy)) toast(r.message || r.error);
         else toast(r && r.error ? r.error : 'بررسی انجام شد', !!(r && r.error));
@@ -9092,6 +9192,13 @@
   #tb-layer .tb-shot label { display: inline; margin: 0; font-weight: 700; cursor: pointer; }
   #tb-layer .tb-shot input[type=checkbox] { width: auto; margin: 0; margin-inline-end: 6px; vertical-align: middle; }
   #tb-form.on, #tb-list.on { display: block; }
+  /* مشخصات پیوست تیکت (مثلاً ردیف پرایس فایندر؛ 1405/09/17): به انتهای شرح اضافه می‌شود */
+  #tb-layer .tb-ctx {
+    margin-top: 10px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 10px 12px; font-size: 12px; line-height: 1.9; color: #334155; text-align: right;
+    white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext;
+  }
+  #tb-layer .tb-ctx[hidden] { display: none; }
 </style>
 <button id="tb-fab" type="button" onclick="ticketBoxOpenForm()">تیکت</button>
 <div id="tb-layer" dir="rtl">
@@ -9102,6 +9209,7 @@
       <input id="tb-subject" type="text" maxlength="120" placeholder="نام تیکت">
       <label for="tb-body">شرح تیکت</label>
       <textarea id="tb-body" maxlength="2000" placeholder="شرح مشکل را بنویسید"></textarea>
+      <div class="tb-ctx" id="tb-ctx" hidden></div>
       <div class="tb-shot" id="tb-shot">
         <label><input id="tb-shot-on" type="checkbox" checked onchange="ticketBoxShotToggle()">پیوست تصویر همین صفحه</label>
         <div class="tb-muted" id="tb-shot-msg" style="margin-top:6px"></div>
@@ -9258,8 +9366,18 @@
     });
   }
 
+  // مشخصاتی که صفحه به تیکت می‌چسباند (ticketBoxOpenFormWith)؛ زیر شرح نشان داده و هنگام ارسال به انتهای شرح اضافه می‌شود
+  var tbContext = '';
+  function ticketBoxSetContext(text) {
+    tbContext = String(text || '').trim();
+    var el = ticketBoxEl('tb-ctx');
+    if (!el) return;
+    el.textContent = tbContext;
+    el.hidden = !tbContext;
+  }
   function ticketBoxOpenForm() {
     var fromPage = !ticketBoxEl('tb-layer').classList.contains('on');
+    ticketBoxSetContext('');
     ticketBoxEl('tb-err').textContent = '';
     tbDefaultName = ticketBoxDefaultName();
     ticketBoxEl('tb-subject').value = tbDefaultName;
@@ -9273,7 +9391,20 @@
     ticketBoxEl('tb-layer').scrollTop = 0;
     if (!fromPage) window.scrollTo(0, 0);
   }
+  // فرم تیکت با نام و مشخصات آماده (مثلاً دکمهٔ «تیکت» هر ردیف یافته‌های پرایس فایندر؛ 1405/09/17).
+  // o: { subject, context }؛ کاربر فقط شرح مشکل را می‌نویسد.
+  window.ticketBoxOpenFormWith = function (o) {
+    o = o || {};
+    ticketBoxOpenForm();
+    if (o.subject) {
+      tbDefaultName = String(o.subject).slice(0, 120);
+      ticketBoxEl('tb-subject').value = tbDefaultName;
+    }
+    ticketBoxSetContext(o.context);
+    try { ticketBoxEl('tb-body').focus(); } catch (e) {}
+  };
   function ticketBoxClose() {
+    ticketBoxSetContext('');
     tbShot.seq++; tbShot.data = ''; tbShot.promise = null;
     ticketBoxShotUi('', '');
     ticketBoxEl('tb-layer').classList.remove('on');
@@ -9312,6 +9443,7 @@
     var subject = ticketBoxEl('tb-subject').value.trim() || tbDefaultName || ticketBoxDefaultName();
     var detail = ticketBoxEl('tb-body').value.trim();
     var err = ticketBoxEl('tb-err');
+    var ctx = tbContext;
     var btn = ticketBoxEl('tb-send');
     err.textContent = '';
     if (!detail) {
@@ -9322,6 +9454,7 @@
       err.textContent = 'ابتدا نام خود را انتخاب کنید';
       return;
     }
+    if (ctx) detail += '\n\n' + ctx;
     btn.disabled = true;
     ticketBoxShotPayload().then(function (shot) { ticketBoxSendWith(subject, detail, shot); });
   }

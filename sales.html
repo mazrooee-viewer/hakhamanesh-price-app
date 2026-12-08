@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261207234514">
+  <meta name="x-build" content="20261208122401">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261207234514" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208122401" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2768,6 +2768,13 @@
   #tb-layer .tb-shot label { display: inline; margin: 0; font-weight: 700; cursor: pointer; }
   #tb-layer .tb-shot input[type=checkbox] { width: auto; margin: 0; margin-inline-end: 6px; vertical-align: middle; }
   #tb-form.on, #tb-list.on { display: block; }
+  /* مشخصات پیوست تیکت (مثلاً ردیف پرایس فایندر؛ 1405/09/17): به انتهای شرح اضافه می‌شود */
+  #tb-layer .tb-ctx {
+    margin-top: 10px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 10px 12px; font-size: 12px; line-height: 1.9; color: #334155; text-align: right;
+    white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext;
+  }
+  #tb-layer .tb-ctx[hidden] { display: none; }
 </style>
 <button id="tb-fab" type="button" onclick="ticketBoxOpenForm()">تیکت</button>
 <div id="tb-layer" dir="rtl">
@@ -2778,6 +2785,7 @@
       <input id="tb-subject" type="text" maxlength="120" placeholder="نام تیکت">
       <label for="tb-body">شرح تیکت</label>
       <textarea id="tb-body" maxlength="2000" placeholder="شرح مشکل را بنویسید"></textarea>
+      <div class="tb-ctx" id="tb-ctx" hidden></div>
       <div class="tb-shot" id="tb-shot">
         <label><input id="tb-shot-on" type="checkbox" checked onchange="ticketBoxShotToggle()">پیوست تصویر همین صفحه</label>
         <div class="tb-muted" id="tb-shot-msg" style="margin-top:6px"></div>
@@ -2934,8 +2942,18 @@
     });
   }
 
+  // مشخصاتی که صفحه به تیکت می‌چسباند (ticketBoxOpenFormWith)؛ زیر شرح نشان داده و هنگام ارسال به انتهای شرح اضافه می‌شود
+  var tbContext = '';
+  function ticketBoxSetContext(text) {
+    tbContext = String(text || '').trim();
+    var el = ticketBoxEl('tb-ctx');
+    if (!el) return;
+    el.textContent = tbContext;
+    el.hidden = !tbContext;
+  }
   function ticketBoxOpenForm() {
     var fromPage = !ticketBoxEl('tb-layer').classList.contains('on');
+    ticketBoxSetContext('');
     ticketBoxEl('tb-err').textContent = '';
     tbDefaultName = ticketBoxDefaultName();
     ticketBoxEl('tb-subject').value = tbDefaultName;
@@ -2949,7 +2967,20 @@
     ticketBoxEl('tb-layer').scrollTop = 0;
     if (!fromPage) window.scrollTo(0, 0);
   }
+  // فرم تیکت با نام و مشخصات آماده (مثلاً دکمهٔ «تیکت» هر ردیف یافته‌های پرایس فایندر؛ 1405/09/17).
+  // o: { subject, context }؛ کاربر فقط شرح مشکل را می‌نویسد.
+  window.ticketBoxOpenFormWith = function (o) {
+    o = o || {};
+    ticketBoxOpenForm();
+    if (o.subject) {
+      tbDefaultName = String(o.subject).slice(0, 120);
+      ticketBoxEl('tb-subject').value = tbDefaultName;
+    }
+    ticketBoxSetContext(o.context);
+    try { ticketBoxEl('tb-body').focus(); } catch (e) {}
+  };
   function ticketBoxClose() {
+    ticketBoxSetContext('');
     tbShot.seq++; tbShot.data = ''; tbShot.promise = null;
     ticketBoxShotUi('', '');
     ticketBoxEl('tb-layer').classList.remove('on');
@@ -2988,6 +3019,7 @@
     var subject = ticketBoxEl('tb-subject').value.trim() || tbDefaultName || ticketBoxDefaultName();
     var detail = ticketBoxEl('tb-body').value.trim();
     var err = ticketBoxEl('tb-err');
+    var ctx = tbContext;
     var btn = ticketBoxEl('tb-send');
     err.textContent = '';
     if (!detail) {
@@ -2998,6 +3030,7 @@
       err.textContent = 'ابتدا نام خود را انتخاب کنید';
       return;
     }
+    if (ctx) detail += '\n\n' + ctx;
     btn.disabled = true;
     ticketBoxShotPayload().then(function (shot) { ticketBoxSendWith(subject, detail, shot); });
   }
