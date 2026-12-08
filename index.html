@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208124439">
+  <meta name="x-build" content="20261208125109">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208124439" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208125109" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2222,6 +2222,15 @@
     function motorKind(values) {
       return String(values.motorType || values.system || '');
     }
+    // هم‌سان cabinTableType_ سرور (CabinCompact.js): گیربکس و 1:1 یک ردیف، MR و MRL یک ردیف
+    var CABIN_PLAIN = 'بدون تزئینات', CABIN_PLAIN_BASE = 'تمام استیل', CABIN_PLAIN_MUL = 0.6;
+    function cabinTableType(system) {
+      var s = String(system == null ? '' : system).replace(/\s+/g, ' ').trim();
+      var n = s.replace(/\s+/g, '');
+      if (n === 'گیربکس' || n === '1:1' || n === 'گیربکس-1:1') return 'گیربکس -1:1';
+      if (n === 'MR' || n === 'MRL' || n === 'MR=MRL') return 'MR=MRL';
+      return s;
+    }
     function isHyd(values) {
       return motorKind(values).indexOf('هیدرولیک') >= 0;
     }
@@ -2963,11 +2972,14 @@
         }
       }
 
+      // جدول کابین سه ردیف دارد (گیربکس -1:1، MR=MRL، هیدرولیک)؛ «بدون تزئینات» = پایهٔ تمام استیل × ۰٫۶ (CabinCompact.js، 1405/09/18)
       var cabinName = String(values.cabin || '').trim();
+      var cabinPlain = cabinName === CABIN_PLAIN;
+      var cabinLook = cabinPlain ? CABIN_PLAIN_BASE : cabinName;
       var cabin = null;
       if (cabinName && cabinName !== 'ندارد') {
         (eng.cabins || []).some(function (c) {
-          if (eq(c.cabin, cabinName) && eq(c.type, motorKind(values))) {
+          if (eq(c.cabin, cabinLook) && eq(cabinTableType(c.type), cabinTableType(motorKind(values)))) {
             cabin = c;
             return true;
           }
@@ -2976,7 +2988,7 @@
       }
       if (!cabin) prices.cabin = '';
       else {
-        prices.cabin = fmtPrice(roundToman(cabin.prices[String(values.caps)] || 0));
+        prices.cabin = fmtPrice(roundToman((cabin.prices[String(values.caps)] || 0) * (cabinPlain ? CABIN_PLAIN_MUL : 1)));
         markFresh_('cabin', cabinFreshKey_(cabin, values));
       }
       // کارسلینگ ردیف مستقل فرم محاسبه است (کلید carSling): فقط هیدرولیک یا دو درب مجانب؛ در جمع حساب می‌شود
