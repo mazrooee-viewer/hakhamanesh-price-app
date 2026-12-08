@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208132245">
+  <meta name="x-build" content="20261208132634">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208132245" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208132634" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -875,8 +875,9 @@
     .fd-tbl th { white-space: normal; }
     .fd-c-ch b, .fd-c-ch i { max-width: 70px; }
     .fd-tbl td.fd-c-ch { min-width: 56px; max-width: 70px; }
-    .fd-tbl td.fd-c-file { white-space: normal; min-width: 92px; max-width: 110px; }
-    .fd-fwrap { display: flex; align-items: center; gap: 7px; width: 112px; }
+    .fd-tbl td.fd-c-file { white-space: normal; text-align: center; padding-inline: 6px; }
+    .fd-fwrap { display: flex; align-items: center; justify-content: center; }
+    .fd-tbl th.fd-h-file { text-align: center; }
     .fd-fwrap .fd-fico { margin-inline-end: 0; }
     .fd-c-file .fd-fname { display: block; max-width: none; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
     .fd-tbl td.fd-c-brand { min-width: 70px; max-width: 100px; }
@@ -5073,9 +5074,6 @@
         var d = when.split(' ')[0] || '', clock = (when.split(' ')[1] || '');
         var icon = fdFileIcon(f.kind);
         var title = f.fileName || ((f.kind || 'فایل') + (f.post ? ' ' + f.post : ''));
-        var fileCell = f.file
-          ? '<a class="fd-fname" dir="auto" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</a>'
-          : '<span class="fd-fname" dir="auto" title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</span>';
         var hasNums = f.rows !== '' && f.rows != null && String(f.rows) !== '';
         var open = !!fdState.open[f.id];
         var idJs = escapeHtml(JSON.stringify(f.id));
@@ -5084,15 +5082,16 @@
           f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '',
           f.status === 'نیاز به بررسی' && f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + idJs + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : ''
         ].filter(function (x) { return x; }).join('');
-        var detail = [f.unit ? 'واحد: ' + escapeHtml(f.unit) : '', f.tax ? 'مالیات: ' + escapeHtml(f.tax) : '',
+        // نام فایل دیگر در جدول نیست (درخواست مدیر 1405/09/17: «آیکن به تنهایی کافیست»)؛ در جزئیات ردیف و راهنمای آیکن می‌ماند
+        var detail = ['فایل: <span dir="auto">' + escapeHtml(title) + '</span>', f.unit ? 'واحد: ' + escapeHtml(f.unit) : '', f.tax ? 'مالیات: ' + escapeHtml(f.tax) : '',
           hasNums && Number(f.unchanged) ? 'بدون تغییر: ' + puFa(f.unchanged) : '', hasNums && Number(f.review) ? 'نیاز به بررسی: ' + puFa(f.review) : '']
           .filter(function (x) { return x; }).join(' · ');
         return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + (idx % 2 ? ' alt' : '') + '" onclick="fdToggleRow(' + idJs + ')">' +
           '<td class="fd-c-time"><b>' + escapeHtml(puFa(clock.slice(0, 5))) + '</b><i>' + escapeHtml(puFa(d.slice(5))) + '</i></td>' +
           '<td class="fd-c-ch" title="' + escapeHtml(f.channel || '') + '"><b>' + escapeHtml(f.channel || '') + '</b><i>' + escapeHtml(f.platform || '') + '</i></td>' +
           '<td class="fd-c-file"><div class="fd-fwrap">' + (f.file
-            ? '<a class="fd-fico" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="باز کردن فایل">' + icon + '</a>'
-            : '<span class="fd-fico">' + icon + '</span>') + fileCell + '</div></td>' +
+            ? '<a class="fd-fico" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '">' + icon + '</a>'
+            : '<span class="fd-fico" title="' + escapeHtml(title) + '">' + icon + '</span>') + '</div></td>' +
           '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
@@ -5102,7 +5101,7 @@
           (open ? '<tr class="fd-tr-detail"><td colspan="8">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? '<div class="fd-note">' + escapeHtml(f.note) + '</div>' : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th>فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">تطبیق</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">تطبیق</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
       var empty = '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
       // هر دو جا (کارت صفحهٔ پرایس فایندر و صفحهٔ جدا) یک جدول و یک فیلتر دارند
       document.getElementById('fd-plats').innerHTML = chipsHtml;
