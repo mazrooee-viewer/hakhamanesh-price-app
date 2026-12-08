@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208171313">
+  <meta name="x-build" content="20261208192541">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208171313" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208192541" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2258,6 +2258,25 @@
       });
       return row;
     }
+    // قیمت درب کابین = قاعدهٔ فرم محاسبه!D30 شیت (تصمیم مدیر 1405/09/17، دنبالهٔ تیکت ۴۸۴): ردیف «درب و کابین» با
+    // نوع درب کابین + بازشوی درب کابین + سایز درب (ستون E). قبلاً اپ ردیف درب طبقه را (با بازشوی درب طبقه) می‌گرفت
+    // و اگر بازشوی طبقه و کابین فرق می‌کرد، صدور «مغایرت قیمت» می‌خورد (کارت ۱۳۷).
+    // استثناها مثل شیت: برند دارای ردیف خودش (_Calc!B58=1) همان ردیف درب طبقه؛ درب طبقهٔ لولایی → hingedCabinDoorRow.
+    function cabinDoorRowFor(values, eng, floorRow, rowType) {
+      var floor = String(values.floorDoor || '').trim();
+      if (eq(rowType, 'لولایی')) return hingedCabinDoorRow(values, eng);
+      if (rowType && !eq(rowType, floor)) return floorRow;
+      var type = String(values.cabinDoor || '').trim() || floor;
+      if (type !== 'تمام اتوماتیک' && type !== 'تمام اتوماتیک شیشه ای' && type !== 'نیمه اتوماتیک') return null;
+      // بازشوی خالی (کارت ناقص قدیمی): همان بازشوی درب طبقه
+      var open = String(values.cabinDoorOpen || '').trim() || String(values.floorDoorOpen || '').trim();
+      var row = null;
+      (eng.doors || []).some(function (d) {
+        if (eq(d.floorType, type) && eq(d.open, open) && eq(d.size, values.doorSize)) { row = d; return true; }
+        return false;
+      });
+      return row;
+    }
     // === DOOR_BRAND_ROWS_END ===
     // 1405/09/15: ردیف «اینکودر» جای مدل AC1/VVVF آمد؛ اینکودر دارد = تابلو CLOSE، ندارد = OPEN.
     function panelSheetModel(model) {
@@ -3006,14 +3025,16 @@
         return false;
       });
       if (eq(values.floorDoor, 'ندارد')) prices.floorDoor = '0';
+      var doorMul = values.input === 'ساده' ? 1 : 2;
       if (door) {
-        var doorMul = values.input === 'ساده' ? 1 : 2;
         // درب طبقه و کابین گرد نمی‌شوند (تصمیم مدیر 1405/09/12، مثل ROUND(...,0) فرم محاسبه!D29:D30)
         prices.floorDoor = fmtPrice(Math.round(door.floorPrice * stops));
         if (!eq(values.floorDoor, 'ندارد')) markFresh_('floorDoor', door.floorKey);
-        if (values.cabinDoor === 'ندارد') prices.cabinDoor = '';
-        else {
-          var cabinRow = eq(doorRowType, 'لولایی') ? hingedCabinDoorRow(values, eng) : door;
+      }
+      if (values.cabinDoor === 'ندارد') { if (door) prices.cabinDoor = ''; }
+      else {
+        var cabinRow = cabinDoorRowFor(values, eng, door, doorRowType);
+        if (door || cabinRow) {
           prices.cabinDoor = fmtPrice(Math.round((cabinRow ? cabinRow.cabinPrice : 0) * doorMul));
           if (cabinRow) markFresh_('cabinDoor', cabinRow.cabinKey);
         }
