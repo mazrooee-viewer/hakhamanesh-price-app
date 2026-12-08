@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208125109">
+  <meta name="x-build" content="20261208131049">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208125109" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208131049" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -863,6 +863,10 @@
     .fd-tbl td.fd-c-tk { text-align: center; padding-inline: 4px; }
     .fd-tk { border: 1px solid #fecaca; background: #fff; color: #b91c1c; border-radius: 8px; padding: 4px 8px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .fd-tk:active { background: #fee2e2; }
+    /* آیکن نوع فایل (درخواست مدیر 1405/09/17): پی‌دی‌اف قرمز با پیچک سفید، عکس سبز، متن آبی؛ SVG درون‌خطی تا در همهٔ گوشی‌ها یکسان باشد */
+    .fd-fico { display: inline-flex; width: 26px; height: 26px; flex: none; vertical-align: middle; margin-inline-end: 7px; border-radius: 6px; box-shadow: 0 1px 2px rgba(15,23,42,.25); }
+    .fd-fico svg { width: 26px; height: 26px; display: block; }
+    a.fd-fico:active { transform: scale(.94); }
     #fd-more { width: 100%; margin-top: 10px; }
     #fd-more[hidden] { display: none; }
     /* وضوح بیشتر جدول یافته‌ها (درخواست مدیر 1405/09/17: «چشمانم هنوز اذیت می‌شود»):
@@ -5018,6 +5022,19 @@
         context: lines.join('\n')
       });
     }
+    // آیکن نوع فایل جدول یافته‌ها (1405/09/17): پی‌دی‌اف = مربع قرمز با پیچک سفید، عکس = منظرهٔ سبز، متن = برگهٔ آبی با خط‌ها
+    function fdFileIcon(kind) {
+      var k = String(kind || '');
+      var box = function (bg, inner, title) {
+        return '<svg viewBox="0 0 24 24" role="img" aria-label="' + title + '"><rect width="24" height="24" rx="5" fill="' + bg + '"/>' + inner + '</svg>';
+      };
+      if (/pdf/i.test(k)) return box('#d7191f',
+        '<path d="M5.5 17.5c2.6.4 4.2-1.6 5.2-4.4.9-2.6 1.6-6.6 4.3-7 1.7-.2 2.6 1.5 1.5 2.8-1.6 1.9-6 1.5-7.6 4-1.1 1.7.4 3.5 2.6 3 2.2-.4 3.6-2.6 5.6-2.4 1.3.1 1.8 1.4.9 2.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>', 'پی‌دی‌اف');
+      if (k === 'عکس') return box('#16a34a',
+        '<circle cx="8.3" cy="8.4" r="2" fill="#fff"/><path d="M4.5 18.5l4.6-5.6 3.1 3.5 2.6-3 4.7 5.1z" fill="#fff"/>', 'عکس');
+      return box('#2563eb',
+        '<path d="M7 5.5h7l3 3v10H7z" fill="#fff"/><path d="M14 5.5v3h3" fill="none" stroke="#2563eb" stroke-width="1"/><path d="M9 11.5h6M9 14h6M9 16.5h4" stroke="#2563eb" stroke-width="1.2" stroke-linecap="round"/>', 'متن');
+    }
     function fdRenderFinds() {
       var b = fdState.board || {};
       var all = b.finds || [];
@@ -5036,7 +5053,7 @@
       var rowsHtml = finds.map(function (f, idx) {
         var when = String(f.dlAt || f.time || '');
         var d = when.split(' ')[0] || '', clock = (when.split(' ')[1] || '');
-        var icon = f.kind === 'PDF' ? '📄' : f.kind === 'عکس' ? '🖼' : '📝';
+        var icon = fdFileIcon(f.kind);
         var title = f.fileName || ((f.kind || 'فایل') + (f.post ? ' ' + f.post : ''));
         var fileCell = f.file
           ? '<a class="fd-fname" dir="auto" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="' + escapeHtml(title) + '">' + escapeHtml(title) + '</a>'
@@ -5055,7 +5072,9 @@
         return '<tr class="fd-tr' + (f.fresh ? ' fresh' : '') + (open ? ' open' : '') + (idx % 2 ? ' alt' : '') + '" onclick="fdToggleRow(' + idJs + ')">' +
           '<td class="fd-c-time"><b>' + escapeHtml(puFa(clock.slice(0, 5))) + '</b><i>' + escapeHtml(puFa(d.slice(5))) + '</i></td>' +
           '<td class="fd-c-ch" title="' + escapeHtml(f.channel || '') + '"><b>' + escapeHtml(f.channel || '') + '</b><i>' + escapeHtml(f.platform || '') + '</i></td>' +
-          '<td class="fd-c-file"><span class="fd-ico">' + icon + '</span>' + fileCell + '</td>' +
+          '<td class="fd-c-file">' + (f.file
+            ? '<a class="fd-fico" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="باز کردن فایل">' + icon + '</a>'
+            : '<span class="fd-fico">' + icon + '</span>') + fileCell + '</td>' +
           '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
