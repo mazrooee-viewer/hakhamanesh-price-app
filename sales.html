@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261208192541">
+  <meta name="x-build" content="20261208195250">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208192541" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261208195250" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2093,6 +2093,7 @@
         fillSelect('f-' + f.key, opts, selected[f.key] || (f.text ? textFieldDef(f) : ''));
       });
       applySystemLists((document.getElementById('f-system') && document.getElementById('f-system').value) || selected.system || '', selected);
+      applyCabinOpenDefault(true);
       (b.fields || []).forEach(function (f) {
         var el = document.getElementById('f-' + f.key);
         if (el) el.disabled = (calcModeIsAuto() && !f.text) || f.key === 'carSling';
@@ -2106,11 +2107,26 @@
           else if (f.key === 'motorType' || f.key === 'motorBrand') { applyModelList({}); applyMotorDesign({}); }
           else if (f.key === 'input') applyCarSling();
           else if (f.key === 'cabinBrand') applyCabinCodeList({});
+          if (f.key === 'floorDoor' || f.key === 'floorDoorOpen') applyCabinOpenDefault(false);
           applySalesConditions();
         };
       });
     }
 
+    // قانون مدیر (1405/09/17): درب طبقهٔ تمام اتوماتیک (یا تمام اتوماتیک شیشه ای) → پیش‌فرض بازشوی درب کابین = بازشوی درب طبقه
+    // (همان cabinOpenFollowsFloor_ سرور). با عوض شدن نوع یا بازشوی درب طبقه همان می‌شود؛ بعد می‌شود جدا عوضش کرد.
+    // onlyEmpty: در باز کردن کارت فقط بازشوی کابین خالی پر می‌شود.
+    function applyCabinOpenDefault(onlyEmpty) {
+      var fl = document.getElementById('f-floorDoor'), fo = document.getElementById('f-floorDoorOpen'), co = document.getElementById('f-cabinDoorOpen');
+      if (!fl || !fo || !co) return;
+      var floor = String(fl.value || '').trim();
+      if (floor !== 'تمام اتوماتیک' && floor !== 'تمام اتوماتیک شیشه ای') return;
+      var open = String(fo.value || '').trim();
+      if (!open || (onlyEmpty && String(co.value || '').trim())) return;
+      if (co.value === open) return;
+      var has = Array.prototype.some.call(co.options || [], function (o) { return o.value === open; });
+      if (has) co.value = open;
+    }
     function openNew() {
       setFormMode(0);
       document.getElementById('employer').value = '';
