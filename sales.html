@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261209164151">
+  <meta name="x-build" content="20261209164301">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209164151" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209164301" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1981,7 +1981,73 @@
       applyMotorDesign(picked);
       applyCabinCodeList(picked);
       applyCarSling();
+      applyTravel(picked);
     }
+
+    // طول تراول (ردیف travel فرم محاسبه، 1405/09/18): همان قانون فرمول خانهٔ C آن ردیف. هیدرولیک: از ردیف‌های قیمت‌دار
+    // جدول موتور با همان برند، ظرفیت و تعداد توقف، تراولی که تاریخ All آن تازه‌تر است (تاریخ برابر → تراول کوتاه‌تر)؛
+    // بقیهٔ موتورها «ندارد». کشو فقط تراول‌های جدول موتور برای همان سه شرط. با تغییر برند/ظرفیت/توقف/نوع به پیش‌فرض برمی‌گردد.
+    function trvSame_(a, b) {
+      var x = String(a == null ? '' : a).trim(), y = String(b == null ? '' : b).trim();
+      if (x === y) return true;
+      var nx = Number(x), ny = Number(y);
+      return x !== '' && y !== '' && !isNaN(nx) && !isNaN(ny) && nx === ny;
+    }
+    function trvOfKey_(key) {
+      var p = String(key || '').split('/');
+      return p.length >= 6 ? (Number(String(p[p.length - 2]).replace(/,/g, '')) || 0) : 0;
+    }
+    function trvIsHyd_(v) {
+      return String((v && (v.motorType || v.system)) || '').trim() === 'هیدرولیک';
+    }
+    function trvFresh_(key) {
+      var map = (state.engine && state.engine.freshness) || {};
+      return String(map[String(key || '').trim()] || '');
+    }
+    function trvRows_(v) {
+      var list = (state.engine && state.engine.motors) || [];
+      return list.filter(function (m) {
+        return String(m.type || '').trim() === 'هیدرولیک' && trvSame_(m.brand, v.motorBrand) &&
+          trvSame_(m.cap, v.caps) && trvSame_(m.stop, v.stop) && trvOfKey_(m.key) > 0;
+      });
+    }
+    function travelChoices(v) {
+      var seen = {}, out = [];
+      trvRows_(v).forEach(function (m) { var t = trvOfKey_(m.key); if (!seen[t]) { seen[t] = 1; out.push(t); } });
+      return out.sort(function (a, b) { return a - b; }).map(String);
+    }
+    function travelDefault(v) {
+      if (!trvIsHyd_(v)) return 'ندارد';
+      var best = null, bestD = '', bestT = 0;
+      trvRows_(v).forEach(function (m) {
+        if (!(Number(m.price) > 0)) return;
+        var d = trvFresh_(m.key), t = trvOfKey_(m.key);
+        if (!best || d > bestD || (d === bestD && t < bestT)) { best = m; bestD = d; bestT = t; }
+      });
+      return best ? String(bestT) : 'ندارد';
+    }
+    function travelInputs_() {
+      var v = {};
+      ['caps', 'stop', 'motorBrand', 'motorType', 'system'].forEach(function (k) {
+        var el = document.getElementById('f-' + k);
+        v[k] = el ? String(el.value || '').trim() : '';
+      });
+      return v;
+    }
+    // picked.travel (کارت ذخیره‌شده) اگر در کشوی همین ورودی‌ها باشد می‌ماند؛ وگرنه پیش‌فرض.
+    function applyTravel(picked) {
+      var el = document.getElementById('f-travel');
+      if (!el) return;
+      var v = travelInputs_();
+      if (!trvIsHyd_(v)) { fillSelect('f-travel', ['ندارد'], 'ندارد'); return; }
+      var opts = travelChoices(v);
+      var def = travelDefault(v);
+      var keep = picked && picked.travel != null ? String(picked.travel).trim() : '';
+      var use = keep && opts.indexOf(keep) >= 0 ? keep : def;
+      if (!opts.length) { opts = ['ندارد']; use = 'ندارد'; }
+      fillSelect('f-travel', opts, use);
+    }
+    var TRAVEL_RESET_KEYS_ = { caps: 1, stop: 1, motorBrand: 1, motorType: 1 };
 
     function carSlingChoice(system, input) {
       return (String(system || '').trim() === 'هیدرولیک' || String(input || '').trim() === 'دو درب مجانب') ? 'دارد' : 'ندارد';
@@ -2107,6 +2173,7 @@
           else if (f.key === 'motorType' || f.key === 'motorBrand') { applyModelList({}); applyMotorDesign({}); }
           else if (f.key === 'input') applyCarSling();
           else if (f.key === 'cabinBrand') applyCabinCodeList({});
+          if (TRAVEL_RESET_KEYS_[f.key]) applyTravel({});
           if (f.key === 'floorDoor' || f.key === 'floorDoorOpen') applyCabinOpenDefault(false);
           applySalesConditions();
         };
@@ -2436,6 +2503,8 @@
     runGas('getPriceEngineData').then(function (data) {
       state.engine = data;
       if (pf() && pf().writeEngine) pf().writeEngine(data);
+      var trvEl = document.getElementById('f-travel');
+      if (trvEl) applyTravel({ travel: trvEl.value });
       if (document.getElementById('screen-form') && document.getElementById('screen-form').classList.contains('active')) {
         fillPackageSelect((document.getElementById('inquiry-package') && document.getElementById('inquiry-package').value) || '');
       }
