@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261209210155">
+  <meta name="x-build" content="20261209210430">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209210155" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209210430" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5167,8 +5167,9 @@
       // متن (درخواست مدیر 1405/09/17): هم‌اندازهٔ آیکن پی‌دی‌اف و عکس (همان قاب برگه)، زمینهٔ آبی با برگهٔ سفید و خط‌های آبی
       return '<svg class="pg" viewBox="0 0 24 24" role="img" aria-label="متن">' +
         '<rect x="4.5" y="1.5" width="15" height="21" rx="2.2" fill="#2563eb"/>' +
-        '<path d="M6.3 3.3h8.2l3.2 3.2v14.2H6.3z" fill="#fff"/><path d="M14.5 3.3v3.2h3.2" fill="#dbe6f8"/>' +
-        '<path d="M8.3 10.5h7.4M8.3 13.3h7.4M8.3 16.1h5" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round"/></svg>';
+        // برگهٔ سفید داخل کادر آبی کوچک‌تر (درخواست مدیر 1405/09/18): حاشیهٔ آبی پهن‌تر دورش
+        '<path d="M7.5 4.8h6.4l2.6 2.6v11.8h-9z" fill="#fff"/><path d="M13.9 4.8v2.6h2.6" fill="#dbe6f8"/>' +
+        '<path d="M9.2 10.6h5.6M9.2 13h5.6M9.2 15.4h3.8" stroke="#2563eb" stroke-width="1.2" stroke-linecap="round"/></svg>';
     }
     // نام کانال (درخواست مدیر 1405/09/17): شکستن فقط بین واژه‌ها، و بخش داخل پرانتز یکجا در سطر خودش
     // مثل «پارسیان / آسانسور / (حامد رضایی)»؛ پرانتزی که به واژهٔ قبل چسبیده هم جدا می‌شود.
