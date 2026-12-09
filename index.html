@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261209211813">
+  <meta name="x-build" content="20261209222622">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209211813" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209222622" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3046,8 +3046,13 @@
       var panel = null;
       var power = motor && motor.panel ? String(motor.panel).trim() : '';
       var panelModel = panelSheetModel(values.model);
+      // جدول تابلو ردیف ادغام‌شدهٔ «MR=1:1» دارد (PanelCompact.js، 1405/09/19)؛ ورودی MR یا 1:1 به همان ردیف می‌رسد
+      var panelTableType = function (t) {
+        var s = String(t == null ? '' : t).replace(/\s+/g, '');
+        return (s === 'MR' || s === '1:1' || s === 'MR=1:1') ? 'MR=1:1' : String(t == null ? '' : t).trim();
+      };
       (eng.panels || []).some(function (p) {
-        if (eq(p.brand, values.panelBrand) && eq(p.model, panelModel) && eq(p.type, values.system || values.panelType)) {
+        if (eq(p.brand, values.panelBrand) && eq(p.model, panelModel) && eq(panelTableType(p.type), panelTableType(values.system || values.panelType))) {
           panel = p;
           return true;
         }
@@ -3135,6 +3140,11 @@
           return false;
         });
         var col = partTypeCol(values);
+        // جدول خرده‌ریز ستون ادغام‌شده دارد: «گیربکس=1:1» و «MR=MRL» (MiscCompact.js، 1405/09/19)
+        if (part && !(col in part.prices)) {
+          var mcol = (col === 'MR' || col === 'MRL') ? 'MR=MRL' : ((col === 'گیربکس' || col === '1:1') ? 'گیربکس=1:1' : col);
+          if (mcol in part.prices) col = mcol;
+        }
         prices.smallParts = fmtPrice(roundToman(part && part.prices[col] ? part.prices[col] : 0));
         if (part && part.prices[col]) markFresh_('smallParts', 'خرده ریز/' + col + '/' + String(values.caps).trim() + '/' + String(values.stop).trim());
       } else if (values.smallParts === 'ندارد') prices.smallParts = '';
@@ -4550,7 +4560,7 @@
     function ptDirtyCount() { return Object.keys(ptState.edits).length; }
     // ترتیب ردیف‌های هر برند موتور بر حسب ظرفیت (درخواست مدیر 1405/09/07): همهٔ ۶ نفره‌ها (گیربکس، MR، MRL، 1:1) بعد ۸ نفره و…
     // سرور (ptBuildTables_) هم همین ترتیب را می‌فرستد؛ اینجا برای دادهٔ کش‌شدهٔ قدیمی هم اعمال می‌شود.
-    var PT_MOTOR_TYPES_ = ['گیربکس', 'MR', 'MR=MRL', 'MRL', '1:1'];
+    var PT_MOTOR_TYPES_ = ['گیربکس', 'MR', 'MR=MRL', 'MR=1:1', 'MRL', '1:1'];
     function ptSortMotor_(d) {
       ((d && d.tables) || []).forEach(function (t) {
         if (String(t.cat || '').indexOf('موتور') !== 0 || t.group === 'type') return;
