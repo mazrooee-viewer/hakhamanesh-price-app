@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261209204526">
+  <meta name="x-build" content="20261209204634">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209204526" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209204634" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -901,6 +901,8 @@
     .fd-fwrap .fd-fico { margin-inline-end: 0; }
     .fd-c-file .fd-fname { display: block; max-width: none; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
     .fd-tbl td.fd-c-brand { min-width: 70px; max-width: 100px; }
+    /* ستون برند وسط‌چین (درخواست مدیر 1405/09/18) */
+    .fd-tbl td.fd-c-brand, .fd-tbl th.fd-h-brand { text-align: center; }
     #fd-more { width: 100%; margin-top: 10px; }
     #fd-more[hidden] { display: none; }
     /* وضوح بیشتر جدول یافته‌ها (درخواست مدیر 1405/09/17: «چشمانم هنوز اذیت می‌شود»):
@@ -5221,7 +5223,7 @@
           (open ? '<tr class="fd-tr-detail"><td colspan="7"><div class="fd-det-box">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? fdNoteHtml(f.note) : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</div></td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th>وضعیت</th><th>برند</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th>وضعیت</th><th class="fd-h-brand">برند</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
       var empty = '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
       // هر دو جا (کارت صفحهٔ پرایس فایندر و صفحهٔ جدا) یک جدول و یک فیلتر دارند
       document.getElementById('fd-plats').innerHTML = chipsHtml;
