@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261209203258">
+  <meta name="x-build" content="20261209203917">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209203258" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209203917" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -932,6 +932,33 @@
     .fd-det-box .fd-links { row-gap: 6px; }
     .fd-det, .fd-tr-detail .fd-note { font-size: 12.5px; color: #1e293b; line-height: 1.9; }
     .fd-tk { font-size: 12px; padding: 5px 10px; border-width: 1.5px; }
+    /* کل جدول بی‌اسکرول افقی در گوشی (درخواست مدیر 1405/09/18): ستون وضعیت و برند باریک‌تر؛ برچسب وضعیت دو سطری می‌شود،
+       فاصلهٔ داخلی خانه‌ها و دکمهٔ تیکت کمتر */
+    .fd-tbl th { padding: 8px 5px; }
+    .fd-tbl td { padding: 9px 5px; }
+    .fd-tbl td.fd-c-st { padding-inline: 3px; white-space: normal; width: 1%; }
+    .fd-c-st .fd-st { display: inline-block; white-space: normal; max-width: 46px; font-size: 10.5px; line-height: 1.35; padding: 2px 4px; text-align: center; }
+    .fd-tbl td.fd-c-brand { min-width: 0; max-width: 54px; }
+    .fd-tbl td.fd-c-brand b { font-size: 12px; }
+    .fd-tbl td.fd-c-brand i { font-size: 10.5px; }
+    .fd-tbl td.fd-c-ch { min-width: 0; max-width: 60px; }
+    .fd-c-ch b, .fd-c-ch i { max-width: 60px; }
+    .fd-tbl td.fd-c-ch b { font-size: 11px; }
+    .fd-tbl td.fd-c-time { padding-inline: 4px; }
+    .fd-tbl td.fd-c-time b { font-size: 12px; }
+    .fd-tbl td.fd-c-num { padding-inline: 3px; }
+    .fd-tbl td.fd-c-file { padding-inline: 3px; }
+    .fd-fico, .fd-fico svg { width: 22px; height: 22px; }
+    .fd-tbl td.fd-c-tk { padding-inline: 3px; }
+    .fd-tk { font-size: 11px; padding: 4px 6px; }
+    @media (max-width: 380px) {
+      .fd-tbl th, .fd-tbl td { padding-inline: 3px; }
+      .fd-tk { font-size: 10.5px; padding: 3px 4px; }
+      .fd-tbl td.fd-c-ch, .fd-c-ch b, .fd-c-ch i { max-width: 54px; }
+      .fd-tbl td.fd-c-ch b { font-size: 10.5px; }
+      .fd-tbl td.fd-c-brand { max-width: 50px; }
+      .fd-tbl td.fd-c-brand b { font-size: 11.5px; }
+    }
     .fd-rb-st { font-size: 12px; line-height: 1.9; color: #334155; }
     .fd-rb-st .ok { color: #166534; font-weight: 800; }
     .fd-rb-st .bad { color: #b91c1c; font-weight: 800; }
@@ -5805,7 +5832,7 @@
     // ===== آپلود لیست قیمت (سرور: Uploader.js؛ صفحه: UploaderApp.html در iframe[srcdoc]) =====
     // صفحهٔ آپلودر یک بار با getUploaderPage گرفته و در قاب گذاشته می‌شود و تا بسته شدن اپ زنده می‌ماند.
     // همهٔ google.script.run آپلودر از __uploaderBridge همین صفحه (runGas) رد می‌شود؛ فقط توابع UP_FNS_ مجازند.
-    var UP_CAT_ = { 'موتور': 'motors', 'تابلو فرمان': 'tablo', 'درب': 'doors', 'ریل': 'rails', 'کابین': 'cabin', 'کارسلینگ': 'cabinFrame', 'خرده‌ریز': 'parts' };
+    var UP_CAT_ = { 'موتور': 'motors', 'تابلو فرمان': 'tablo', 'درب': 'doors', 'ریل': 'rails', 'تراول کابل': 'travel', 'کابین': 'cabin', 'کارسلینگ': 'cabinFrame', 'خرده‌ریز': 'parts' };
     var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true, closePriceFinderReview: true };
     var upState = { loaded: false, loading: false, prefill: null, groupKey: '', from: 'screen-home', committed: false };
     window.__uploaderBridge = {
