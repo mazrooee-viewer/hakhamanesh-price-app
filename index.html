@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261209210652">
+  <meta name="x-build" content="20261209211212">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209210652" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209211212" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -880,6 +880,11 @@
     .fd-tbl td.fd-c-tk { text-align: center; padding-inline: 4px; }
     .fd-tk { border: 1px solid #fecaca; background: #fff; color: #b91c1c; border-radius: 8px; padding: 4px 8px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .fd-tk:active { background: #fee2e2; }
+    .fd-redo { border: 1px solid #bfdbfe; background: #fff; color: #2563eb; border-radius: 8px; padding: 4px 6px; cursor: pointer; line-height: 0; }
+    .fd-redo:active { background: #dbeafe; }
+    .fd-redo:disabled { opacity: .6; cursor: default; }
+    .fd-redo.spin svg { animation: fdSpin 0.9s linear infinite; }
+    @keyframes fdSpin { to { transform: rotate(360deg); } }
     /* آیکن نوع فایل (درخواست مدیر 1405/09/17): پی‌دی‌اف قرمز با پیچک سفید، عکس سبز، متن آبی؛ SVG درون‌خطی تا در همهٔ گوشی‌ها یکسان باشد */
     .fd-fico { display: inline-flex; width: 26px; height: 26px; flex: none; vertical-align: middle; margin-inline-end: 7px; border-radius: 6px; box-shadow: 0 1px 2px rgba(15,23,42,.25); }
     .fd-fico svg { width: 26px; height: 26px; display: block; }
@@ -5118,7 +5123,21 @@
       btn.disabled = true; btn.textContent = 'در حال خواندن...';
       fdLoad(false).then(function () { btn.disabled = false; btn.textContent = 'بیشتر'; });
     }
-    // دکمهٔ «تیکت» هر ردیف: فرم تیکت اپ با نام و مشخصات همان یافته باز می‌شود؛ کاربر فقط شرح مشکل را می‌نویسد.
+    var FD_REDO_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
+    // دکمهٔ رفرش هر ردیف (1405/09/18): همان فایل ذخیره‌شده با منطق امروز پرایس فایندر دوباره پردازش و ثبت می‌شود
+    function fdRedo(id, btn) {
+      if (btn && btn.disabled) return;
+      if (btn) { btn.disabled = true; btn.classList.add('spin'); }
+      toast('در حال پردازش دوباره...');
+      runGas('reprocessPriceFinderFind', id).then(function (r) {
+        if (!r || !r.ok) toast((r && r.error) || 'پردازش دوباره انجام نشد', true);
+        else toast('پردازش دوباره: ' + (r.status || 'انجام شد'));
+        return fdLoad(false);
+      }).catch(function (err) {
+        toast((err && err.message) || 'پردازش دوباره انجام نشد', true);
+      }).then(function () { if (btn) { btn.disabled = false; btn.classList.remove('spin'); } });
+    }
+    // تیکت دستی (در جزئیات ردیف): فرم تیکت اپ با نام و مشخصات همان یافته باز می‌شود؛ کاربر فقط شرح مشکل را می‌نویسد.
     function fdTicket(id) {
       var f = ((fdState.board && fdState.board.finds) || []).filter(function (x) { return x.id === id; })[0];
       if (!f) { toast('این ردیف پیدا نشد؛ صفحه را تازه کنید', true); return; }
@@ -5204,7 +5223,8 @@
         var links = [
           f.file ? '<a href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener">مشاهدهٔ فایل ↗</a>' : '',
           f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '',
-          f.status === 'نیاز به بررسی' && f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + idJs + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : ''
+          f.status === 'نیاز به بررسی' && f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + idJs + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : '',
+          f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdTicket(' + idJs + ');">ثبت تیکت ↗</a>' : ''
         ].filter(function (x) { return x; }).join('');
         // نام فایل دیگر در جدول نیست (درخواست مدیر 1405/09/17: «آیکن به تنهایی کافیست»)؛ در جزئیات ردیف و راهنمای آیکن می‌ماند
         var detail = ['فایل: <span dir="auto">' + escapeHtml(title) + '</span>', f.unit ? 'واحد: ' + escapeHtml(f.unit) : '', f.tax ? 'مالیات: ' + escapeHtml(f.tax) : '',
@@ -5220,12 +5240,13 @@
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
           '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
-          '<td class="fd-c-tk"><button class="fd-tk" type="button" onclick="event.stopPropagation(); fdTicket(' + idJs + ')">تیکت</button></td>' +
+          // به جای «تیکت» دکمهٔ رفرش: همان فایل دوباره پردازش می‌شود (درخواست مدیر 1405/09/18)؛ تیکت دستی در جزئیات ردیف
+          '<td class="fd-c-tk">' + (f.status === 'در صف' ? '' : '<button class="fd-redo" type="button" title="پردازش دوباره" aria-label="پردازش دوباره" onclick="event.stopPropagation(); fdRedo(' + idJs + ', this)">' + FD_REDO_SVG + '</button>') + '</td>' +
           '</tr>' +
           (open ? '<tr class="fd-tr-detail"><td colspan="7"><div class="fd-det-box">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? fdNoteHtml(f.note) : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</div></td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th class="fd-h-brand">برند</th><th>وضعیت</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th class="fd-h-brand">برند</th><th>وضعیت</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">دوباره</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
       var empty = '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
       // هر دو جا (کارت صفحهٔ پرایس فایندر و صفحهٔ جدا) یک جدول و یک فیلتر دارند
       document.getElementById('fd-plats').innerHTML = chipsHtml;
