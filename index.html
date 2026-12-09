@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261209204634">
+  <meta name="x-build" content="20261209205042">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209204634" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261209205042" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5215,15 +5215,15 @@
           '<td class="fd-c-file"><div class="fd-fwrap">' + (f.file
             ? '<a class="fd-fico" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '">' + icon + '</a>'
             : '<span class="fd-fico" title="' + escapeHtml(title) + '">' + icon + '</span>') + '</div></td>' +
-          '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
+          '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
           '<td class="fd-c-tk"><button class="fd-tk" type="button" onclick="event.stopPropagation(); fdTicket(' + idJs + ')">تیکت</button></td>' +
           '</tr>' +
           (open ? '<tr class="fd-tr-detail"><td colspan="7"><div class="fd-det-box">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? fdNoteHtml(f.note) : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</div></td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th>وضعیت</th><th class="fd-h-brand">برند</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th class="fd-h-brand">برند</th><th>وضعیت</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">تیکت</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
       var empty = '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
       // هر دو جا (کارت صفحهٔ پرایس فایندر و صفحهٔ جدا) یک جدول و یک فیلتر دارند
       document.getElementById('fd-plats').innerHTML = chipsHtml;
