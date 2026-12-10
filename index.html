@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261210165557">
+  <meta name="x-build" content="20261210174432">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261210165557" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261210174432" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5156,6 +5156,16 @@
         if (b) fdSetBadge(b.fresh || 0, b.last || '');
       }).catch(function () {});
     }
+    // «ثبت شد» در جدول (درخواست مدیر 1405/09/19): همهٔ ردیف‌ها ثبت → «ثبت کامل» سبز؛ بخشی از ردیف‌ها → «ثبت غیر کامل» زرد
+    function fdStLabel(f) {
+      if (!f || f.status !== 'ثبت شد') return { text: (f && f.status) || '', cls: fdStClass(f && f.status) };
+      var rows = Number(f.rows) || 0, matched = Number(f.matched) || 0;
+      return rows && matched < rows ? { text: 'ثبت غیر کامل', cls: 'review' } : { text: 'ثبت کامل', cls: 'done' };
+    }
+    function fdStBadge(f) {
+      var l = fdStLabel(f);
+      return '<span class="fd-st ' + l.cls + '">' + escapeHtml(l.text) + '</span>';
+    }
     function fdStClass(st) {
       return st === 'ثبت شد' ? 'done' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : st === 'تکراری' ? 'dup' : 'muted';
     }
@@ -5378,7 +5388,7 @@
             ? '<a class="fd-fico" href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '">' + icon + '</a>'
             : '<span class="fd-fico" title="' + escapeHtml(title) + '">' + icon + '</span>') + '</div></td>' +
           '<td class="fd-c-brand"><b>' + escapeHtml(f.brand || '—') + '</b><i>' + escapeHtml(f.category || '') + '</i></td>' +
-          '<td class="fd-c-st"><span class="fd-st ' + fdStClass(f.status) + '">' + escapeHtml(f.status || '') + '</span></td>' +
+          '<td class="fd-c-st">' + fdStBadge(f) + '</td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
           // به جای «تیکت» دکمهٔ رفرش: همان فایل دوباره پردازش می‌شود (درخواست مدیر 1405/09/18)؛ تیکت دستی در جزئیات ردیف
           '<td class="fd-c-tk">' + (f.status === 'در صف' ? '' : '<button class="fd-redo" type="button" title="پردازش دوباره" aria-label="پردازش دوباره" onclick="event.stopPropagation(); fdRedo(' + idJs + ', this)">' + FD_REDO_SVG + '</button>') + '</td>' +
