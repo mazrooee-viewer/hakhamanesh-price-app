@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261210164529">
+  <meta name="x-build" content="20261210165557">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261210164529" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261210165557" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -788,6 +788,22 @@
     .home-finder { background: #e6f4f1; color: #0b3b33; border-color: #0f766e; position: relative; }
     .fd-badge { position: absolute; top: -7px; left: -7px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; line-height: 24px; text-align: center; box-shadow: 0 2px 6px rgba(220,38,38,.35); }
     .fd-badge[hidden] { display: none; }
+    /* ضرورت آپدیت پکیج (1405/09/19): شمارندهٔ قرمز؛ همه به‌روز = تیک سبز */
+    .home-pkgwatch { background: #fff1f2; color: #7f1d1d; border-color: #e11d48; position: relative; }
+    .pkw-badge { position: absolute; top: -7px; left: -7px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; line-height: 24px; text-align: center; box-shadow: 0 2px 6px rgba(220,38,38,.35); }
+    .pkw-badge.pkw-ok { background: #16a34a; box-shadow: 0 2px 6px rgba(22,163,74,.35); font-size: 14px; }
+    .pkw-badge[hidden] { display: none; }
+    .pkw-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .pkw-card.stale { border-color: #fecaca; border-inline-start: 5px solid #dc2626; }
+    .pkw-name { font-weight: 800; font-size: 15px; color: var(--navy); }
+    .pkw-sub { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .pkw-pct { font-weight: 800; }
+    .pkw-pct.up { color: #b91c1c; }
+    .pkw-pct.down { color: #15803d; }
+    .pkw-btn { margin-top: 8px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; border-radius: 10px; padding: 6px 12px; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .pkw-allok { background: #dcfce7; color: #166534; border: 1px solid #86efac; border-radius: 14px; padding: 14px; text-align: center; font-weight: 800; margin-bottom: 10px; }
+    .pkw-h { font-size: 13px; font-weight: 800; color: #475569; margin: 14px 2px 6px; }
+    .pkw-mini { font-size: 12.5px; color: #475569; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
     .pu-finder { position: relative; width: 100%; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; background: #e6f4f1; border-color: #0f766e; color: #0b3b33; }
     .fd-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .fd-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -1222,6 +1238,11 @@
           <span class="count" id="fd-home-sub">پایش خودکار کانال‌های قیمت (تلگرام، ایتا، روبیکا، واتساپ)</span>
           <span class="fd-badge" id="fd-badge-home" hidden></span>
         </button>
+        <button class="home-btn home-pkgwatch" type="button" onclick="openPackageWatch()">
+          ضرورت آپدیت پکیج
+          <span class="count" id="pkw-home-sub">مقایسهٔ شبانهٔ قیمت پکیج‌های پایه با آخرین ورژن (۲٪ یا بیشتر)</span>
+          <span class="pkw-badge" id="pkw-badge-home" hidden></span>
+        </button>
         <button class="home-btn home-pkg" type="button" onclick="openPackages()">
           پکیج‌ها
           <span class="count">صدور و آرشیو لیست قیمت</span>
@@ -1557,6 +1578,23 @@
         <button class="btn btn-main" id="hpm-save" type="button" onclick="hpmSave()" disabled>ذخیره تغییرات</button>
         <button class="btn btn-ghost" id="hpm-reset" type="button" onclick="hpmLoad(true)">بازخوانی</button>
       </div>
+    </div>
+  </section>
+
+  <section id="screen-pkgwatch" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
+          <h1>ضرورت آپدیت پکیج</h1>
+          <div class="meta" id="pkw-meta">هر شب ساعت ۲ قیمت پکیج‌های پایه با آخرین ورژن صادرشده مقایسه می‌شود</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn btn-ghost" type="button" id="pkw-run" onclick="pkwRunNow()">بررسی الان</button></div>
+      <div id="pkw-body"><div class="empty">در حال خواندن...</div></div>
     </div>
   </section>
 
@@ -4094,6 +4132,7 @@
       setHeaderDates(todayJalali());
       showScreen('screen-home');
       loadInbox(true);
+      if (!puPricesOnly()) pkwPoll();
     }
 
     // صف: اول آینهٔ Supabase (زیر نیم ثانیه)؛ اگر پیکربندی نشده/فیلتر/کند بود → همان مسیر قبلی Apps Script.
@@ -4317,6 +4356,93 @@
       if (e.target.id === 'sp-swap-cat') { spSwapBrands(); spSwapRender(); }
       else if (e.target.id === 'sp-swap-brand') spSwapRender();
     });
+
+    // ===== ضرورت آپدیت پکیج (سرور: PackageWatch.js؛ 1405/09/19) =====
+    // هر شب سرور قیمت پکیج‌های پایه را با موتور همین اپ حساب و با آخرین ورژن مقایسه می‌کند؛ اینجا فقط نتیجه نشان داده می‌شود.
+    var pkwState = { data: null, busy: false };
+    function pkwSetBadge(d) {
+      var el = document.getElementById('pkw-badge-home');
+      var sub = document.getElementById('pkw-home-sub');
+      if (!el || !d || d.never) return;
+      var n = (d.stale || []).length;
+      el.hidden = false;
+      el.classList.toggle('pkw-ok', !n);
+      el.textContent = n ? puFa(n) : '✓';
+      el.title = n ? puFa(n) + ' پکیج نیازمند آپدیت' : 'همهٔ پکیج‌ها به‌روزند';
+      if (sub) sub.textContent = n ? puFa(n) + ' پکیج باید دوباره صادر شود' + (d.at ? ' · بررسی ' + puFa(d.at) : '') : 'همهٔ پکیج‌ها به‌روزند' + (d.at ? ' · بررسی ' + puFa(d.at) : '');
+    }
+    function pkwPoll() {
+      runGasQuiet('getPackageWatch').then(function (d) { pkwState.data = d; pkwSetBadge(d); }).catch(function () {});
+    }
+    function openPackageWatch() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-pkgwatch');
+      if (pkwState.data) pkwRender();
+      runGas('getPackageWatch').then(function (d) { pkwState.data = d; pkwSetBadge(d); pkwRender(); }).catch(function (err) {
+        document.getElementById('pkw-body').innerHTML = '<div class="empty">' + escapeHtml((err && err.message) || 'خواندن نشد') + '</div>';
+      });
+    }
+    function pkwRunNow() {
+      if (pkwState.busy) return;
+      var btn = document.getElementById('pkw-run');
+      pkwState.busy = true; btn.disabled = true; btn.textContent = 'در حال محاسبه...';
+      runGas('runPackageWatchNow').then(function (d) {
+        pkwState.data = d; pkwSetBadge(d); pkwRender();
+        toast((d.stale || []).length ? puFa(d.stale.length) + ' پکیج نیازمند آپدیت' : 'همهٔ پکیج‌ها به‌روزند');
+      }).catch(function (err) {
+        toast((err && err.message) || 'بررسی انجام نشد', true);
+      }).then(function () { pkwState.busy = false; btn.disabled = false; btn.textContent = 'بررسی الان'; });
+    }
+    function pkwPctHtml(p) {
+      p = Number(p) || 0;
+      var cls = p > 0 ? 'up' : (p < 0 ? 'down' : '');
+      return '<bdi dir="ltr" class="pkw-pct ' + cls + '">' + (p > 0 ? '+' : (p < 0 ? '−' : '')) + puFa(String(Math.abs(p)).replace('.', '٫')) + '٪</bdi>';
+    }
+    function pkwRender() {
+      var d = pkwState.data;
+      var body = document.getElementById('pkw-body');
+      if (!d || !body) return;
+      document.getElementById('pkw-meta').textContent = d.never ? 'هنوز بررسی نشده؛ «بررسی الان» را بزنید یا تا ساعت ۲ شب صبر کنید'
+        : 'آخرین بررسی: ' + puFa(d.at || '—') + ' · هر شب ساعت ۲ · مرز تفاوت ۲٪ (بالا یا پایین)';
+      var html = '';
+      var stale = d.stale || [];
+      if (!d.never && !stale.length) html += '<div class="pkw-allok">✓ همهٔ پکیج‌ها به‌روزند</div>';
+      stale.forEach(function (s) {
+        html += '<div class="pkw-card stale"><div class="pkw-name" dir="auto">' + escapeHtml(s.display || s.name) + '</div>' +
+          '<div class="pkw-sub">بیشترین تفاوت ' + pkwPctHtml(s.maxPct) + ' · ' + puFa(s.over) + ' از ' + puFa(s.rows) + ' ردیف ۲٪ یا بیشتر</div>' +
+          '<div class="pkw-sub">نسبت به ورژن ' + puFa(s.version) + (s.issueDate ? ' (' + puFa(s.issueDate) + ')' : '') + '</div>' +
+          '<button class="pkw-btn" type="button" onclick="pkwOpenDiff(' + escapeHtml(JSON.stringify(s.name)) + ')">جدول تفاوت و صدور</button></div>';
+      });
+      var ok = d.okList || [];
+      if (ok.length) {
+        html += '<div class="pkw-h">به‌روز (' + puFa(ok.length) + ')</div>';
+        ok.forEach(function (s) {
+          html += '<div class="pkw-mini"><span dir="auto">' + escapeHtml(s.display || s.name) + '</span><span>' + (s.issuedNow ? 'تازه صادر شد' : pkwPctHtml(s.maxPct)) + '</span></div>';
+        });
+      }
+      var nv = d.noVersion || [];
+      if (nv.length) {
+        html += '<div class="pkw-h">بدون ورژن قبلی (' + puFa(nv.length) + ')</div>';
+        nv.forEach(function (s) { html += '<div class="pkw-mini"><span dir="auto">' + escapeHtml(s.display || s.name) + '</span><span>هنوز صادر نشده</span></div>'; });
+      }
+      (d.errors || []).forEach(function (s) {
+        html += '<div class="pkw-mini"><span dir="auto">' + escapeHtml(s.display || s.name) + '</span><span style="color:#b91c1c">' + escapeHtml(s.error) + '</span></div>';
+      });
+      body.innerHTML = html || '<div class="empty">پکیجی پیدا نشد</div>';
+    }
+    // همان «جدول تفاوت قیمت» صفحهٔ پکیج؛ «تأیید و صدور» همان‌جا ورژن تازه را صادر می‌کند.
+    function pkwOpenDiff(name) {
+      if (state.packageIssuing) return toast('صبر کنید تا صدور پکیج جاری تمام شود', true);
+      var ready = [];
+      if (!state.engine || !(state.engine.packages || []).length) ready.push(refreshEngine_(false));
+      if (!state.profitTables || !state.profitTables[name]) ready.push(fetchPackageCatalog());
+      toast(ready.length ? 'در حال آماده‌سازی جدول تفاوت...' : 'جدول تفاوت');
+      Promise.all(ready).then(function () {
+        return openPriceDiff(name);
+      }).then(function (ok) {
+        if (ok) issuePackageFromApp(name);
+      }).catch(function (err) { toast((err && err.message) || 'جدول تفاوت باز نشد', true); });
+    }
 
     // ===== پیش‌بینی قیمت (سرور: PriceForecast.js؛ مرحلهٔ ۱ فقط گزارش) =====
     var pfState = { data: null, stale: 14, cat: '', onlyChange: false, open: {}, loading: false, sel: {}, busy: false };
@@ -9287,6 +9413,7 @@
       window.__ticketReporter = 'مهندس مزروعی';
       window.__ticketSource = 'وب اپ مدیر قیمت';
       fdPollBadge(); setInterval(fdPollBadge, 120000);
+      pkwPoll(); setInterval(pkwPoll, 600000);
     }
   </script>
   <script>window.__FAST_LAYER__={};</script>
