@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261210174839">
+  <meta name="x-build" content="20261210175710">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261210174839" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261210175710" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -507,6 +507,20 @@
     .home-pkg { background: #efe7f8; color: #3b2060; border-color: #6b4c9a; }
     .home-reset-hp { background: #fde8e8; color: #6b1d1d; border-color: #b91c1c; }
     .home-hp-ex { background: #fef3c7; color: #5b3a06; border-color: #b45309; }
+    .home-nr { background: #ecfeff; color: #164e63; border-color: #0e7490; }
+    /* ردیف‌های تازه (NewRows.js، 1405/09/19) */
+    .nr-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .nr-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; font-weight: 800; color: var(--navy); }
+    .nr-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #075985; font-weight: 700; }
+    .nr-key { font-size: 12px; color: var(--muted); word-break: break-all; margin-bottom: 8px; }
+    .nr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
+    .nr-grid label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+    .nr-grid input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 13px; min-width: 0; }
+    .nr-grid input.nr-guess { background: #fff7d6; border-color: #e0b84a; }
+    .nr-grid input[readonly] { background: #f1f5f9; }
+    .nr-meta { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.7; word-break: break-word; }
+    .nr-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .nr-done { font-size: 12px; color: var(--muted); padding: 6px 0; border-bottom: 1px dashed var(--line); }
     .home-tickets { background: #ecfdf5; color: #064e3b; border-color: #059669; }
     /* ===== بخش «تیکت‌ها» (TicketList.js؛ 1405/09/15) ===== */
     .tk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
@@ -1248,6 +1262,10 @@
           پکیج‌ها
           <span class="count">صدور و آرشیو لیست قیمت</span>
         </button>
+        <button class="home-btn home-nr" type="button" onclick="openNewRows()">
+          ردیف‌های تازه
+          <span class="count" id="count-nr">ردیف پیشنهادی پرایس فایندر؛ با تأیید شما به جدول اضافه می‌شود</span>
+        </button>
         <button class="home-btn home-hp-ex" type="button" onclick="openHavePriceEx()">
           Have Price
           <span class="count">پیش‌فرض هر ردیف فرم و YES / NO هر گزینه</span>
@@ -1555,6 +1573,26 @@
       <div id="tk-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="tkLoad()">بازخوانی</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-nr" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
+          <h1>ردیف‌های تازه</h1>
+          <div class="meta">ردیف‌هایی از لیست قیمت که برندشان در جدول هست ولی خودشان نیستند</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hpm-hint">پرایس فایندر و آپلودر این ردیف‌ها را آماده کرده‌اند و هنوز در شیت نیستند. خانه‌های زرد حدسی‌اند (از نزدیک‌ترین ردیف همان برند)؛ پیش از تأیید بررسی و در صورت نیاز اصلاح کنید. «تأیید و ثبت» ردیف را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه و قیمتش را ثبت می‌کند. ردیف ممنوعه (کلید تکراری یا ردیفی که قبلاً از جدول حذف شده) هرگز پیشنهاد نمی‌شود.</div>
+      <div id="nr-body"><div class="empty">در حال بارگذاری...</div></div>
+      <div class="pt-bar">
+        <button class="btn btn-ghost" type="button" onclick="nrLoad()">بازخوانی</button>
       </div>
     </div>
   </section>
@@ -6578,6 +6616,113 @@
       body.innerHTML = html + '</tbody></table>';
       osvApplyFit();
     }
+
+    // ===== ردیف‌های تازه (سرور: NewRows.js؛ 1405/09/19) =====
+    var nrState = { data: null, busy: false };
+    function openNewRows() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-nr');
+      nrLoad();
+    }
+    function nrEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function nrLoad() {
+      var body = document.getElementById('nr-body');
+      if (!nrState.data) body.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+      return runGas('getNewRowProposals').then(function (d) {
+        if (!d || d.ok === false) throw new Error((d && d.error) || 'پاسخ نامعتبر');
+        nrState.data = d;
+        var c = document.getElementById('count-nr');
+        if (c) c.textContent = d.pending.length ? puFa(d.pending.length) + ' ردیف در انتظار تأیید' : 'ردیف در انتظاری نیست';
+        nrRender();
+      }).catch(function (e) { body.innerHTML = '<div class="empty">' + nrEsc(e.message || e) + '</div>'; });
+    }
+    function nrFields(p) {
+      var d = nrState.data || {};
+      var motor = p.cat === 'موتور';
+      var names = motor ? d.motorCols : d.panelCols;
+      var keyCols = motor ? [0, 1, 3, 4, 5, 8, 9] : [1, 2, 3, 4];
+      var html = '';
+      for (var i = 0; i < names.length; i++) {
+        if (!motor && i === 0) continue; // ستون کلید تابلو فرمولی است
+        var g = p.guess.indexOf(i) >= 0;
+        var ro = motor ? i === 0 : i === 1; // برند عوض نمی‌شود
+        html += '<label>' + nrEsc(names[i]) + (keyCols.indexOf(i) >= 0 ? ' 🔑' : '') +
+          '<input data-nr-col="' + i + '" value="' + nrEsc(p.cols[i]) + '"' + (g ? ' class="nr-guess" title="حدسی"' : '') + (ro ? ' readonly' : '') + '></label>';
+      }
+      html += '<label>قیمت (تومان)' + (p.kw ? ' — توان ' + nrEsc(p.kw) : '') + '<input data-nr-price value="' + nrEsc(p.price) + '" inputmode="numeric"></label>';
+      return html;
+    }
+    function nrRender() {
+      var d = nrState.data;
+      var body = document.getElementById('nr-body');
+      if (!d) return;
+      var html = '';
+      if (!d.pending.length) html += '<div class="empty">ردیف تازه‌ای در انتظار تأیید نیست.</div>';
+      d.pending.forEach(function (p) {
+        html += '<div class="nr-card" data-nr-id="' + nrEsc(p.id) + '">' +
+          '<div class="nr-head"><span class="nr-tag">' + nrEsc(p.cat) + '</span>' + nrEsc(p.brand) + '</div>' +
+          '<div class="nr-key">کلید: ' + nrEsc(p.key) + '</div>' +
+          '<div class="nr-grid">' + nrFields(p) + '</div>' +
+          '<div class="nr-meta">نام در لیست: ' + nrEsc(p.name) + '<br>منبع: ' + nrEsc(p.source) + ' · ' + nrEsc(p.date) +
+          (p.doc ? ' · <a href="' + nrEsc(p.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + '</div>' +
+          '<div class="nr-actions"><button class="btn btn-main" type="button" data-nr-ok="' + nrEsc(p.id) + '">تأیید و ثبت</button>' +
+          '<button class="btn btn-ghost" type="button" data-nr-no="' + nrEsc(p.id) + '">رد</button></div></div>';
+      });
+      if (d.done.length) {
+        html += '<h3 style="margin:16px 0 6px;font-size:14px;color:var(--navy)">تعیین تکلیف‌شده‌های اخیر</h3>';
+        d.done.forEach(function (p) {
+          html += '<div class="nr-done">' + nrEsc(p.status) + ' · ' + nrEsc(p.cat) + ' · ' + nrEsc(p.key) + ' · ' + nrEsc(p.done) + (p.note ? ' — ' + nrEsc(p.note) : '') + '</div>';
+        });
+      }
+      body.innerHTML = html;
+    }
+    function nrFindP(id) { return ((nrState.data && nrState.data.pending) || []).filter(function (p) { return p.id === id; })[0] || null; }
+    function nrApprove(id, btn) {
+      var p = nrFindP(id);
+      var card = btn.closest('.nr-card');
+      if (!p || !card || nrState.busy) return;
+      var cols = p.cols.slice();
+      card.querySelectorAll('[data-nr-col]').forEach(function (inp) {
+        var i = Number(inp.getAttribute('data-nr-col'));
+        var v = inp.value.trim();
+        var n = Number(v.replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }));
+        cols[i] = v !== '' && !isNaN(n) && typeof p.cols[i] === 'number' ? n : v;
+      });
+      var priceRaw = card.querySelector('[data-nr-price]').value.replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }).replace(/[,،٬\s]/g, '');
+      var price = Number(priceRaw);
+      if (!(price > 0)) { toast('قیمت معتبر نیست'); return; }
+      if (!confirm('ردیف «' + p.key + '» به جدول ' + p.cat + ' اضافه و قیمتش ثبت شود؟')) return;
+      nrState.busy = true;
+      btn.disabled = true;
+      btn.textContent = 'در حال ثبت...';
+      runGas('approveNewRowProposal', id, { cols: cols, price: price }).then(function (r) {
+        nrState.busy = false;
+        if (!r || !r.ok) throw new Error((r && r.error) || 'ثبت نشد');
+        toast('ردیف ' + puFa(r.row) + ' به جدول اضافه شد' + (r.priceOk ? ' و قیمت ثبت شد' : '؛ قیمت ثبت نشد: ' + (r.priceError || '')));
+        nrLoad();
+      }).catch(function (e) {
+        nrState.busy = false;
+        btn.disabled = false;
+        btn.textContent = 'تأیید و ثبت';
+        toast(e.message || String(e));
+      });
+    }
+    function nrReject(id, btn) {
+      if (nrState.busy || !confirm('این پیشنهاد رد شود؟')) return;
+      btn.disabled = true;
+      runGas('rejectNewRowProposal', id).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
+        nrLoad();
+      }).catch(function (e) { btn.disabled = false; toast(e.message || String(e)); });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var ok = t.closest('[data-nr-ok]');
+      if (ok) { nrApprove(ok.getAttribute('data-nr-ok'), ok); return; }
+      var no = t.closest('[data-nr-no]');
+      if (no) nrReject(no.getAttribute('data-nr-no'), no);
+    });
 
     function openHavePriceEx() {
       setHeaderDates(todayJalali());
