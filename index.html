@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261211135021">
+  <meta name="x-build" content="20261211135429">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211135021" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211135429" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -6959,6 +6959,7 @@
         if (r.priceError) msg += '؛ قیمت ثبت نشد: ' + r.priceError;
         if (r.skipped && r.skipped.length) msg += '؛ ' + puFa(r.skipped.length) + ' ردیف ماند: ' + r.skipped.slice(0, 3).map(function (s) { return s.why; }).join('، ');
         if (r.note) msg += '؛ ' + r.note;
+        if (r.formAdded && r.formAdded.length) msg += '؛ به فهرست فرم فروش اضافه شد: ' + r.formAdded.join('، ');
         toast(msg);
         ftLoad();
       }).catch(function (e) { ftState.busy = false; btn.disabled = false; btn.textContent = 'انتقال به جدول اصلی'; toast(e.message || String(e)); });
