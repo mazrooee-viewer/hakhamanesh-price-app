@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261211140003">
+  <meta name="x-build" content="20261211144904">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getCatalogs","importCatalog","deleteCatalogRow","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211140003" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211144904" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -521,6 +521,14 @@
     .ft-row { border-top: 1px dashed var(--line); padding: 8px 0; }
     .ft-row.ft-partial .nr-key { color: #b45309; }
     .ft-row.ft-moved { opacity: .6; }
+    /* تب‌های کاتالوگ (Catalogs.js، 1405/09/20) */
+    .home-ct { background: #f0fdfa; color: #134e4a; border-color: #0f766e; }
+    .ct-form { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 14px; display: grid; gap: 8px; }
+    .ct-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+    .ct-form input { font-family: inherit; font-size: 14px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+    .ct-row { border-top: 1px dashed var(--line); padding: 6px 0; display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; font-size: 13px; }
+    .ct-row .ct-vals { flex: 1; line-height: 1.8; }
+    .ct-row .ct-vals span { display: inline-block; background: #f1f5f9; border-radius: 8px; padding: 0 6px; margin: 0 0 2px 4px; }
     /* ردیف‌های تازه (NewRows.js، 1405/09/19) */
     .nr-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .nr-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; font-weight: 800; color: var(--navy); }
@@ -1296,6 +1304,10 @@
           جداول برندهای آینده
           <span class="count" id="count-ft">ردیف‌های لیست قیمت برندهای آینده؛ انتقال به جدول اصلی با یک دکمه</span>
         </button>
+        <button class="home-btn home-ct" type="button" onclick="openCatalogs()">
+          کاتالوگ‌ها
+          <span class="count" id="count-ct">جدول فنی کاتالوگ سازنده‌ها؛ خانه‌های خالی جداول آینده را پر می‌کند</span>
+        </button>
         <button class="home-btn home-hp-ex" type="button" onclick="openHavePriceEx()">
           Have Price
           <span class="count">پیش‌فرض هر ردیف فرم و YES / NO هر گزینه</span>
@@ -1623,6 +1635,34 @@
       <div id="nr-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="nrLoad()">بازخوانی</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-ct" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
+          <h1>کاتالوگ‌ها</h1>
+          <div class="meta">جدول فنی کاتالوگ سازنده‌ها برای هر دسته</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hpm-hint">کاتالوگ فنی (بی‌قیمت) از دو راه این‌جا می‌آید: پرایس فایندر فایل کاتالوگ کانال‌ها را خودش می‌خواند، و شما فایل یا نشانی صفحهٔ کاتالوگ را این‌جا می‌دهید. هر ردیف کاتالوگ خانه‌های خالی ردیف‌های همان برند در جداول برندهای آینده، و خانه‌های حدسی ردیف‌های تازهٔ موتور را پر می‌کند؛ فقط وقتی همهٔ ردیف‌های جور کاتالوگ یک مقدار بگویند. خانه‌ای که پر است عوض نمی‌شود.</div>
+      <div class="ft-tabs" id="ct-tabs"></div>
+      <div class="ct-form">
+        <label>برند<input id="ct-brand" list="ct-brands" placeholder="نام برند همان‌طور که در جدول است"></label>
+        <datalist id="ct-brands"></datalist>
+        <label>فایل کاتالوگ (عکس یا پی‌دی‌اف)<input id="ct-file" type="file" accept="image/*,application/pdf"></label>
+        <label>یا نشانی صفحه یا فایل کاتالوگ<input id="ct-url" type="url" dir="ltr" placeholder="https://"></label>
+        <button class="btn btn-main" type="button" id="ct-go" onclick="ctImport()">خواندن و ذخیره</button>
+      </div>
+      <div id="ct-body"><div class="empty">در حال بارگذاری...</div></div>
+      <div class="pt-bar">
+        <button class="btn btn-ghost" type="button" onclick="ctLoad()">بازخوانی</button>
       </div>
     </div>
   </section>
@@ -6848,6 +6888,96 @@
       if (ok) { nrApprove(ok.getAttribute('data-nr-ok'), ok); return; }
       var no = t.closest('[data-nr-no]');
       if (no) nrReject(no.getAttribute('data-nr-no'), no);
+    });
+
+    // ===== کاتالوگ‌ها (سرور: Catalogs.js؛ 1405/09/20) =====
+    var ctState = { data: null, cat: 'motors', busy: false };
+    function openCatalogs() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-ct');
+      ctLoad();
+    }
+    function ctLoad() {
+      var body = document.getElementById('ct-body');
+      if (!ctState.data) body.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+      return runGas('getCatalogs').then(function (d) {
+        if (!d || d.ok === false) throw new Error((d && d.error) || 'پاسخ نامعتبر');
+        ctState.data = d;
+        var n = 0;
+        d.cats.forEach(function (c) { n += c.rows.length; });
+        var el = document.getElementById('count-ct');
+        if (el) el.textContent = n ? puFa(n) + ' ردیف کاتالوگ' : 'هنوز کاتالوگی نیامده است';
+        ctRender();
+      }).catch(function (e) { body.innerHTML = '<div class="empty">' + nrEsc(e.message || e) + '</div>'; });
+    }
+    function ctCat() { var d = ctState.data; return d ? d.cats.filter(function (c) { return c.cat === ctState.cat; })[0] : null; }
+    function ctRender() {
+      var d = ctState.data;
+      if (!d) return;
+      document.getElementById('ct-tabs').innerHTML = d.cats.map(function (c) {
+        return '<button type="button" class="ft-tab' + (c.cat === ctState.cat ? ' on' : '') + '" data-ct-tab="' + c.cat + '">' + nrEsc(c.label) + (c.rows.length ? ' (' + puFa(c.rows.length) + ')' : '') + '</button>';
+      }).join('');
+      var c = ctCat();
+      document.getElementById('ct-brands').innerHTML = c.brands.map(function (b) { return '<option value="' + nrEsc(b) + '">'; }).join('');
+      var brands = {}, order = [];
+      c.rows.forEach(function (r) { if (!brands[r.brand]) { brands[r.brand] = []; order.push(r.brand); } brands[r.brand].push(r); });
+      var html = order.length ? '' : '<div class="empty">هنوز کاتالوگی برای ' + nrEsc(c.label) + ' نیامده است.</div>';
+      order.forEach(function (b) {
+        html += '<div class="ft-brand"><div class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-tag">' + puFa(brands[b].length) + ' ردیف</span></div>';
+        brands[b].forEach(function (r) {
+          var vals = c.cols.map(function (name, i) { return i && String(r.cols[i]) !== '' ? '<span>' + nrEsc(name) + ': ' + nrEsc(r.cols[i]) + '</span>' : ''; }).join('');
+          html += '<div class="ct-row" data-ct-id="' + nrEsc(r.id) + '"><div class="ct-vals">' + (r.model ? '<b>' + nrEsc(r.model) + '</b> ' : '') + vals +
+            (r.spec ? '<div class="nr-meta">' + nrEsc(r.spec) + '</div>' : '') +
+            '<div class="nr-meta">' + nrEsc(r.source || '') + (r.date ? ' · ' + nrEsc(r.date) : '') + (r.doc ? ' · <a href="' + nrEsc(r.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + '</div></div>' +
+            '<button class="btn btn-ghost" type="button" data-ct-del>حذف</button></div>';
+        });
+        html += '</div>';
+      });
+      document.getElementById('ct-body').innerHTML = html;
+    }
+    function ctReadFile(f) {
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () { resolve(String(r.result || '').replace(/^data:[^,]*,/, '')); };
+        r.onerror = function () { reject(new Error('فایل خوانده نشد')); };
+        r.readAsDataURL(f);
+      });
+    }
+    function ctImport() {
+      if (ctState.busy) return;
+      var brand = document.getElementById('ct-brand').value.trim();
+      var fileEl = document.getElementById('ct-file'), url = document.getElementById('ct-url').value.trim();
+      var f = fileEl.files && fileEl.files[0];
+      if (!brand) { toast('برند را بنویسید'); return; }
+      if (!f && !url) { toast('فایل یا نشانی کاتالوگ را بدهید'); return; }
+      if (f && f.size > 15 * 1024 * 1024) { toast('فایل بزرگ‌تر از ۱۵ مگابایت است'); return; }
+      var btn = document.getElementById('ct-go');
+      ctState.busy = true; btn.disabled = true; btn.textContent = 'در حال خواندن کاتالوگ...';
+      var done = function () { ctState.busy = false; btn.disabled = false; btn.textContent = 'خواندن و ذخیره'; };
+      (f ? ctReadFile(f).then(function (b64) { return runGas('importCatalog', { cat: ctState.cat, brand: brand, b64: b64, mime: f.type || 'application/pdf', name: f.name }); })
+         : runGas('importCatalog', { cat: ctState.cat, brand: brand, url: url })).then(function (r) {
+        done();
+        if (!r || !r.ok) throw new Error((r && r.error) || 'خوانده نشد');
+        toast(puFa(r.rows) + ' ردیف از کاتالوگ خوانده شد (' + puFa(r.added) + ' تازه، ' + puFa(r.updated) + ' تکراری)' + (r.filled ? '؛ ' + puFa(r.filled) + ' ردیف جدول آینده پر شد' : ''));
+        fileEl.value = ''; document.getElementById('ct-url').value = '';
+        ctLoad();
+      }).catch(function (e) { done(); toast(e.message || String(e)); });
+    }
+    function ctDelete(btn) {
+      var row = btn.closest('.ct-row');
+      if (!row || ctState.busy || !confirm('این ردیف از کاتالوگ حذف شود؟')) return;
+      btn.disabled = true;
+      runGas('deleteCatalogRow', ctState.cat, row.getAttribute('data-ct-id')).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
+        ctLoad();
+      }).catch(function (e) { btn.disabled = false; toast(e.message || String(e)); });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest || !t.closest('#screen-ct')) return;
+      var tab = t.closest('[data-ct-tab]');
+      if (tab) { ctState.cat = tab.getAttribute('data-ct-tab'); ctRender(); return; }
+      if (t.closest('[data-ct-del]')) ctDelete(t.closest('[data-ct-del]'));
     });
 
     // ===== جداول برندهای آینده (سرور: FutureTables.js؛ 1405/09/19) =====
