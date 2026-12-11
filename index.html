@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261211133009">
+  <meta name="x-build" content="20261211133704">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211133009" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211133704" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -865,6 +865,17 @@
     .fd-chip b { color: #64748b; font-weight: 700; margin-inline-start: 3px; }
     .fd-chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
     .fd-chip.on b { color: #cbd5e1; }
+    /* فیلتر ستون‌های جدول یافته‌ها (درخواست مدیر 1405/09/20): زدن سرستون فهرست مقدارها را باز می‌کند */
+    .fd-tbl th.fd-th-f { cursor: pointer; user-select: none; }
+    .fd-tbl th.fd-th-f::after { content: ' ▾'; font-size: 9px; }
+    .fd-tbl th.fd-th-f.on { color: #fff; background: var(--navy); }
+    .fd-fmenu { position: fixed; z-index: 500; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(15, 23, 42, .22); padding: 6px; max-height: 60vh; overflow-y: auto; min-width: 150px; max-width: 80vw; direction: rtl; font-family: inherit; }
+    .fd-fmenu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; border: 0; background: none; padding: 8px 10px; border-radius: 8px; font: inherit; font-size: 13px; color: #334155; cursor: pointer; text-align: right; }
+    .fd-fmenu button:hover { background: #f1f5f9; }
+    .fd-fmenu button.on { background: var(--navy); color: #fff; }
+    .fd-fmenu button b { font-weight: 700; color: #94a3b8; }
+    .fd-fmenu button.on b { color: #cbd5e1; }
+    .fd-fclear { border: 1px dashed #b91c1c; color: #b91c1c; background: #fff; border-radius: 14px; padding: 4px 11px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .fd-day { font-size: 11px; font-weight: 800; color: #64748b; background: #f1f5f9; border-radius: 8px; padding: 3px 10px; margin: 10px 0 2px; display: inline-block; }
     .fd-day + .fd-find { border-top: 0; }
     .fd-find-main { min-width: 0; }
@@ -4486,7 +4497,7 @@
         html += '<div class="pkw-card stale"><div class="pkw-name" dir="auto">' + escapeHtml(s.display || s.name) + '</div>' +
           '<div class="pkw-sub">بیشترین تفاوت ' + pkwPctHtml(s.maxPct) + ' · ' + puFa(s.over) + ' از ' + puFa(s.rows) + ' ردیف ۲٪ یا بیشتر</div>' +
           '<div class="pkw-sub">نسبت به ورژن ' + puFa(s.version) + (s.issueDate ? ' (' + puFa(s.issueDate) + ')' : '') + '</div>' +
-          '<button class="pkw-btn" type="button" onclick="pkwOpenDiff(' + escapeHtml(JSON.stringify(s.name)) + ')">جدول تفاوت و صدور</button></div>';
+          '<button class="pkw-btn" type="button" onclick="pkwOpenDiff(' + escapeHtml(JSON.stringify(s.name)) + ')">جدول تفاوت قیمت</button></div>';
       });
       var ok = d.okList || [];
       if (ok.length) {
@@ -4505,7 +4516,8 @@
       });
       body.innerHTML = html || '<div class="empty">پکیجی پیدا نشد</div>';
     }
-    // همان «جدول تفاوت قیمت» صفحهٔ پکیج؛ «تأیید و صدور» همان‌جا ورژن تازه را صادر می‌کند.
+    // همان «جدول تفاوت قیمت» صفحهٔ پکیج؛ به‌جای «تأیید و صدور»، دکمهٔ «فرم محاسبه پکیج» همان پکیج را در بخش پکیج‌ها
+    // باز می‌کند تا مدیر فرم را ببیند و صدور را از همان‌جا بزند (درخواست مدیر 1405/09/20).
     function pkwOpenDiff(name) {
       if (state.packageIssuing) return toast('صبر کنید تا صدور پکیج جاری تمام شود', true);
       var ready = [];
@@ -4513,9 +4525,9 @@
       if (!state.profitTables || !state.profitTables[name]) ready.push(fetchPackageCatalog());
       toast(ready.length ? 'در حال آماده‌سازی جدول تفاوت...' : 'جدول تفاوت');
       Promise.all(ready).then(function () {
-        return openPriceDiff(name);
+        return openPriceDiff(name, { yesLabel: 'فرم محاسبه پکیج' });
       }).then(function (ok) {
-        if (ok) issuePackageFromApp(name);
+        if (ok) openPackagePreview(name);
       }).catch(function (err) { toast((err && err.message) || 'جدول تفاوت باز نشد', true); });
     }
 
@@ -5320,6 +5332,70 @@
     }
     function fdToggleRow(id) { fdState.open = fdState.open || {}; fdState.open[id] = !fdState.open[id]; fdRenderFinds(); }
     function fdSetPlat(p) { fdState.plat = p; try { localStorage.setItem('pfPlat', p); } catch (e) {} fdRenderFinds(); }
+    // فیلتر ستون‌ها (درخواست مدیر 1405/09/20): هر ستون جدول یافته‌ها با زدن سرستون یک مقدار را نگه می‌دارد؛ فیلترها با هم و با پیام‌رسان جمع می‌شوند.
+    var FD_COLS_ = {
+      date: { label: 'زمان', get: function (f) { return String(f.dlAt || f.time || '').split(' ')[0] || ''; }, show: function (v) { return puFa(v); } },
+      ch: { label: 'کانال', get: function (f) { return String(f.channel || '').trim(); } },
+      kind: { label: 'فایل', get: function (f) { return String(f.kind || '').trim(); } },
+      brand: { label: 'برند', get: function (f) { return String(f.brand || '').trim(); } },
+      st: { label: 'وضعیت', get: function (f) { return String(f.status || '').trim(); } },
+      num: { label: 'ثبت', get: function (f) {
+        if (f.rows === '' || f.rows == null) return 'بدون ردیف';
+        var m = Number(f.matched) || 0, r = Number(f.rows) || 0;
+        return !m ? 'هیچ ردیفی تطبیق نشد' : (m >= r ? 'همهٔ ردیف‌ها' : 'بخشی از ردیف‌ها');
+      } }
+    };
+    function fdColFilters() {
+      if (!fdState.colF) { try { fdState.colF = JSON.parse(localStorage.getItem('pfColF') || '{}') || {}; } catch (e) { fdState.colF = {}; } }
+      return fdState.colF;
+    }
+    function fdSaveColF() { try { localStorage.setItem('pfColF', JSON.stringify(fdState.colF || {})); } catch (e) {} }
+    // except: ستونی که فهرستش باز است، تا شمارش مقدارهای خودش با فیلتر خودش صفر نشود
+    function fdApplyColF(list, except) {
+      var cf = fdColFilters();
+      return list.filter(function (f) {
+        for (var k in cf) {
+          if (k === except || !FD_COLS_[k] || cf[k] == null) continue;
+          if (FD_COLS_[k].get(f) !== cf[k]) return false;
+        }
+        return true;
+      });
+    }
+    function fdCloseColMenu() { var m = document.getElementById('fd-fmenu'); if (m) m.remove(); document.removeEventListener('click', fdCloseColMenu, true); }
+    function fdColMenu(k, th) {
+      var open = document.getElementById('fd-fmenu');
+      if (open && open.getAttribute('data-k') === k) return fdCloseColMenu();
+      fdCloseColMenu();
+      var col = FD_COLS_[k]; if (!col) return;
+      var all = (fdState.board && fdState.board.finds) || [];
+      var base = fdApplyColF(fdState.plat ? all.filter(function (f) { return f.platform === fdState.plat; }) : all, k);
+      var counts = {}, order = [];
+      base.forEach(function (f) { var v = col.get(f); if (!(v in counts)) { counts[v] = 0; order.push(v); } counts[v]++; });
+      if (k !== 'date') order.sort(function (a, b) { return (counts[b] - counts[a]) || (a < b ? -1 : a > b ? 1 : 0); });
+      var cur = fdColFilters()[k];
+      var menu = document.createElement('div');
+      menu.id = 'fd-fmenu'; menu.className = 'fd-fmenu'; menu.setAttribute('data-k', k);
+      var btn = function (v, text, n) {
+        return '<button type="button" class="' + ((v === null ? cur == null : cur === v) ? 'on' : '') + '" data-v="' + escapeHtml(JSON.stringify(v)) + '"><span dir="auto">' + escapeHtml(text) + '</span><b>' + puFa(n) + '</b></button>';
+      };
+      menu.innerHTML = btn(null, 'همه (' + col.label + ')', base.length) + order.map(function (v) { return btn(v, col.show ? col.show(v) : (v || '—'), counts[v]); }).join('');
+      menu.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        e.stopPropagation();
+        fdSetColF(k, JSON.parse(b.getAttribute('data-v')));
+      });
+      document.body.appendChild(menu);
+      var r = th.getBoundingClientRect(), w = menu.offsetWidth, vw = document.documentElement.clientWidth;
+      menu.style.top = Math.min(r.bottom + 4, window.innerHeight - menu.offsetHeight - 8) + 'px';
+      menu.style.left = Math.max(8, Math.min(r.left, vw - w - 8)) + 'px';
+      setTimeout(function () { document.addEventListener('click', fdCloseColMenu, true); }, 0);
+    }
+    function fdSetColF(k, v) {
+      var cf = fdColFilters();
+      if (v == null) delete cf[k]; else cf[k] = v;
+      fdSaveColF(); fdCloseColMenu(); fdRenderFinds();
+    }
+    function fdClearColF() { fdState.colF = {}; fdSaveColF(); fdCloseColMenu(); fdRenderFinds(); }
     // صفحهٔ جدای «یافته‌های اخیر» (1405/09/17): همان جدول در تمام صفحه با دکمهٔ «بیشتر»؛ پاسخ‌های بدون findsLimit
     // (ذخیرهٔ کانال یا تنظیمات) فهرست بلندتری را که با «بیشتر» آمده کوتاه نمی‌کنند: قلم‌های قدیمی‌تر نگه داشته می‌شوند.
     function fdSetBoard(b) {
@@ -5438,7 +5514,15 @@
         return '<button type="button" class="fd-chip' + (fdState.plat === p ? ' on' : '') + '" onclick="fdSetPlat(' + escapeHtml(JSON.stringify(p)) + ')">' +
           escapeHtml(p || 'همه') + ' <b>' + puFa(n) + '</b></button>';
       }).join('') : '';
-      var finds = fdState.plat ? all.filter(function (f) { return f.platform === fdState.plat; }) : all;
+      var byPlat = fdState.plat ? all.filter(function (f) { return f.platform === fdState.plat; }) : all;
+      var finds = fdApplyColF(byPlat);
+      var cf = fdColFilters(), nF = Object.keys(cf).filter(function (k) { return FD_COLS_[k] && cf[k] != null; }).length;
+      if (nF) chipsHtml += '<button type="button" class="fd-fclear" onclick="fdClearColF()">✕ پاک کردن فیلتر ستون‌ها (' + puFa(nF) + ')</button>';
+      var th = function (k, text, cls) {
+        var on = cf[k] != null;
+        return '<th class="fd-th-f' + (cls ? ' ' + cls : '') + (on ? ' on' : '') + '" onclick="event.stopPropagation(); fdColMenu(\'' + k + '\', this)"' +
+          (on ? ' title="' + escapeHtml(cf[k]) + '"' : '') + '>' + text + '</th>';
+      };
       // جدول مینیمال: هر فایل یک ردیف؛ توضیح و لینک‌ها با زدن روی ردیف (1405/09/12)
       fdState.open = fdState.open || {};
       var rowsHtml = finds.map(function (f, idx) {
@@ -5475,7 +5559,9 @@
           (open ? '<tr class="fd-tr-detail"><td colspan="7"><div class="fd-det-box">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? fdNoteHtml(f.note) : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</div></td></tr>' : '');
       }).join('');
-      var html = rowsHtml ? '<div class="fd-tbl-wrap"><table class="fd-tbl"><thead><tr><th>زمان</th><th>کانال</th><th class="fd-h-file">فایل</th><th class="fd-h-brand">برند</th><th>وضعیت</th><th class="fd-h-num">ثبت</th><th class="fd-h-num">دوباره</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' : '';
+      var head = '<thead><tr>' + th('date', 'زمان') + th('ch', 'کانال') + th('kind', 'فایل', 'fd-h-file') + th('brand', 'برند', 'fd-h-brand') + th('st', 'وضعیت') + th('num', 'ثبت', 'fd-h-num') + '<th class="fd-h-num">دوباره</th></tr></thead>';
+      // با فیلتر فعال و بی‌نتیجه هم سرستون می‌ماند تا فیلتر از همان‌جا عوض شود
+      var html = (rowsHtml || (nF && byPlat.length)) ? '<div class="fd-tbl-wrap"><table class="fd-tbl">' + head + '<tbody>' + (rowsHtml || '<tr><td colspan="7" style="text-align:center">با این فیلترها یافته‌ای نیست.</td></tr>') + '</tbody></table></div>' : '';
       var empty = '<div class="empty">' + (fdState.plat ? 'فایلی از ' + escapeHtml(fdState.plat) + ' نیست.' : 'هنوز لیستی پیدا نشده است.') + '</div>';
       // هر دو جا (کارت صفحهٔ پرایس فایندر و صفحهٔ جدا) یک جدول و یک فیلتر دارند
       document.getElementById('fd-plats').innerHTML = chipsHtml;
@@ -5485,7 +5571,7 @@
       var more = document.getElementById('fd-more');
       more.hidden = !(fdState.board && b.findsMore);
       var meta = document.getElementById('fd-finds-meta');
-      if (meta && fdState.board) meta.textContent = puFa(all.length) + ' یافته · جدیدترین بالا' + (b.fresh ? ' · ' + puFa(b.fresh) + ' تازه' : '');
+      if (meta && fdState.board) meta.textContent = (nF ? puFa(finds.length) + ' از ' : '') + puFa(all.length) + ' یافته · جدیدترین بالا' + (b.fresh ? ' · ' + puFa(b.fresh) + ' تازه' : '');
     }
     function fdRbRender(rb) {
       var el = document.getElementById('fd-rb-status');
@@ -7318,7 +7404,8 @@
       return { caps: caps, stops: stops, rows: out };
     }
 
-    function openPriceDiff(packageName) {
+    function openPriceDiff(packageName, opts) {
+      opts = opts || {};
       return new Promise(function (resolve) {
         var modal = document.getElementById('pdiff-modal');
         var fresh = computePackageNewPrices(packageName);
@@ -7330,6 +7417,7 @@
         modal.style.display = 'flex';
         var noBtn = document.getElementById('pdiff-no');
         var yesBtn = document.getElementById('pdiff-yes');
+        yesBtn.textContent = opts.yesLabel || 'تأیید و صدور';
         function close(ok) {
           modal.style.display = 'none';
           noBtn.onclick = null;
