@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261211144904">
+  <meta name="x-build" content="20261211150048">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211144904" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211150048" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1298,7 +1298,7 @@
         </button>
         <button class="home-btn home-nr" type="button" onclick="openNewRows()">
           ردیف‌های تازه
-          <span class="count" id="count-nr">ردیف پیشنهادی پرایس فایندر؛ با تأیید شما به جدول اضافه می‌شود</span>
+          <span class="count" id="count-nr">ردیف پیشنهادی موتور، تابلو، درب، ریل و تراول کابل؛ با تأیید شما به جدول اضافه می‌شود</span>
         </button>
         <button class="home-btn home-ft" type="button" onclick="openFutureTables()">
           جداول برندهای آینده
@@ -1631,7 +1631,7 @@
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">پرایس فایندر و آپلودر این ردیف‌ها را آماده کرده‌اند و هنوز در شیت نیستند. خانه‌های زرد حدسی‌اند (از نزدیک‌ترین ردیف همان برند)؛ پیش از تأیید بررسی و در صورت نیاز اصلاح کنید. «تأیید و ثبت» ردیف را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه و قیمتش را ثبت می‌کند. ردیف ممنوعه (کلید تکراری یا ردیفی که قبلاً از جدول حذف شده) هرگز پیشنهاد نمی‌شود.</div>
+      <div class="hpm-hint">پرایس فایندر و آپلودر این ردیف‌ها را آماده کرده‌اند و هنوز در شیت نیستند. خانه‌های زرد حدسی‌اند (از نزدیک‌ترین ردیف همان برند)؛ پیش از تأیید بررسی و در صورت نیاز اصلاح کنید. «تأیید و ثبت» ردیف را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه و قیمتش را ثبت می‌کند. ردیف ممنوعه (کلید تکراری یا ردیفی که قبلاً از جدول حذف شده) هرگز پیشنهاد نمی‌شود. درب (اندازه یا بازشوی تازهٔ برند موجود، کنار ردیف‌های همان نوع)، ریل (سازندهٔ تازه) و تراول کابل (کشور یا «تمام مس» تازهٔ سازندهٔ موجود) خانهٔ حدسی ندارند.</div>
       <div id="nr-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="nrLoad()">بازخوانی</button>
@@ -6804,6 +6804,14 @@
     }
     function nrFields(p) {
       var d = nrState.data || {};
+      var mx = d.catCols && d.catCols[p.cat]; // درب، ریل، تراول کابل (مرحلهٔ چهارم): همهٔ ستون‌ها کلیدی‌اند، برند ثابت
+      if (mx) {
+        var h = '';
+        mx.forEach(function (name, i) {
+          h += '<label>' + nrEsc(name) + ' 🔑<input data-nr-col="' + i + '" value="' + nrEsc(p.cols[i]) + '"' + (i === 0 ? ' readonly' : '') + '></label>';
+        });
+        return h + '<label>قیمت (تومان)<input data-nr-price value="' + nrEsc(p.price) + '" inputmode="numeric"></label>';
+      }
       var motor = p.cat === 'موتور';
       var names = motor ? d.motorCols : d.panelCols;
       var keyCols = motor ? [0, 1, 3, 4, 5, 8, 9, 15] : [1, 2, 3, 4];
@@ -6864,7 +6872,8 @@
       runGas('approveNewRowProposal', id, { cols: cols, price: price }).then(function (r) {
         nrState.busy = false;
         if (!r || !r.ok) throw new Error((r && r.error) || 'ثبت نشد');
-        toast('ردیف ' + puFa(r.row) + ' به جدول اضافه شد' + (r.priceOk ? ' و قیمت ثبت شد' : '؛ قیمت ثبت نشد: ' + (r.priceError || '')));
+        toast('ردیف ' + puFa(r.row) + ' به جدول اضافه شد' + (r.priceOk ? ' و قیمت ثبت شد' : '؛ قیمت ثبت نشد: ' + (r.priceError || '')) +
+          (r.formAdded && r.formAdded.length ? '؛ به فهرست فرم فروش اضافه شد: ' + r.formAdded.join('، ') : ''));
         nrLoad();
       }).catch(function (e) {
         nrState.busy = false;
