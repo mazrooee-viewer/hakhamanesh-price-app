@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261211134646">
+  <meta name="x-build" content="20261211135021">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211134646" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211135021" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -870,13 +870,13 @@
     .fd-tbl th.fd-th-f::after { content: '▾'; font-size: 8px; margin-inline-start: 2px; }
     /* سرستون با علامت فیلتر یک سطر بماند (1405/09/20) */
     .fd-tbl thead th.fd-th-f { white-space: nowrap; }
-    .fd-tbl th.fd-th-f.on { color: #fff; background: var(--navy); }
+    .fd-tbl th.fd-th-f.on { color: var(--btn-fg); background: var(--btn-bg); } /* بدون مشکی/سرمه‌ای برای کادرها؛ همان رنگ دکمه‌های تم روشن (درخواست مدیر 1405/09/20) */
     .fd-fmenu { position: fixed; z-index: 500; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(15, 23, 42, .22); padding: 6px; max-height: 60vh; overflow-y: auto; min-width: 150px; max-width: 80vw; direction: rtl; font-family: inherit; }
     .fd-fmenu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; border: 0; background: none; padding: 8px 10px; border-radius: 8px; font: inherit; font-size: 13px; color: #334155; cursor: pointer; text-align: right; }
     .fd-fmenu button:hover { background: #f1f5f9; }
-    .fd-fmenu button.on { background: var(--navy); color: #fff; }
+    .fd-fmenu button.on { background: var(--btn-bg); color: var(--btn-fg); box-shadow: inset 0 0 0 1px var(--btn-line); font-weight: 700; }
     .fd-fmenu button b { font-weight: 700; color: #94a3b8; }
-    .fd-fmenu button.on b { color: #cbd5e1; }
+    .fd-fmenu button.on b { color: #475569; }
     .fd-fclear { border: 1px dashed #b91c1c; color: #b91c1c; background: #fff; border-radius: 14px; padding: 4px 11px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .fd-day { font-size: 11px; font-weight: 800; color: #64748b; background: #f1f5f9; border-radius: 8px; padding: 3px 10px; margin: 10px 0 2px; display: inline-block; }
     .fd-day + .fd-find { border-top: 0; }
