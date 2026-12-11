@@ -1,5 +1,5 @@
-/* Service Worker — PWA لیست قیمت — build 20261211132239 */
-var CACHE = "price-pwa-20261211132239";
+/* Service Worker — PWA لیست قیمت — build 20261211132544 */
+var CACHE = "price-pwa-20261211132544";
 var SHARE_CACHE = "price-share";
 var SHARE_KEY = "./__shared-file";
 var SHELL = ["./", "./index.html", "./sales.html", "./manifest.json", "./manifest-sales.json",
