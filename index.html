@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261210191707">
+  <meta name="x-build" content="20261211113311">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261210191707" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261211113311" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -508,6 +508,17 @@
     .home-reset-hp { background: #fde8e8; color: #6b1d1d; border-color: #b91c1c; }
     .home-hp-ex { background: #fef3c7; color: #5b3a06; border-color: #b45309; }
     .home-nr { background: #ecfeff; color: #164e63; border-color: #0e7490; }
+    .home-ft { background: #f5f3ff; color: #3b0764; border-color: #7c3aed; }
+    /* جداول برندهای آینده (FutureTables.js، 1405/09/19) */
+    .ft-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+    .ft-tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 13px; cursor: pointer; }
+    .ft-tab.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .ft-brand { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .ft-brand-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .ft-brand-head b { color: var(--navy); font-size: 15px; }
+    .ft-row { border-top: 1px dashed var(--line); padding: 8px 0; }
+    .ft-row.ft-partial .nr-key { color: #b45309; }
+    .ft-row.ft-moved { opacity: .6; }
     /* ردیف‌های تازه (NewRows.js، 1405/09/19) */
     .nr-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .nr-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; font-weight: 800; color: var(--navy); }
@@ -1266,6 +1277,10 @@
           ردیف‌های تازه
           <span class="count" id="count-nr">ردیف پیشنهادی پرایس فایندر؛ با تأیید شما به جدول اضافه می‌شود</span>
         </button>
+        <button class="home-btn home-ft" type="button" onclick="openFutureTables()">
+          جداول برندهای آینده
+          <span class="count" id="count-ft">ردیف‌های لیست قیمت برندهای آینده؛ انتقال به جدول اصلی با یک دکمه</span>
+        </button>
         <button class="home-btn home-hp-ex" type="button" onclick="openHavePriceEx()">
           Have Price
           <span class="count">پیش‌فرض هر ردیف فرم و YES / NO هر گزینه</span>
@@ -1593,6 +1608,27 @@
       <div id="nr-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="nrLoad()">بازخوانی</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-ft" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
+          <h1>جداول برندهای آینده</h1>
+          <div class="meta">ردیف‌های لیست قیمت برندهایی که هنوز در جدول اصلی نیستند</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hpm-hint">پرایس فایندر و آپلودر ردیف‌های برندهای «برندهای آینده» را این‌جا نگه می‌دارند: آنچه از نام ردیف خوانده شد پر است و بقیه خالی می‌ماند تا از کاتالوگ پر شود. لیست تازهٔ همان برند قیمت را تازه می‌کند (قیمت پیشین «قبلی» می‌شود) و ردیف تازه را اضافه می‌کند. ردیف «ناقص» کلید کامل ندارد و منتقل نمی‌شود. «انتقال به جدول اصلی» ردیف‌های کامل برند را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه، قیمت‌ها را ثبت و برند را از فهرست «برندهای آینده» برمی‌دارد.</div>
+      <div class="ft-tabs" id="ft-tabs"></div>
+      <div id="ft-body"><div class="empty">در حال بارگذاری...</div></div>
+      <div class="pt-bar">
+        <button class="btn btn-ghost" type="button" onclick="ftLoad()">بازخوانی</button>
       </div>
     </div>
   </section>
@@ -6722,6 +6758,132 @@
       if (ok) { nrApprove(ok.getAttribute('data-nr-ok'), ok); return; }
       var no = t.closest('[data-nr-no]');
       if (no) nrReject(no.getAttribute('data-nr-no'), no);
+    });
+
+    // ===== جداول برندهای آینده (سرور: FutureTables.js؛ 1405/09/19) =====
+    var ftState = { data: null, cat: 'motors', busy: false, adding: '' };
+    function openFutureTables() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-ft');
+      ftLoad();
+    }
+    function ftFaNum(s) { return String(s == null ? '' : s).replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }).replace(/[,،٬\s]/g, ''); }
+    function ftLoad() {
+      var body = document.getElementById('ft-body');
+      if (!ftState.data) body.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+      return runGas('getFutureTables').then(function (d) {
+        if (!d || d.ok === false) throw new Error((d && d.error) || 'پاسخ نامعتبر');
+        ftState.data = d;
+        var n = 0;
+        d.cats.forEach(function (c) { c.rows.forEach(function (r) { if (r.status !== 'منتقل شد') n++; }); });
+        var el = document.getElementById('count-ft');
+        if (el) el.textContent = n ? puFa(n) + ' ردیف در جداول آینده' : 'ردیفی در جداول آینده نیست';
+        ftRender();
+      }).catch(function (e) { body.innerHTML = '<div class="empty">' + nrEsc(e.message || e) + '</div>'; });
+    }
+    function ftCat() { var d = ftState.data; return d ? d.cats.filter(function (c) { return c.cat === ftState.cat; })[0] : null; }
+    function ftRowHtml(c, r) {
+      var moved = r.status === 'منتقل شد';
+      var html = '<div class="ft-row' + (r.status === 'ناقص' ? ' ft-partial' : '') + (moved ? ' ft-moved' : '') + '" data-ft-id="' + nrEsc(r.id || '') + '">';
+      html += '<div class="nr-key">' + nrEsc(r.status || 'تازه') + ' · کلید: ' + nrEsc(r.key || '— (ناقص)') + '</div><div class="nr-grid">';
+      c.cols.forEach(function (name, i) {
+        if (i === 0) return; // برند در سرتیتر
+        html += '<label>' + nrEsc(name) + (c.keyCols.indexOf(i) >= 0 ? ' 🔑' : '') + '<input data-ft-col="' + i + '" value="' + nrEsc(r.cols[i]) + '"' + (moved ? ' readonly' : '') + '></label>';
+      });
+      html += '<label>قیمت (تومان)<input data-ft-price inputmode="numeric" value="' + nrEsc(r.price || '') + '"' + (moved ? ' readonly' : '') + '></label></div>';
+      html += '<div class="nr-meta">' + (r.name ? 'نام در لیست: ' + nrEsc(r.name) + '<br>' : '') + (r.prev ? 'قیمت قبلی: ' + nrEsc(Number(r.prev).toLocaleString('fa-IR')) + ' · ' : '') +
+        (r.date ? 'تاریخ: ' + nrEsc(r.date) + ' · ' : '') + (r.source ? 'منبع: ' + nrEsc(r.source) : '') +
+        (r.doc ? ' · <a href="' + nrEsc(r.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + (moved && r.moved ? ' · منتقل شد ' + nrEsc(r.moved) : '') +
+        (r.note ? '<br>' + nrEsc(r.note) : '') + '</div>';
+      if (!moved) html += '<div class="nr-actions"><button class="btn btn-main" type="button" data-ft-save>ذخیره</button>' + (r.id ? '<button class="btn btn-ghost" type="button" data-ft-del>حذف</button>' : '') + '</div>';
+      return html + '</div>';
+    }
+    function ftRender() {
+      var d = ftState.data;
+      if (!d) return;
+      document.getElementById('ft-tabs').innerHTML = d.cats.map(function (c) {
+        var n = c.rows.filter(function (r) { return r.status !== 'منتقل شد'; }).length;
+        return '<button type="button" class="ft-tab' + (c.cat === ftState.cat ? ' on' : '') + '" data-ft-tab="' + c.cat + '">' + nrEsc(c.label) + (n ? ' (' + puFa(n) + ')' : '') + '</button>';
+      }).join('');
+      var c = ftCat();
+      var brands = {}, order = [];
+      var add = function (b) { if (!brands[b]) { brands[b] = []; order.push(b); } };
+      d.future.forEach(function (f) { if (!f.cat || f.cat === c.cat) add(f.brand); });
+      c.rows.forEach(function (r) { add(r.brand); brands[r.brand].push(r); });
+      var html = '';
+      if (!order.length) html = '<div class="empty">برندی در این دسته نیست. برند آینده را در تب «برندهای آینده» شیت اضافه کنید.</div>';
+      order.forEach(function (b) {
+        var rows = brands[b];
+        var live = rows.filter(function (r) { return r.status !== 'منتقل شد'; });
+        var ready = live.filter(function (r) { return r.key && Number(r.price) > 0; }).length;
+        html += '<div class="ft-brand" data-ft-brand="' + nrEsc(b) + '"><div class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-tag">' + puFa(live.length) + ' ردیف · ' + puFa(ready) + ' آمادهٔ انتقال</span>' +
+          '<span><button class="btn btn-ghost" type="button" data-ft-new>ردیف دستی</button> ' +
+          (ready ? '<button class="btn btn-main" type="button" data-ft-move>انتقال به جدول اصلی</button>' : '') + '</span></div>';
+        if (ftState.adding === b) html += ftRowHtml(c, { id: '', cols: [b].concat(c.cols.slice(1).map(function () { return ''; })), status: '', price: '' });
+        if (!rows.length && ftState.adding !== b) html += '<div class="nr-meta">هنوز ردیفی از لیست قیمت این برند نیامده است.</div>';
+        rows.forEach(function (r) { html += ftRowHtml(c, r); });
+        html += '</div>';
+      });
+      document.getElementById('ft-body').innerHTML = html;
+    }
+    function ftSave(btn) {
+      var row = btn.closest('.ft-row'), box = btn.closest('.ft-brand');
+      var c = ftCat();
+      if (!row || !c || ftState.busy) return;
+      var id = row.getAttribute('data-ft-id');
+      var old = c.rows.filter(function (r) { return r.id === id; })[0];
+      var cols = [box.getAttribute('data-ft-brand')];
+      row.querySelectorAll('[data-ft-col]').forEach(function (inp) {
+        var i = Number(inp.getAttribute('data-ft-col')), v = inp.value.trim(), n = Number(ftFaNum(v));
+        cols[i] = v !== '' && !isNaN(n) && (!old || typeof old.cols[i] === 'number' || old.cols[i] === '') && /^[\d۰-۹.,٬/]+$/.test(v) ? n : v;
+      });
+      var price = Number(ftFaNum(row.querySelector('[data-ft-price]').value));
+      ftState.busy = true; btn.disabled = true;
+      runGas('saveFutureRow', ftState.cat, id, cols, price > 0 ? price : 0).then(function (r) {
+        ftState.busy = false;
+        if (!r || !r.ok) throw new Error((r && r.error) || 'ذخیره نشد');
+        ftState.adding = '';
+        toast(r.key ? 'ذخیره شد؛ کلید «' + r.key + '»' : 'ذخیره شد؛ هنوز ناقص است');
+        ftLoad();
+      }).catch(function (e) { ftState.busy = false; btn.disabled = false; toast(e.message || String(e)); });
+    }
+    function ftDelete(btn) {
+      var row = btn.closest('.ft-row');
+      if (!row || ftState.busy || !confirm('این ردیف از جدول آینده حذف شود؟')) return;
+      btn.disabled = true;
+      runGas('deleteFutureRow', ftState.cat, row.getAttribute('data-ft-id')).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
+        ftLoad();
+      }).catch(function (e) { btn.disabled = false; toast(e.message || String(e)); });
+    }
+    function ftMove(btn) {
+      var box = btn.closest('.ft-brand'), c = ftCat();
+      if (!box || !c || ftState.busy) return;
+      var b = box.getAttribute('data-ft-brand');
+      var live = c.rows.filter(function (r) { return r.brand === b && r.status !== 'منتقل شد'; });
+      var ready = live.filter(function (r) { return r.key && Number(r.price) > 0; }).length;
+      if (!confirm('ردیف‌های کامل «' + b + '» (' + puFa(ready) + ' ردیف) به جدول ' + c.label + ' منتقل و قیمتشان ثبت شود؟' + (live.length > ready ? '\n' + puFa(live.length - ready) + ' ردیف ناقص یا بی‌قیمت می‌ماند.' : '') + '\n«' + b + '» از فهرست برندهای آینده برداشته می‌شود.')) return;
+      ftState.busy = true; btn.disabled = true; btn.textContent = 'در حال انتقال...';
+      runGas('transferFutureBrand', ftState.cat, b).then(function (r) {
+        ftState.busy = false;
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انتقال نشد');
+        var msg = puFa(r.moved) + ' ردیف منتقل شد (' + puFa(r.inserted) + ' ردیف تازه در جدول، ' + puFa(r.priceOnly) + ' کلید موجود)';
+        if (r.priceError) msg += '؛ قیمت ثبت نشد: ' + r.priceError;
+        if (r.skipped && r.skipped.length) msg += '؛ ' + puFa(r.skipped.length) + ' ردیف ماند: ' + r.skipped.slice(0, 3).map(function (s) { return s.why; }).join('، ');
+        if (r.note) msg += '؛ ' + r.note;
+        toast(msg);
+        ftLoad();
+      }).catch(function (e) { ftState.busy = false; btn.disabled = false; btn.textContent = 'انتقال به جدول اصلی'; toast(e.message || String(e)); });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest || !t.closest('#screen-ft')) return;
+      var tab = t.closest('[data-ft-tab]');
+      if (tab) { ftState.cat = tab.getAttribute('data-ft-tab'); ftState.adding = ''; ftRender(); return; }
+      if (t.closest('[data-ft-save]')) { ftSave(t.closest('[data-ft-save]')); return; }
+      if (t.closest('[data-ft-del]')) { ftDelete(t.closest('[data-ft-del]')); return; }
+      if (t.closest('[data-ft-move]')) { ftMove(t.closest('[data-ft-move]')); return; }
+      if (t.closest('[data-ft-new]')) { ftState.adding = t.closest('.ft-brand').getAttribute('data-ft-brand'); ftRender(); }
     });
 
     function openHavePriceEx() {
