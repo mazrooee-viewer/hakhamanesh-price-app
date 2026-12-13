@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261213111633">
+  <meta name="x-build" content="20261213112510">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213111633" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213112510" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -8832,14 +8832,16 @@
           // رنگ کپسول = بدترینِ سن قیمت و رشد دلار
           if (usd.level > (AGE_LEVEL_[cls] || 0)) cls = USD_CLS[usd.level];
           title += ' · دلار روز ثبت ' + usdRialText_(usd.from.rate) + ' · ' + (usd.to.live ? 'الان ' : 'آخرین ') + usdRialText_(usd.to.rate) + ' ریال · ' + usdPctText_(usd.pct);
-          var hidden = el.classList && el.classList.contains('age-hidden');
+          var hidden = el.classList && (el.classList.contains('age-hidden') || el.classList.contains('price-hp-off'));
           if (!hidden) {
             stats.count++;
             if (usd.level === 2) stats.bad++; else if (usd.level === 1) stats.warn++;
             if (stats.max == null || usd.pct > stats.max) stats.max = usd.pct;
           }
         }
-        el.className = 'age ' + cls + (el.classList && el.classList.contains('age-hidden') ? ' age-hidden' : '');
+        // کلاس‌های پنهان‌کننده (age-hidden و price-hp-off گزینهٔ بی‌قیمت جدول Have Price) با رنگ تازه نمی‌افتند (تیکت ۴۹۵)
+        var keepCls = ['age-hidden', 'price-hp-off'].filter(function (c) { return el.classList && el.classList.contains(c); });
+        el.className = 'age ' + cls + (keepCls.length ? ' ' + keepCls.join(' ') : '');
         el.textContent = info.text;
         if (usd) {
           var sub = document.createElement('span');
