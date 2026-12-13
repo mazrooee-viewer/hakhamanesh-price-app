@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261213141649">
+  <meta name="x-build" content="20261213211154">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213141649" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213211154" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -278,6 +278,20 @@
     .pdiff-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .pdiff-table th { background: #1f3a5f; color: #fff; padding: 6px 4px; font-weight: 700; line-height: 1.5; }
     .pdiff-table td { border-bottom: 1px solid var(--line); padding: 7px 4px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .lt-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; font-size: 13px; }
+    .lt-bar:empty { display: none; }
+    .lt-bar select, .lt-bar .lt-q { padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 13px; background: #fff; color: var(--navy); max-width: 100%; width: auto; min-height: 0; margin: 0; }
+    .lt-bar .lt-fs select { flex: 1 1 130px; }
+    .lt-bar .lt-sort select { flex: 0 1 auto; }
+    .lt-bar .lt-q { flex: 1 1 100%; padding: 9px 12px; border-radius: 12px; }
+    .lt-fs { display: contents; }
+    .lt-sort { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); margin: 0; font-size: 13px; }
+    .lt-dir, .lt-clear { padding: 6px 10px; width: auto; margin: 0; font-size: 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); font: inherit; cursor: pointer; }
+    .lt-dir:disabled { opacity: .45; cursor: default; }
+    .lt-clear { color: #b91c1c; }
+    th.lt-th { cursor: pointer; user-select: none; }
+    th.lt-th .lt-arrow { margin-inline-start: 3px; font-size: 10px; opacity: .55; }
+    th.lt-th.on .lt-arrow { opacity: 1; color: #fde68a; }
     .pdiff-date { display: block; font-size: 10.5px; font-weight: 400; opacity: .85; }
     .pdiff-unit { font-size: 11px; color: var(--muted); font-weight: 400; }
     .pdiff-table tr.pdiff-row { cursor: pointer; }
@@ -1551,6 +1565,7 @@
         <select id="pdiff-base" onchange="renderPriceDiffTable()"></select>
         <button class="btn btn-ghost" id="pdiff-archive" type="button" onclick="startPriceHistoryArchive()" style="padding:6px 10px;">ساخت تاریخچه از آرشیو PDF</button>
       </div>
+      <div class="lt-bar" id="lt-pdiff"></div>
       <div id="pdiff-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pdiff-note">قیمت ورژن جدید با موتور قیمت اپ و سود جدول سود همین پکیج حساب شده است. برای دیدن ریز اقلام روی ردیف هر توقف بزنید. ورژن‌های آرشیو PDF فقط قیمت نهایی دارند.</div>
       <div class="actions">
@@ -1684,6 +1699,7 @@
         <select id="sc-f-status" onchange="scRender()"></select>
         <select id="sc-f-cat" onchange="scRender()"></select>
       </div>
+      <div class="lt-bar" id="lt-sc"></div>
       <div id="sc-body"></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="scLoad()">بازخوانی</button>
@@ -1712,6 +1728,7 @@
         <label>یا نشانی صفحه یا فایل کاتالوگ<input id="ct-url" type="url" dir="ltr" placeholder="https://"></label>
         <button class="btn btn-main" type="button" id="ct-go" onclick="ctImport()">خواندن و ذخیره</button>
       </div>
+      <div class="lt-bar" id="lt-ct"></div>
       <div id="ct-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="ctLoad()">بازخوانی</button>
@@ -1733,6 +1750,7 @@
     <div class="wrap">
       <div class="hpm-hint">پرایس فایندر و آپلودر ردیف‌های برندهای «برندهای آینده» را این‌جا نگه می‌دارند: آنچه از نام ردیف خوانده شد پر است و بقیه خالی می‌ماند تا از کاتالوگ پر شود. لیست تازهٔ همان برند قیمت را تازه می‌کند (قیمت پیشین «قبلی» می‌شود) و ردیف تازه را اضافه می‌کند. ردیف «ناقص» کلید کامل ندارد و منتقل نمی‌شود. «انتقال به جدول اصلی» ردیف‌های کامل برند را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه، قیمت‌ها را ثبت و برند را از فهرست «برندهای آینده» برمی‌دارد.</div>
       <div class="ft-tabs" id="ft-tabs"></div>
+      <div class="lt-bar" id="lt-ft"></div>
       <div id="ft-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="ftLoad()">بازخوانی</button>
@@ -1776,6 +1794,7 @@
     </div>
     <div class="wrap">
       <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn btn-ghost" type="button" id="pkw-run" onclick="pkwRunNow()">بررسی الان</button></div>
+      <div class="lt-bar" id="lt-pkw"></div>
       <div id="pkw-body"><div class="empty">در حال خواندن...</div></div>
     </div>
   </section>
@@ -1805,6 +1824,7 @@
         <button class="btn btn-ghost" type="button" onclick="pfLoad(true)">محاسبهٔ دوباره</button>
       </div>
       <div class="pt-tabs" id="pf-tabs" role="tablist"></div>
+      <div class="lt-bar" id="lt-pf"></div>
       <div class="pt-info" id="pf-info"></div>
       <div id="pf-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar" id="pf-bar" hidden>
@@ -1858,6 +1878,7 @@
     <div class="wrap">
       <div class="pt-tabs" id="do-tabs" role="tablist"></div>
       <input class="pt-search" id="do-q" type="search" placeholder="جستجو در ردیف‌های این جدول…" autocomplete="off">
+      <div class="lt-bar" id="lt-do"></div>
       <div class="pt-info" id="do-info"></div>
       <div id="do-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
@@ -1881,6 +1902,7 @@
     <div class="wrap">
       <div class="pt-tabs" id="pt-tabs" role="tablist"></div>
       <input class="pt-search" id="pt-search" type="search" placeholder="جستجو: برند، مدل، ظرفیت، کلید…" autocomplete="off">
+      <div class="lt-bar" id="lt-pt"></div>
       <div class="pt-info" id="pt-info"></div>
       <div id="pt-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
@@ -4594,22 +4616,24 @@
       document.getElementById('pkw-meta').textContent = d.never ? 'هنوز بررسی نشده؛ «بررسی الان» را بزنید یا تا ساعت ۲ شب صبر کنید'
         : 'آخرین بررسی: ' + puFa(d.at || '—') + ' · هر شب ساعت ۲ · مرز تفاوت ۲٪ (بالا یا پایین)';
       var html = '';
-      var stale = d.stale || [];
-      if (!d.never && !stale.length) html += '<div class="pkw-allok">✓ همهٔ پکیج‌ها به‌روزند</div>';
+      ltBar_('pkw', d.stale || []);
+      var stale = ltApply_('pkw', d.stale || []);
+      if (!d.never && !(d.stale || []).length) html += '<div class="pkw-allok">✓ همهٔ پکیج‌ها به‌روزند</div>';
       stale.forEach(function (s) {
         html += '<div class="pkw-card stale"><div class="pkw-name" dir="auto">' + escapeHtml(s.display || s.name) + '</div>' +
           '<div class="pkw-sub">بیشترین تفاوت ' + pkwPctHtml(s.maxPct) + ' · ' + puFa(s.over) + ' از ' + puFa(s.rows) + ' ردیف ۲٪ یا بیشتر</div>' +
           '<div class="pkw-sub">نسبت به ورژن ' + puFa(s.version) + (s.issueDate ? ' (' + puFa(s.issueDate) + ')' : '') + '</div>' +
           '<button class="pkw-btn" type="button" onclick="pkwOpenDiff(' + escapeHtml(JSON.stringify(s.name)) + ')">جدول تفاوت قیمت</button></div>';
       });
-      var ok = d.okList || [];
+      if ((d.stale || []).length && !stale.length) html += '<div class="empty">پکیجی با این جستجو یا فیلتر نیست</div>';
+      var ok = (d.okList || []).filter(function (s) { return ltQ_('pkw', (s.display || '') + ' ' + (s.name || '')); });
       if (ok.length) {
         html += '<div class="pkw-h">به‌روز (' + puFa(ok.length) + ')</div>';
         ok.forEach(function (s) {
           html += '<div class="pkw-mini"><span dir="auto">' + escapeHtml(s.display || s.name) + '</span><span>' + (s.issuedNow ? 'تازه صادر شد' : pkwPctHtml(s.maxPct)) + '</span></div>';
         });
       }
-      var nv = d.noVersion || [];
+      var nv = (d.noVersion || []).filter(function (s) { return ltQ_('pkw', (s.display || '') + ' ' + (s.name || '')); });
       if (nv.length) {
         html += '<div class="pkw-h">بدون ورژن قبلی (' + puFa(nv.length) + ')</div>';
         nv.forEach(function (s) { html += '<div class="pkw-mini"><span dir="auto">' + escapeHtml(s.display || s.name) + '</span><span>هنوز صادر نشده</span></div>'; });
@@ -4755,7 +4779,7 @@
     }
     function pfActiveHtml(d) {
       var acc = (d.accuracy || []).filter(function (x) { return x.n; });
-      var rows = (d.active || []).slice().reverse();
+      var rows = (d.active || []).slice().reverse().filter(function (a) { return ltQ_('pf', [a.rawKey, a.key, a.status, a.peers].join(' ')); });
       var stCls = { 'فعال': 'pf-st-on', 'منقضی': 'pf-st-exp', 'جایگزین با قیمت واقعی': 'pf-st-real' };
       var html = '';
       if (acc.length) {
@@ -4780,6 +4804,7 @@
       var d = pfState.data;
       if (!d) return;
       var list = pfList();
+      ltBar_('pf', list);
       var cats = [];
       list.forEach(function (f) { if (cats.indexOf(f.cat) < 0) cats.push(f.cat); });
       var tabs = cats.concat([PF_TAB_ACTIVE, PF_TAB_SUSPECT, PF_TAB_COEF]);
@@ -4801,7 +4826,8 @@
       }
       if (pfState.cat === PF_TAB_SUSPECT) {
         info.textContent = 'قیمت‌هایی که با مدل‌های دیگر همان برند جور نیستند (سرعت یا ظرفیت بالاتر، ارزان‌تر). اول این‌ها را بررسی کنید؛ پیش‌بینی خطای آن‌ها را منتقل می‌کند.';
-        body.innerHTML = (d.suspects || []).length ? '<div class="pt-brand open">' + d.suspects.map(function (x) {
+        var sus = (d.suspects || []).filter(function (x) { return ltQ_('pf', [x.key, x.refKey, x.why].join(' ')); });
+        body.innerHTML = sus.length ? '<div class="pt-brand open">' + sus.map(function (x) {
           return '<div class="pf-row"><div class="pf-key"><bdi dir="ltr">' + escapeHtml(x.key) + '</bdi></div>' +
             '<div class="pf-line"><span class="pf-old">' + pfMil(x.price) + '</span>' + puAge(x.date) + '</div>' +
             '<div class="pf-warn">⚠ ' + escapeHtml(x.why) + ' از:</div>' +
@@ -4821,7 +4847,8 @@
         }).join('') + '</div>' : '<div class="empty">هنوز تجربه‌ای ثبت نشده</div>';
         return;
       }
-      var rows = list.filter(function (f) { return f.cat === pfState.cat; });
+      var rows = ltApply_('pf', list.filter(function (f) { return f.cat === pfState.cat; }));
+      var pfFlt = ltFiltered_('pf');
       var byBrand = {}, brands = [];
       rows.forEach(function (f) { if (!byBrand[f.brand]) { byBrand[f.brand] = []; brands.push(f.brand); } byBrand[f.brand].push(f); });
       info.textContent = 'برند با قیمت کهنه‌تر از ' + puFa(pfState.stale) + ' روز یا بدون قیمت، که هم‌وزن تازه‌تر دارد. روی برند بزنید تا مدل‌ها باز شود.';
@@ -4831,7 +4858,7 @@
         var med = ch.length ? ch[Math.floor(ch.length / 2)] : null;
         var warnN = fs.filter(function (f) { return f.warns.length; }).length;
         var id = pfState.cat + '|' + b;
-        var open = !!pfState.open[id];
+        var open = pfFlt || !!pfState.open[id];
         return '<div class="pt-brand' + (open ? ' open' : '') + '">' +
           '<button class="pt-bhead" type="button" data-pf-brand="' + escapeHtml(id) + '"><b>' + escapeHtml(b) + '</b><span>' + puFa(fs.length) + ' مدل' +
           (med != null ? ' · میانهٔ تغییر ' + pfPct(med) : ' · بدون قیمت قبلی') + (warnN ? ' · ⚠ ' + puFa(warnN) : '') + '<span class="pt-chev">▾</span></span></button>' +
@@ -4861,6 +4888,286 @@
       var row = t.closest('.pf-row'); if (row) row.classList.toggle('sel', t.checked);
       pfUpdateBar();
     });
+    // ===== فیلتر و مرتب‌سازی مشترک جداول قیمتی (تیکت ۴۹۹، درخواست مدیر ۱۴۰۵/۰۹/۲۲) =====
+    // هر صفحه یک LT_CFG دارد: search (متن جستجو؛ صفحه‌ای که جستجوی خودش را دارد ندارد)، filters (کشو)، sorts (کشوی مرتب‌سازی
+    // و سرستون جدول‌ها) و render. نوار در <div class="lt-bar" id="lt-<page>"> ساخته می‌شود؛ مقدار خالی/«—» در مرتب‌سازی همیشه آخر است.
+    var ltState = {};
+    var LT_CFG = {};
+    function ltSt_(page) { return ltState[page] || (ltState[page] = { q: '', sort: '', dir: 1, f: {} }); }
+    function ltFiltered_(page) {
+      var s = ltSt_(page);
+      return !!(String(s.q || '').trim() || Object.keys(s.f).some(function (k) { return s.f[k]; }));
+    }
+    function ltSorts_(page) { var c = LT_CFG[page] || {}; return (typeof c.sorts === 'function' ? c.sorts() : c.sorts) || []; }
+    // مقدار قابل مقایسه: تاریخ شمسی → عدد روز، عدد (فارسی، با جداکننده، ٪، منفی) → عدد، بقیه متن
+    function ltVal_(v) {
+      if (typeof v === 'number') return isFinite(v) ? v : null;
+      var t = String(v == null ? '' : v).trim();
+      if (!t || t === '—' || t === '-') return null;
+      if (/^[\d۰-۹]{4}\s*\/\s*[\d۰-۹]{1,2}\s*\/\s*[\d۰-۹]{1,2}/.test(t)) { var dk = jalaliSortKey(t); if (dk) return dk; }
+      var n = String(t).replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }).replace(/[,،٬\s٪%+]/g, '').replace(/^[−–]/, '-').replace('٫', '.');
+      if (/^-?\d+(\.\d+)?$/.test(n)) return Number(n);
+      return t;
+    }
+    function ltCmp_(a, b) {
+      if (typeof a === 'number' && typeof b === 'number') return a - b;
+      if (typeof a === 'number') return -1;
+      if (typeof b === 'number') return 1;
+      return String(a).localeCompare(String(b), 'fa', { numeric: true });
+    }
+    function ltPass_(page, r) {
+      var cfg = LT_CFG[page] || {}, s = ltSt_(page);
+      var q = ptNorm(s.q || '');
+      if (q && cfg.text && ptNorm(cfg.text(r)).indexOf(q) < 0) return false;
+      return (cfg.filters || []).every(function (fd) {
+        var v = s.f[fd.k];
+        if (!v) return true;
+        if (fd.get) return String(fd.get(r) == null ? '' : fd.get(r)) === v;
+        var o = (fd.opts || []).filter(function (x) { return x.v === v; })[0];
+        return o ? !!o.test(r) : true;
+      });
+    }
+    function ltApply_(page, rows) {
+      var s = ltSt_(page);
+      var out = (rows || []).filter(function (r) { return ltPass_(page, r); });
+      var def = s.sort && ltSorts_(page).filter(function (x) { return x.k === s.sort; })[0];
+      if (!def) return out;
+      return out.map(function (r, i) { return { r: r, i: i, v: ltVal_(def.get(r)) }; }).sort(function (a, b) {
+        if (a.v == null || b.v == null) return a.v == null && b.v == null ? a.i - b.i : (a.v == null ? 1 : -1);
+        return ltCmp_(a.v, b.v) * s.dir || a.i - b.i;
+      }).map(function (x) { return x.r; });
+    }
+    // سرستون کلیک‌خور برای جدول‌های واقعی (Data_Offers، تفاوت قیمت)
+    function ltTh_(page, k, label, attrs) {
+      var s = ltSt_(page);
+      var on = s.sort === k;
+      return '<th class="lt-th' + (on ? ' on' : '') + '" data-lt-th="' + escapeHtml(page + '|' + k) + '"' + (attrs || '') + ' title="مرتب‌سازی با این ستون">' + label +
+        '<span class="lt-arrow">' + (on ? (s.dir > 0 ? '▲' : '▼') : '⇅') + '</span></th>';
+    }
+    function ltBar_(page, rows) {
+      var el = document.getElementById('lt-' + page);
+      var cfg = LT_CFG[page];
+      if (!el || !cfg) return;
+      var s = ltSt_(page);
+      if (!el.getAttribute('data-lt-ready')) {
+        el.setAttribute('data-lt-ready', '1');
+        el.innerHTML = (cfg.search ? '<input type="search" class="lt-q" data-lt-q="' + page + '" placeholder="' + escapeHtml(cfg.search) + '" autocomplete="off">' : '') +
+          '<span class="lt-fs"></span>' +
+          '<label class="lt-sort">مرتب‌سازی<select data-lt-sort="' + page + '"></select></label>' +
+          '<button type="button" class="lt-dir" data-lt-dir="' + page + '"></button>' +
+          '<button type="button" class="lt-clear" data-lt-clear="' + page + '">پاک کردن فیلترها</button>';
+      }
+      var fsHtml = (cfg.filters || []).map(function (fd) {
+        var opts = fd.opts ? fd.opts.map(function (o) { return { v: o.v, label: o.label }; }) : [];
+        if (fd.get) {
+          var seen = {};
+          (rows || []).forEach(function (r) { var v = String(fd.get(r) == null ? '' : fd.get(r)); if (v && !seen[v]) { seen[v] = 1; opts.push({ v: v, label: v }); } });
+        }
+        if (s.f[fd.k] && !opts.some(function (o) { return o.v === s.f[fd.k]; })) opts.push({ v: s.f[fd.k], label: s.f[fd.k] });
+        return '<select data-lt-f="' + escapeHtml(page + '|' + fd.k) + '" aria-label="' + escapeHtml(fd.label) + '"><option value="">' + escapeHtml(fd.label) + ': همه</option>' +
+          opts.map(function (o) { return '<option value="' + escapeHtml(o.v) + '"' + (s.f[fd.k] === o.v ? ' selected' : '') + '>' + escapeHtml(o.label) + '</option>'; }).join('') + '</select>';
+      }).join('');
+      var fsEl = el.querySelector('.lt-fs');
+      if (fsEl.getAttribute('data-h') !== fsHtml) { fsEl.innerHTML = fsHtml; fsEl.setAttribute('data-h', fsHtml); }
+      var sorts = ltSorts_(page);
+      if (s.sort && !sorts.some(function (x) { return x.k === s.sort; })) s.sort = '';
+      var sel = el.querySelector('[data-lt-sort]');
+      var sHtml = '<option value="">' + escapeHtml(cfg.natural || 'ترتیب اصلی') + '</option>' + sorts.map(function (x) {
+        return '<option value="' + escapeHtml(x.k) + '"' + (s.sort === x.k ? ' selected' : '') + '>' + escapeHtml(x.label) + '</option>';
+      }).join('');
+      if (sel.getAttribute('data-h') !== sHtml) { sel.innerHTML = sHtml; sel.setAttribute('data-h', sHtml); }
+      sel.value = s.sort;
+      var dirBtn = el.querySelector('[data-lt-dir]');
+      dirBtn.textContent = s.dir > 0 ? '▲ صعودی' : '▼ نزولی';
+      dirBtn.disabled = !s.sort;
+      var q = el.querySelector('[data-lt-q]');
+      if (q && document.activeElement !== q && q.value !== s.q) q.value = s.q;
+      el.querySelector('[data-lt-clear]').hidden = !ltFiltered_(page) && !s.sort;
+    }
+    function ltRerender_(page) { var c = LT_CFG[page]; if (c && c.render) c.render(); }
+    function ltSetSort_(page, k) {
+      var s = ltSt_(page);
+      var def = ltSorts_(page).filter(function (x) { return x.k === k; })[0];
+      s.sort = k;
+      s.dir = def && def.dir ? def.dir : 1;
+      ltRerender_(page);
+    }
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      var page = t && t.getAttribute && t.getAttribute('data-lt-q');
+      if (!page) return;
+      ltSt_(page).q = t.value;
+      clearTimeout(ltState['_t' + page]);
+      ltState['_t' + page] = setTimeout(function () { ltRerender_(page); }, 150);
+    });
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var fk = t.getAttribute('data-lt-f');
+      if (fk) { var i = fk.indexOf('|'); ltSt_(fk.slice(0, i)).f[fk.slice(i + 1)] = t.value; ltRerender_(fk.slice(0, i)); return; }
+      var sp = t.getAttribute('data-lt-sort');
+      if (sp) ltSetSort_(sp, t.value);
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      var th = t.closest('[data-lt-th]');
+      if (th) {
+        var v = th.getAttribute('data-lt-th'), i = v.indexOf('|'), page = v.slice(0, i), k = v.slice(i + 1), s = ltSt_(page);
+        e.stopPropagation();
+        var d0 = (ltSorts_(page).filter(function (x) { return x.k === k; })[0] || {}).dir || 1;
+        // کلیک اول: مرتب‌سازی، دوم: برعکس، سوم: برگشت به ترتیب اصلی
+        if (s.sort !== k) ltSetSort_(page, k);
+        else { if (s.dir === d0) s.dir = -d0; else { s.sort = ''; s.dir = 1; } ltRerender_(page); }
+        return;
+      }
+      var d = t.closest('[data-lt-dir]');
+      if (d) { var sd = ltSt_(d.getAttribute('data-lt-dir')); sd.dir = -sd.dir; ltRerender_(d.getAttribute('data-lt-dir')); return; }
+      var c = t.closest('[data-lt-clear]');
+      if (c) {
+        var pg = c.getAttribute('data-lt-clear');
+        ltState[pg] = { q: '', sort: '', dir: 1, f: {} };
+        var qi = document.querySelector('[data-lt-q="' + pg + '"]');
+        if (qi) qi.value = '';
+        if (LT_CFG[pg] && LT_CFG[pg].clear) LT_CFG[pg].clear();
+        ltRerender_(pg);
+      }
+    }, true);
+    // سن قیمت به روز (مثل کپسول سن قیمت)؛ بدون تاریخ = null
+    function ltAgeDays_(shamsi) {
+      var m = String(shamsi || '').replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }).match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+      if (!m) return null;
+      var g = jalaliToGregorian_(+m[1], +m[2], +m[3]);
+      var t = puTodayIso().split('-');
+      var d = Math.round((Date.UTC(+t[0], +t[1] - 1, +t[2]) - Date.UTC(g.y, g.m - 1, g.d)) / 86400000);
+      return isFinite(d) ? Math.max(0, d) : null;
+    }
+    function ltQ_(page, text) { var q = ptNorm(ltSt_(page).q || ''); return !q || ptNorm(text).indexOf(q) >= 0; }
+    function ltPriceFilter_(k, get) {
+      return { k: k, label: 'قیمت', opts: [
+        { v: 'priced', label: 'قیمت‌دار', test: function (r) { return Number(get(r)) > 0; } },
+        { v: 'none', label: 'بدون قیمت', test: function (r) { return !(Number(get(r)) > 0); } }
+      ] };
+    }
+    // جداول قیمت (شیت All)
+    LT_CFG.pt = {
+      render: function () { ptRender(); },
+      natural: 'ترتیب جدول',
+      filters: [{ k: 'st', label: 'قیمت', opts: [
+        { v: 'priced', label: 'قیمت‌دار', test: function (r) { return Number(r.p) > 0; } },
+        { v: 'none', label: 'بدون قیمت', test: function (r) { return !(Number(r.p) > 0); } },
+        { v: 'fresh', label: 'به‌روز (تا ۷ روز)', test: function (r) { var d = ltAgeDays_(r.d); return d != null && d <= 7; } },
+        { v: 'old', label: 'کهنه (بیش از ۳۰ روز یا بی‌تاریخ)', test: function (r) { var d = ltAgeDays_(r.d); return d == null || d > 30; } },
+        { v: 'dirty', label: 'تغییر ذخیره‌نشده', test: function (r) { return ptState.edits[ptId(r)] != null; } },
+        { v: 'short', label: 'مسیر کوتاه', test: function (r) { return !!r.s; } }
+      ] }],
+      sorts: [
+        { k: 'price', label: 'قیمت', dir: -1, get: function (r) { var e = ptState.edits[ptId(r)]; var v = e != null ? puParse(e) : Number(r.p); return v > 0 ? v : null; } },
+        { k: 'date', label: 'تاریخ قیمت', dir: -1, get: function (r) { return r.d; } },
+        { k: 'name', label: 'نام', get: function (r) { return r.n || r.l || r.k; } }
+      ]
+    };
+    // جداول Data_Offers (مرتب‌سازی با هر ستون جدول باز)
+    LT_CFG['do'] = {
+      render: function () { doRender(); },
+      natural: 'ترتیب شیت',
+      filters: [{ k: 'row', label: 'ردیف', opts: [
+        { v: 'dirty', label: 'تغییر ذخیره‌نشده', test: function (r) { var t = doTable(dot.tab), e = dot.edits[t.id] || {}; return t.cols.some(function (c) { return Object.prototype.hasOwnProperty.call(e, r.r + ':' + c.c); }); } },
+        { v: 'empty', label: 'دارای خانهٔ خالی', test: function (r) { var t = doTable(dot.tab); return t.cols.some(function (c, j) { return String(doVal(t, r.r, j) == null ? '' : doVal(t, r.r, j)).trim() === ''; }); } }
+      ] }],
+      sorts: function () {
+        var t = typeof dot !== 'undefined' && dot.tab ? doTable(dot.tab) : null;
+        return t ? t.cols.map(function (c, j) { return { k: t.id + ':' + j, label: c.name || ('ستون ' + puFa(j + 1)), get: function (r) { return doVal(t, r.r, j); } }; }) : [];
+      }
+    };
+    // جدول تفاوت قیمت پکیج
+    LT_CFG.pdiff = {
+      render: function () { renderPriceDiffTable(); },
+      natural: 'ترتیب توقف',
+      filters: [{ k: 'chg', label: 'تغییر', opts: [
+        { v: 'up', label: 'افزایش', test: function (r) { return r.d > 0; } },
+        { v: 'down', label: 'کاهش', test: function (r) { return r.d < 0; } },
+        { v: 'same', label: 'بدون تغییر', test: function (r) { return r.d === 0; } },
+        { v: 'nobase', label: 'بدون قیمت قبلی', test: function (r) { return r.d == null; } }
+      ] }],
+      sorts: [
+        { k: 'stop', label: 'توقف', get: function (r) { return r.stop; } },
+        { k: 'new', label: 'ورژن جدید', dir: -1, get: function (r) { return r.newVal || null; } },
+        { k: 'old', label: 'ورژن قبلی', dir: -1, get: function (r) { return r.oldVal || null; } },
+        { k: 'pct', label: 'درصد افزایش', dir: -1, get: function (r) { return r.d == null ? null : r.d / r.oldVal; } },
+        { k: 'diff', label: 'تفاوت', dir: -1, get: function (r) { return r.d; } }
+      ]
+    };
+    // جداول برندهای آینده
+    LT_CFG.ft = {
+      render: function () { ftRender(); },
+      search: 'جستجو: برند، کلید، نام، مشخصات…',
+      text: function (r) { return [r.brand, r.key, r.name, r.status, r.source].concat(r.cols || []).join(' '); },
+      filters: [{ k: 'st', label: 'وضعیت', get: function (r) { return r.status || 'تازه'; } }, ltPriceFilter_('pr', function (r) { return r.price; })],
+      sorts: [
+        { k: 'price', label: 'قیمت', dir: -1, get: function (r) { return Number(r.price) || null; } },
+        { k: 'date', label: 'تاریخ', dir: -1, get: function (r) { return r.date; } },
+        { k: 'name', label: 'نام', get: function (r) { return r.name || r.key; } },
+        { k: 'status', label: 'وضعیت', get: function (r) { return r.status || 'تازه'; } }
+      ]
+    };
+    // کاتالوگ‌ها
+    LT_CFG.ct = {
+      render: function () { ctRender(); },
+      search: 'جستجو: برند، مدل، مشخصات…',
+      text: function (r) { return [r.brand, r.model, r.spec, r.source].concat(r.cols || []).join(' '); },
+      filters: [{ k: 'brand', label: 'برند', get: function (r) { return r.brand; } }],
+      sorts: [
+        { k: 'model', label: 'مدل', get: function (r) { return r.model; } },
+        { k: 'date', label: 'تاریخ', dir: -1, get: function (r) { return r.date; } },
+        { k: 'brand', label: 'برند', get: function (r) { return r.brand; } }
+      ]
+    };
+    // قیمت سایت‌ها (کشوهای سایت، وضعیت و دسته از قبل هست)
+    LT_CFG.sc = {
+      render: function () { scRender(); },
+      search: 'جستجو: نام کالا، کلید، سایت…',
+      text: function (r) { return [r.name, r.key, r.site, r.cat, r.status].join(' '); },
+      sorts: [
+        { k: 'price', label: 'قیمت سایت', dir: -1, get: function (r) { return Number(r.price) || null; } },
+        { k: 'table', label: 'قیمت جدول', dir: -1, get: function (r) { return Number(r.table) || null; } },
+        { k: 'diff', label: 'درصد اختلاف', dir: -1, get: function (r) { return r.diff; } },
+        { k: 'date', label: 'تاریخ', dir: -1, get: function (r) { return r.date; } },
+        { k: 'name', label: 'نام کالا', get: function (r) { return r.name; } }
+      ]
+    };
+    // پیش‌بینی قیمت (مرتب‌سازی مدل‌های هر برند)
+    LT_CFG.pf = {
+      render: function () { pfRender(); },
+      search: 'جستجو: کلید، مدل، برند…',
+      text: function (f) { return [f.key, f.label, f.brand, f.rawKey, f.refKey].join(' '); },
+      filters: [{ k: 'conf', label: 'اطمینان', get: function (f) { return f.confidence; } },
+        { k: 'warn', label: 'هشدار', opts: [{ v: 'warn', label: 'دارای هشدار', test: function (f) { return (f.warns || []).length > 0; } },
+          { v: 'ok', label: 'بی‌هشدار', test: function (f) { return !(f.warns || []).length; } }] }],
+      sorts: [
+        { k: 'change', label: 'درصد تغییر', dir: -1, get: function (f) { return f.change; } },
+        { k: 'price', label: 'قیمت فعلی', dir: -1, get: function (f) { return Number(f.price) || null; } },
+        { k: 'forecast', label: 'قیمت پیش‌بینی', dir: -1, get: function (f) { return Number(f.forecast) || null; } },
+        { k: 'date', label: 'تاریخ قیمت', dir: -1, get: function (f) { return f.date; } },
+        { k: 'name', label: 'کلید', get: function (f) { return f.key; } }
+      ]
+    };
+    // ضرورت آپدیت پکیج
+    LT_CFG.pkw = {
+      render: function () { pkwRender(); },
+      search: 'جستجو: نام پکیج…',
+      text: function (s) { return (s.display || '') + ' ' + (s.name || ''); },
+      filters: [{ k: 'chg', label: 'جهت تفاوت', opts: [
+        { v: 'up', label: 'افزایش', test: function (s) { return Number(s.maxPct) > 0; } },
+        { v: 'down', label: 'کاهش', test: function (s) { return Number(s.maxPct) < 0; } }
+      ] }],
+      sorts: [
+        { k: 'pct', label: 'اندازهٔ بیشترین تفاوت', dir: -1, get: function (s) { return Math.abs(Number(s.maxPct) || 0); } },
+        { k: 'over', label: 'تعداد ردیف‌های ۲٪+', dir: -1, get: function (s) { return Number(s.over) || 0; } },
+        { k: 'date', label: 'تاریخ ورژن', get: function (s) { return s.issueDate; } },
+        { k: 'name', label: 'نام', get: function (s) { return s.display || s.name; } }
+      ]
+    };
     // ===== جداول قیمت (سرور: PriceTables.js) =====
     // داده از شیت All (همهٔ جداول قیمت). نمایش فوری از localStorage، تازه‌سازی پس‌زمینه بدون پاک‌کردن ویرایش‌های ذخیره‌نشده.
     var PT_LS_KEY = 'plPriceTables:v1';
@@ -4979,13 +5286,16 @@
         (err ? '<div class="pt-err">' + escapeHtml(err) + '</div>' : '') + (warn ? '<div class="pt-warn">' + escapeHtml(warn) + '</div>' : '') +
         '</div>';
     }
+    // ردیف‌های دیدنی یک برند: جستجو + فیلتر و مرتب‌سازی نوار مشترک (تیکت ۴۹۹)
+    function ptVisRows_(b, q) { return ltApply_('pt', b.rows.filter(function (r) { return ptMatch(r, b.brand, q); })); }
     function ptBrandBody(b, q) {
-      var rows = b.rows.filter(function (r) { return ptMatch(r, b.brand, q); });
+      var rows = ptVisRows_(b, q);
       var key = ptState.cat + '|' + b.brand;
-      var lim = q ? rows.length : (ptState.shown[key] || PT_PAGE);
+      var all = q || ltFiltered_('pt');
+      var lim = all ? rows.length : (ptState.shown[key] || PT_PAGE);
       var html = rows.slice(0, lim).map(ptRowHtml).join('');
       if (rows.length > lim) html += '<button class="btn btn-ghost pt-more" type="button" data-pt-more="' + escapeHtml(key) + '">نمایش ' + puFa(Math.min(PT_PAGE, rows.length - lim)) + ' ردیف دیگر (' + puFa(rows.length - lim) + ' مانده)</button>';
-      return '<div class="pt-rows">' + html + '</div>' + ptPctBarHtml(key, q ? rows.length : 0);
+      return '<div class="pt-rows">' + html + '</div>' + ptPctBarHtml(key, all ? rows.length : 0);
     }
     // ===== افزایش درصدی همهٔ قیمت‌های یک جدول (درخواست مدیر 1405/09/06) =====
     // قیمت‌های جدول (یا فقط ردیف‌های جستجو) به‌صورت «تغییر ذخیره‌نشده» زرد می‌شوند؛ با «ذخیره» ثبت می‌شوند. گرد به هزار تومان.
@@ -5012,7 +5322,7 @@
       if (!b) return;
       var q = ptNorm(ptState.q), n = 0;
       b.rows.forEach(function (r) {
-        if (r.f || !ptMatch(r, b.brand, q)) return;
+        if (r.f || !ptMatch(r, b.brand, q) || !ltPass_('pt', r)) return;
         var id = ptId(r);
         var cur = ptState.edits[id] != null ? puParse(ptState.edits[id]) : Number(r.p);
         if (!isFinite(cur) || cur <= 0) return;
@@ -5034,23 +5344,25 @@
       var body = document.getElementById('pt-body');
       var info = document.getElementById('pt-info');
       var q = ptNorm(ptState.q);
+      ltBar_('pt', []);
       if (!t) { body.innerHTML = '<div class="empty">جدولی در شیت All پیدا نشد</div>'; info.textContent = ''; ptSyncBar(); return; }
       var shown = 0;
+      var flt = ltFiltered_('pt');
       var html = t.brands.map(function (b) {
-        var n = q ? b.rows.filter(function (r) { return ptMatch(r, b.brand, q); }).length : b.rows.length;
+        var n = (q || flt) ? ptVisRows_(b, q).length : b.rows.length;
         if (!n) return '';
         shown += n;
         var key = ptState.cat + '|' + b.brand;
-        var open = q ? true : !!ptState.open[key];
+        var open = (q || flt) ? true : !!ptState.open[key];
         var dirty = b.rows.filter(function (r) { return ptState.edits[ptId(r)] != null; }).length;
         return '<section class="pt-brand' + (open ? ' open' : '') + '">' +
           '<button class="pt-bhead" type="button" data-pt-brand="' + escapeHtml(key) + '" aria-expanded="' + open + '"><b>' + (t.group === 'type' ? '<small>نوع آسانسور</small> ' : '') + '<bdi>' + escapeHtml(b.brand) + '</bdi></b>' +
           '<span>' + (dirty ? '<span class="pt-dot" style="background:var(--gold);color:#111;border-radius:999px;padding:0 6px">' + puFa(dirty) + ' تغییر</span>' : '') + puFa(n) + ' ردیف <span class="pt-chev">▾</span></span></button>' +
           (open ? ptBrandBody(b, q) : '') + '</section>';
       }).join('');
-      body.innerHTML = html || '<div class="empty">ردیفی با این جستجو پیدا نشد</div>';
+      body.innerHTML = html || '<div class="empty">ردیفی با این جستجو یا فیلتر پیدا نشد</div>';
       // جداکنندهٔ «،» (نقطهٔ میانی کنار رقم فارسی شبیه صفر خوانده می‌شود: «۱ ·» ≈ «۱۰»)
-      info.textContent = 'جدول ' + t.cat + '، ' + puFa(t.brands.length) + (t.group === 'type' ? ' نوع آسانسور' : ' برند') + '، ' + puFa(shown) + ' ردیف' + (q ? ' (جستجو)' : '') +
+      info.textContent = 'جدول ' + t.cat + '، ' + puFa(t.brands.length) + (t.group === 'type' ? ' نوع آسانسور' : ' برند') + '، ' + puFa(shown) + ' ردیف' + (q || flt ? ' (جستجو/فیلتر)' : '') +
         (t.wage ? '؛ مبلغ هر توقف به تومان (اپ: حداقل ۴ توقف)؛ ذخیره مستقیم در تب «خرده ریز و دستمزد».'
           : '؛ قیمت تومان؛ ذخیره به شیت مبدأ، All، مسیر کوتاه و تاریخچه می‌رود و تاریخ امروز می‌گیرد.');
       ptSyncBar();
@@ -6529,13 +6841,13 @@
     }
     function doGridHtml(t, q) {
       var shown = 0, body = '';
-      t.rows.forEach(function (r) {
+      ltApply_('do', t.rows).forEach(function (r) {
         if (q && !r.v.some(function (v) { return ptNorm(String(v)).indexOf(q) >= 0; })) return;
         body += doGridRow(t, r.r, false);
         shown++;
       });
       (dot.adds[t.id] || []).forEach(function (row, i) { body += doGridRow(t, 'n' + i, true); });
-      var head = '<tr><th>#</th>' + t.cols.map(function (c) { return '<th>' + escapeHtml(c.name) + '</th>'; }).join('') + '</tr>';
+      var head = '<tr><th>#</th>' + t.cols.map(function (c, j) { return ltTh_('do', t.id + ':' + j, escapeHtml(c.name)); }).join('') + '</tr>';
       return { shown: shown, html: '<div class="do-grid-wrap"><table class="do-grid"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' };
     }
     function doRender() {
@@ -6547,6 +6859,7 @@
       }).join('');
       var t = doTable(dot.tab);
       var q = ptNorm(dot.q || '');
+      ltBar_('do', t.rows);
       var edits = dot.edits[t.id] || {};
       var html = '';
       var shown = 0;
@@ -6554,7 +6867,7 @@
         var g = doGridHtml(t, q);
         html = g.html;
         shown = g.shown;
-      } else t.rows.forEach(function (r) {
+      } else ltApply_('do', t.rows).forEach(function (r) {
         if (q && !r.v.some(function (v) { return ptNorm(String(v)).indexOf(q) >= 0; })) return;
         var nDirty = 0;
         t.cols.forEach(function (c) { if (Object.prototype.hasOwnProperty.call(edits, r.r + ':' + c.c)) nDirty++; });
@@ -6564,7 +6877,7 @@
       if (!doIsGrid_(t)) (dot.adds[t.id] || []).forEach(function (row, i) { html += doRowHtml(t, 'n' + i, row[0], 0, true); });
       html += '<button type="button" class="btn btn-ghost do-add" data-do-addrow="1">+ افزودن ردیف تازه به «' + escapeHtml(t.title) + '»</button>';
       body.innerHTML = html;
-      info.textContent = puFa(t.cols.length) + ' ستون · ' + puFa(shown) + ' ردیف' + (q ? ' (جستجو)' : '') + ' · خانه‌های زرد ذخیره نشده‌اند · ردیف تازه زیر آخرین ردیف همین جدول در شیت نوشته می‌شود';
+      info.textContent = puFa(t.cols.length) + ' ستون · ' + puFa(shown) + ' ردیف' + (q || ltFiltered_('do') ? ' (جستجو/فیلتر)' : '') + ' · خانه‌های زرد ذخیره نشده‌اند · ردیف تازه زیر آخرین ردیف همین جدول در شیت نوشته می‌شود';
       doSyncBar();
     }
     function doSyncBar() {
@@ -7000,7 +7313,8 @@
       scFill('sc-f-status', 'همهٔ وضعیت‌ها', d.statuses);
       scFill('sc-f-cat', 'همهٔ دسته‌ها', cats);
       var fs = document.getElementById('sc-f-site').value, fst = document.getElementById('sc-f-status').value, fc = document.getElementById('sc-f-cat').value;
-      var rows = d.rows.filter(function (r) { return (!fs || r.site === fs) && (!fst || r.status === fst) && (!fc || r.cat === fc); });
+      var rows = ltApply_('sc', d.rows.filter(function (r) { return (!fs || r.site === fs) && (!fst || r.status === fst) && (!fc || r.cat === fc); }));
+      ltBar_('sc', d.rows);
       var shown = rows.slice(0, 400);
       document.getElementById('sc-body').innerHTML = (rows.length ? '<div class="nr-meta">' + puFa(rows.length) + ' کالا' + (rows.length > shown.length ? '؛ ' + puFa(shown.length) + ' نخست' : '') + '</div>' : '<div class="empty">کالایی نیست.</div>') +
         shown.map(function (r) {
@@ -7074,9 +7388,10 @@
       }).join('');
       var c = ctCat();
       document.getElementById('ct-brands').innerHTML = c.brands.map(function (b) { return '<option value="' + nrEsc(b) + '">'; }).join('');
+      ltBar_('ct', c.rows);
       var brands = {}, order = [];
-      c.rows.forEach(function (r) { if (!brands[r.brand]) { brands[r.brand] = []; order.push(r.brand); } brands[r.brand].push(r); });
-      var html = order.length ? '' : '<div class="empty">هنوز کاتالوگی برای ' + nrEsc(c.label) + ' نیامده است.</div>';
+      ltApply_('ct', c.rows).forEach(function (r) { if (!brands[r.brand]) { brands[r.brand] = []; order.push(r.brand); } brands[r.brand].push(r); });
+      var html = order.length ? '' : (c.rows.length ? '<div class="empty">ردیفی با این جستجو یا فیلتر نیست.</div>' : '<div class="empty">هنوز کاتالوگی برای ' + nrEsc(c.label) + ' نیامده است.</div>');
       order.forEach(function (b) {
         html += '<div class="ft-brand"><div class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-tag">' + puFa(brands[b].length) + ' ردیف</span></div>';
         brands[b].forEach(function (r) {
@@ -7181,22 +7496,26 @@
         return '<button type="button" class="ft-tab' + (c.cat === ftState.cat ? ' on' : '') + '" data-ft-tab="' + c.cat + '">' + nrEsc(c.label) + (n ? ' (' + puFa(n) + ')' : '') + '</button>';
       }).join('');
       var c = ftCat();
+      ltBar_('ft', c.rows);
       var brands = {}, order = [];
       var add = function (b) { if (!brands[b]) { brands[b] = []; order.push(b); } };
       d.future.forEach(function (f) { if (!f.cat || f.cat === c.cat) add(f.brand); });
       c.rows.forEach(function (r) { add(r.brand); brands[r.brand].push(r); });
       var html = '';
       if (!order.length) html = '<div class="empty">برندی در این دسته نیست. برند آینده را در تب «برندهای آینده» شیت اضافه کنید.</div>';
+      var ftFlt = ltFiltered_('ft');
       order.forEach(function (b) {
         var rows = brands[b];
+        if (ftFlt && ftState.adding !== b && !ltApply_('ft', rows).length) return;
         var live = rows.filter(function (r) { return r.status !== 'منتقل شد'; });
         var ready = live.filter(function (r) { return r.key && Number(r.price) > 0; }).length;
         html += '<div class="ft-brand" data-ft-brand="' + nrEsc(b) + '"><div class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-tag">' + puFa(live.length) + ' ردیف · ' + puFa(ready) + ' آمادهٔ انتقال</span>' +
           '<span><button class="btn btn-ghost" type="button" data-ft-new>ردیف دستی</button> ' +
           (ready ? '<button class="btn btn-main" type="button" data-ft-move>انتقال به جدول اصلی</button>' : '') + '</span></div>';
         if (ftState.adding === b) html += ftRowHtml(c, { id: '', cols: [b].concat(c.cols.slice(1).map(function () { return ''; })), status: '', price: '' });
+        var vis = ltApply_('ft', rows);
         if (!rows.length && ftState.adding !== b) html += '<div class="nr-meta">هنوز ردیفی از لیست قیمت این برند نیامده است.</div>';
-        rows.forEach(function (r) { html += ftRowHtml(c, r); });
+        vis.forEach(function (r) { html += ftRowHtml(c, r); });
         html += '</div>';
       });
       document.getElementById('ft-body').innerHTML = html;
@@ -7793,14 +8112,20 @@
       });
       var fcNames = Object.keys(fcFields);
       if (fcNames.length) html += '<div class="pf-note">⚠ قیمت ' + puFa(fcNames.length) + ' قلم این پکیج «پیش‌بینی» است (قطعی نیست): ' + fcNames.map(escapeHtml).join('، ') + '</div>';
+      ltBar_('pdiff', []);
       pd.fresh.caps.forEach(function (cap) {
-        html += '<div class="pdiff-cap">ظرفیت ' + escapeHtml(cap) + ' نفر <span class="pdiff-unit">(مبالغ به ریال)</span></div><div class="pdiff-wrap"><table class="pdiff-table"><thead><tr>' +
-          '<th>تفاوت</th><th>درصد افزایش</th><th>' + baseLabel + '</th><th>' + newLabel + '</th><th>توقف</th></tr></thead><tbody>';
-        pd.fresh.stops.forEach(function (stop) {
-          var key = cap + '|' + stop;
-          var nw = pd.fresh.rows[key];
-          var old = baseRows[key];
+        var list = pd.fresh.stops.map(function (stop) {
+          var nw = pd.fresh.rows[cap + '|' + stop];
+          var old = baseRows[cap + '|' + stop];
           var oldVal = old ? old.finalRial : 0;
+          return { stop: stop, nw: nw, oldVal: oldVal, newVal: nw.finalRial, d: oldVal && nw.finalRial ? nw.finalRial - oldVal : null };
+        });
+        list = ltApply_('pdiff', list);
+        html += '<div class="pdiff-cap">ظرفیت ' + escapeHtml(cap) + ' نفر <span class="pdiff-unit">(مبالغ به ریال)</span></div><div class="pdiff-wrap"><table class="pdiff-table"><thead><tr>' +
+          ltTh_('pdiff', 'diff', 'تفاوت') + ltTh_('pdiff', 'pct', 'درصد افزایش') + ltTh_('pdiff', 'old', baseLabel) + ltTh_('pdiff', 'new', newLabel) + ltTh_('pdiff', 'stop', 'توقف') + '</tr></thead><tbody>';
+        if (!list.length) html += '<tr><td colspan="5">ردیفی با این فیلتر نیست</td></tr>';
+        list.forEach(function (x) {
+          var stop = x.stop, key = cap + '|' + stop, nw = x.nw, oldVal = x.oldVal;
           var ch = pdiffChangeCells(oldVal, nw.finalRial);
           html += '<tr class="pdiff-row" onclick="togglePriceDiffItems(this)" data-key="' + escapeHtml(key) + '">' +
             ch.diff + ch.pct + '<td dir="ltr">' + pdiffFmt(oldVal) + '</td><td dir="ltr">' + pdiffFmt(nw.finalRial) + '</td>' +
