@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261213113826">
+  <meta name="x-build" content="20261213140042">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213113826" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213140042" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3061,6 +3061,13 @@
       return map[String(key || '').trim()] || '';
     }
     // پیش‌بینی قیمت (PriceForecast.js): کلید تأییدشده ← نشان بنفش «پیش‌بینی»؛ پیشنهاد تأییدنشده ← فقط راهنما کنار روزشمار
+    function forecastHintStale_(t0, priceDate) {
+      function norm(d) { var m = String(d || '').replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }).match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/); return m ? m[1] + ('0' + m[2]).slice(-2) + ('0' + m[3]).slice(-2) : ''; }
+      var p = norm(priceDate);
+      if (!p) return false;
+      var t = norm(t0);
+      return !t || p > t;
+    }
     function markForecast_(field, key) {
       var fc = state.engine && state.engine.forecast;
       key = String(key || '').trim();
@@ -3070,7 +3077,7 @@
       if (a) { state.priceForecast[field] = { active: true, p: a.p, real: a.real, d: a.d, s: a.s }; return; }
       var h = fc.hints && fc.hints[key];
       var cur = state.priceForecast[field];
-      if (h && !(cur && cur.active)) state.priceForecast[field] = { hint: h };
+      if (h && !(cur && cur.active)) state.priceForecast[field] = { hint: h, t0: (fc.hintT0 && fc.hintT0[key]) || '' };
     }
     // منبع آپدیت قیمت (PriceSource.js؛ engine.sources = { کلید All: { s، d } }): فقط وقتی منبع برای همین تاریخ قیمت
     // (یا تازه‌تر) ثبت شده باشد؛ قیمتی که بعداً از مسیر دیگری عوض شده منبع قدیمی را نمی‌گیرد.
@@ -8985,7 +8992,8 @@
           sub.textContent = '$' + usdPctText_(usd.pct);
           el.appendChild(sub);
         }
-        if (fcast && fcast.hint && !na) {
+        // راهنمای پیش‌بینی تأییدنشده فقط تا وقتی قیمت قلم از پایهٔ همان پیش‌بینی (T0) تازه‌تر نشده (تیکت ۴۹۸)
+        if (fcast && fcast.hint && !na && !forecastHintStale_(fcast.t0, dates[f.key])) {
           var hint = document.createElement('span');
           hint.className = 'age-hint';
           hint.textContent = 'پیش‌بینی ' + formatShortPathPrice(fcast.hint);
