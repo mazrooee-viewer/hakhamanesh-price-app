@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261213112510">
+  <meta name="x-build" content="20261213113826">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getCatalogs","importCatalog","deleteCatalogRow","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213112510" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213113826" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -521,6 +521,19 @@
     .ft-row { border-top: 1px dashed var(--line); padding: 8px 0; }
     .ft-row.ft-partial .nr-key { color: #b45309; }
     .ft-row.ft-moved { opacity: .6; }
+    /* قیمت سایت‌ها (SiteCrawler.js، 1405/09/22) */
+    .home-sc { background: #fdf4ff; color: #701a75; border-color: #a21caf; }
+    .sc-site { border-top: 1px dashed var(--line); padding: 8px 0; display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
+    .sc-site.off { opacity: .55; }
+    .sc-site .sc-info { flex: 1; line-height: 1.8; min-width: 0; }
+    .sc-site .sc-info a { direction: ltr; unicode-bidi: isolate; }
+    .sc-row { border-top: 1px dashed var(--line); padding: 6px 0; font-size: 13px; line-height: 1.8; }
+    .sc-row .sc-diff { font-weight: 700; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .sc-row .sc-diff.up { color: #b91c1c; }
+    .sc-row .sc-diff.down { color: #15803d; }
+    .sc-row.sc-odd { background: #fffbeb; }
+    .sc-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .sc-filters select { font-family: inherit; font-size: 13px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; }
     /* تب‌های کاتالوگ (Catalogs.js، 1405/09/20) */
     .home-ct { background: #f0fdfa; color: #134e4a; border-color: #0f766e; }
     .ct-form { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 14px; display: grid; gap: 8px; }
@@ -1305,6 +1318,10 @@
           جداول برندهای آینده
           <span class="count" id="count-ft">ردیف‌های لیست قیمت برندهای آینده؛ انتقال به جدول اصلی با یک دکمه</span>
         </button>
+        <button class="home-btn home-sc" type="button" onclick="openSiteCrawl()">
+          قیمت سایت‌ها
+          <span class="count" id="count-sc">قیمت فروشگاه‌های اینترنتی کنار قیمت جدول؛ هر شب خوانده می‌شود</span>
+        </button>
         <button class="home-btn home-ct" type="button" onclick="openCatalogs()">
           کاتالوگ‌ها
           <span class="count" id="count-ct">جدول فنی کاتالوگ سازنده‌ها؛ خانه‌های خالی جداول آینده را پر می‌کند</span>
@@ -1636,6 +1653,39 @@
       <div id="nr-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="nrLoad()">بازخوانی</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-sc" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
+          <h1>قیمت سایت‌ها</h1>
+          <div class="meta">قیمت فروشگاه‌های اینترنتی برای مقایسه</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hpm-hint">هر شب (ساعت یک تا هشت بامداد) سایت‌های روشن یکی‌یکی خوانده می‌شوند. قیمت سایت فقط برای مقایسه کنار قیمت جدول ثبت می‌شود و قیمت جدول را عوض نمی‌کند. ردیف تازهٔ برندهای موجود به «ردیف‌های تازه»، برند آینده به «جداول برندهای آینده» و مشخصات فنی به «کاتالوگ‌ها» می‌رود. «قیمت مشکوک» یعنی اختلاف با جدول بیش از ۶۰ درصد است (شاید واحد ریال و تومان یا تطبیق نادرست).</div>
+      <div class="ft-brand">
+        <div class="ft-brand-head"><b>سایت‌ها</b><span class="nr-tag" id="sc-sites-n"></span></div>
+        <div id="sc-sites"><div class="empty">در حال بارگذاری...</div></div>
+        <div class="ct-form" style="margin:8px 0 0">
+          <label>افزودن سایت<input id="sc-new" type="url" dir="ltr" placeholder="https://"></label>
+          <button class="btn btn-ghost" type="button" onclick="scAdd()">افزودن</button>
+        </div>
+      </div>
+      <div class="sc-filters">
+        <select id="sc-f-site" onchange="scRender()"></select>
+        <select id="sc-f-status" onchange="scRender()"></select>
+        <select id="sc-f-cat" onchange="scRender()"></select>
+      </div>
+      <div id="sc-body"></div>
+      <div class="pt-bar">
+        <button class="btn btn-ghost" type="button" onclick="scLoad()">بازخوانی</button>
       </div>
     </div>
   </section>
@@ -6899,6 +6949,92 @@
       if (ok) { nrApprove(ok.getAttribute('data-nr-ok'), ok); return; }
       var no = t.closest('[data-nr-no]');
       if (no) nrReject(no.getAttribute('data-nr-no'), no);
+    });
+
+    // ===== قیمت سایت‌ها (سرور: SiteCrawler.js؛ 1405/09/22) =====
+    var scState = { data: null, busy: '' };
+    function openSiteCrawl() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-sc');
+      scLoad();
+    }
+    function scLoad() {
+      if (!scState.data) document.getElementById('sc-sites').innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+      return runGas('getSiteCrawl', { limit: 2000 }).then(function (d) {
+        if (!d || d.ok === false) throw new Error((d && d.error) || 'پاسخ نامعتبر');
+        scState.data = d;
+        var el = document.getElementById('count-sc');
+        if (el) el.textContent = d.total ? puFa(d.total) + ' کالای سایت‌ها؛ ' + puFa(d.counts['تطبیق'] || 0) + ' با کلید جدول' : 'هنوز سایتی خوانده نشده است';
+        scRender();
+      }).catch(function (e) { document.getElementById('sc-sites').innerHTML = '<div class="empty">' + nrEsc(e.message || e) + '</div>'; });
+    }
+    function scFill(id, label, values) {
+      var el = document.getElementById(id), cur = el.value;
+      el.innerHTML = '<option value="">' + label + '</option>' + values.map(function (v) { return '<option' + (v === cur ? ' selected' : '') + '>' + nrEsc(v) + '</option>'; }).join('');
+    }
+    function scPrice(v) { var n = Number(String(v || '').replace(/[^\d.]/g, '')); return n > 0 ? puFa(Math.round(n).toLocaleString('en-US')) : '—'; }
+    function scRender() {
+      var d = scState.data;
+      if (!d) return;
+      document.getElementById('sc-sites-n').textContent = puFa(d.sites.filter(function (s) { return s.on; }).length) + ' روشن از ' + puFa(d.sites.length);
+      document.getElementById('sc-sites').innerHTML = d.sites.map(function (s) {
+        var busy = scState.busy === s.url;
+        return '<div class="sc-site' + (s.on ? '' : ' off') + '" data-sc-url="' + nrEsc(s.url) + '"><div class="sc-info"><b>' + nrEsc(s.name) + '</b> ' +
+          (s.mode ? '<span class="nr-tag">' + nrEsc(s.mode) + '</span>' : '') +
+          '<div class="nr-meta">' + (s.last ? 'آخرین خواندن کامل: ' + nrEsc(s.last) + ' · ' : '') + (s.items !== '' ? puFa(s.items) + ' کالا، ' + puFa(s.rel || 0) + ' مرتبط، ' + puFa(s.matched || 0) + ' تطبیق' + (s.nr ? '، ' + puFa(s.nr) + ' ردیف تازه' : '') : 'هنوز خوانده نشده') + '</div>' +
+          (s.status ? '<div class="nr-meta">' + nrEsc(s.status) + '</div>' : '') + '</div>' +
+          '<button class="btn btn-ghost" type="button" data-sc-on>' + (s.on ? 'خاموش' : 'روشن') + '</button>' +
+          '<button class="btn btn-main" type="button" data-sc-now' + (scState.busy ? ' disabled' : '') + '>' + (busy ? 'در حال خواندن...' : 'خواندن الان') + '</button></div>';
+      }).join('') || '<div class="empty">سایتی نیست.</div>';
+      var sites = [], cats = [];
+      d.rows.forEach(function (r) { if (sites.indexOf(r.site) < 0) sites.push(r.site); if (cats.indexOf(r.cat) < 0) cats.push(r.cat); });
+      scFill('sc-f-site', 'همهٔ سایت‌ها', sites);
+      scFill('sc-f-status', 'همهٔ وضعیت‌ها', d.statuses);
+      scFill('sc-f-cat', 'همهٔ دسته‌ها', cats);
+      var fs = document.getElementById('sc-f-site').value, fst = document.getElementById('sc-f-status').value, fc = document.getElementById('sc-f-cat').value;
+      var rows = d.rows.filter(function (r) { return (!fs || r.site === fs) && (!fst || r.status === fst) && (!fc || r.cat === fc); });
+      var shown = rows.slice(0, 400);
+      document.getElementById('sc-body').innerHTML = (rows.length ? '<div class="nr-meta">' + puFa(rows.length) + ' کالا' + (rows.length > shown.length ? '؛ ' + puFa(shown.length) + ' نخست' : '') + '</div>' : '<div class="empty">کالایی نیست.</div>') +
+        shown.map(function (r) {
+          var dn = Number(String(r.diff).replace(/[^\d.\-]/g, ''));
+          var diff = r.diff !== '' && isFinite(dn) ? '<span class="sc-diff ' + (dn > 0 ? 'up' : dn < 0 ? 'down' : '') + '">' + (dn > 0 ? '+' : '') + puFa(r.diff) + '٪</span>' : '';
+          return '<div class="sc-row' + (r.status === 'قیمت مشکوک' ? ' sc-odd' : '') + '"><b>' + nrEsc(r.name) + '</b> <span class="nr-tag">' + nrEsc(r.status) + '</span>' +
+            '<div>سایت: <b>' + scPrice(r.price) + '</b>' + (r.table ? ' · جدول: ' + scPrice(r.table) + ' ' + diff : '') + (r.prev ? ' · قبلی سایت: ' + scPrice(r.prev) : '') + (r.stock === 'خیر' ? ' · ناموجود' : '') + '</div>' +
+            '<div class="nr-meta">' + nrEsc(r.site) + ' · ' + nrEsc(r.cat) + (r.key ? ' · <span dir="auto">' + nrEsc(r.key) + '</span>' : '') + ' · ' + nrEsc(r.date) + (r.url ? ' · <a href="' + nrEsc(r.url) + '" target="_blank" rel="noopener">صفحهٔ کالا</a>' : '') + '</div></div>';
+        }).join('');
+    }
+    function scNow(url) {
+      if (scState.busy) return;
+      scState.busy = url; scRender();
+      runGas('crawlSiteNow', url).then(function (r) {
+        scState.busy = '';
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
+        toast(r.queued ? r.note : (r.site && r.site.status ? r.site.status : 'خوانده شد'));
+        scLoad();
+      }).catch(function (e) { scState.busy = ''; scRender(); toast(e.message || String(e)); });
+    }
+    function scSave(p) {
+      return runGas('saveCrawlSite', p).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
+        scLoad();
+      }).catch(function (e) { toast(e.message || String(e)); });
+    }
+    function scAdd() {
+      var el = document.getElementById('sc-new'), url = el.value.trim();
+      if (!/^https?:\/\//i.test(url)) { toast('نشانی باید با http شروع شود'); return; }
+      scSave({ url: url }).then(function () { el.value = ''; });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest || !t.closest('#screen-sc')) return;
+      var row = t.closest('[data-sc-url]');
+      if (!row) return;
+      var url = row.getAttribute('data-sc-url');
+      if (t.closest('[data-sc-now]')) { scNow(url); return; }
+      if (t.closest('[data-sc-on]')) {
+        var s = scState.data.sites.filter(function (x) { return x.url === url; })[0];
+        scSave({ url: url, on: !(s && s.on) });
+      }
     });
 
     // ===== کاتالوگ‌ها (سرور: Catalogs.js؛ 1405/09/20) =====
