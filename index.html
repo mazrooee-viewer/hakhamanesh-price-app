@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261213140042">
+  <meta name="x-build" content="20261213141649">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213140042" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213141649" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -278,6 +278,7 @@
     .pdiff-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .pdiff-table th { background: #1f3a5f; color: #fff; padding: 6px 4px; font-weight: 700; line-height: 1.5; }
     .pdiff-table td { border-bottom: 1px solid var(--line); padding: 7px 4px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pdiff-date { display: block; font-size: 10.5px; font-weight: 400; opacity: .85; }
     .pdiff-unit { font-size: 11px; color: var(--muted); font-weight: 400; }
     .pdiff-table tr.pdiff-row { cursor: pointer; }
     .pdiff-table tr.pdiff-row:hover td { background: #f1f5f9; }
@@ -7731,7 +7732,8 @@
         var sel = document.getElementById('pdiff-base');
         sel.innerHTML = state.priceDiff.versions.length
           ? state.priceDiff.versions.map(function (v, i) {
-            return '<option value="' + i + '">ورژن ' + escapeHtml(v.version) + ' — ' + escapeHtml(v.issueDate) + (i === 0 ? ' (آخرین)' : '') + '</option>';
+            var dt = pdiffDate_(v.issueDate);
+            return '<option value="' + i + '">ورژن ' + escapeHtml(v.version) + (dt ? ' — ' + escapeHtml(puFa(dt)) : '') + (i === 0 ? ' (آخرین)' : '') + '</option>';
           }).join('')
           : '<option value="-1">ورژن قبلی ثبت نشده</option>';
         renderPriceDiffTable();
@@ -7743,6 +7745,23 @@
     }
 
     function pdiffFmt(n) { return n ? fmtPrice(n) : '—'; }
+
+    // تاریخ صدور ورژن به شکل شمسی ۱۴۰۵/۰۹/۰۸؛ سلول تاریخ شیت گاهی به متن تاریخ جاوااسکریپت
+    // («Sun Sep 08 1405 00:00:00 GMT…») تبدیل می‌شود (همان pkwDate_ سرور). درخواست مدیر ۱۴۰۵/۰۹/۲۲
+    function pdiffDate_(s) {
+      var t = String(s || '').trim();
+      var mons = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+      function p2(x) { x = String(x); return x.length < 2 ? '0' + x : x; }
+      var m = /^\w{3} (\w{3}) (\d{1,2}) (\d{4})/.exec(t);
+      if (m && mons[m[1]]) return m[3] + '/' + p2(mons[m[1]]) + '/' + p2(m[2]);
+      var j = /(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/.exec(t);
+      if (j) return j[1] + '/' + p2(j[2]) + '/' + p2(j[3]);
+      return t;
+    }
+
+    function pdiffHead_(label, date) {
+      return label + (date ? '<span class="pdiff-date">' + escapeHtml(puFa(date)) + '</span>' : '');
+    }
 
     function pdiffChangeCells(oldVal, newVal) {
       if (!oldVal || !newVal) return { pct: '<td>—</td>', diff: '<td>—</td>' };
@@ -7763,8 +7782,8 @@
       var base = (pd.versions || [])[idx] || null;
       var baseRows = {};
       if (base) base.rows.forEach(function (r) { baseRows[r.cap + '|' + r.stop] = r; });
-      var newLabel = 'ورژن جدید' + (pd.nextVersion ? ' (' + escapeHtml(pd.nextVersion) + ')' : '');
-      var baseLabel = base ? ('ورژن ' + escapeHtml(base.version)) : 'ورژن قبلی';
+      var newLabel = pdiffHead_('ورژن جدید' + (pd.nextVersion ? ' (' + escapeHtml(pd.nextVersion) + ')' : ''), todayJalali());
+      var baseLabel = base ? pdiffHead_('ورژن ' + escapeHtml(base.version), pdiffDate_(base.issueDate)) : 'ورژن قبلی';
       var html = '';
       // قلم‌هایی که قیمت پیش‌بینی تأییدشده دارند (PriceForecast.js)
       var fcFields = {};
