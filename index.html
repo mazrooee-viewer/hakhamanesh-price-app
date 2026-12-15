@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261213211154">
+  <meta name="x-build" content="20261215201106">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261213211154" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261215201106" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -128,6 +128,71 @@
 })();
 </script>
   <meta charset="UTF-8">
+  <script>
+  /* پیام خطای روشن به‌جای صفحهٔ سفید (درخواست مدیر ۱۴۰۵/۰۹/۲۴): خطای اجرای کد هنگام بالا آمدن اپ ثبت می‌شود؛
+     اگر بعد از ۸ ثانیه صفحه خالی بود، کادر کامل با متن خطا و دکمهٔ «پاک کردن حافظهٔ اپ» نشان داده می‌شود؛
+     اگر صفحه آمد ولی هنگام بالا آمدن خطا رخ داد، نوار قرمز کوچک پایین صفحه. */
+  (function () {
+    var errs = [], rej = [], booting = true, box = null;
+    window.__bootErrors = errs;
+    function push(list, msg) { msg = String(msg || '').slice(0, 400); if (msg && list.indexOf(msg) < 0 && list.length < 8) list.push(msg); }
+    window.addEventListener('error', function (e) {
+      if (e && e.target && e.target !== window && (e.target.src || e.target.href)) return; // خطای بار شدن عکس/فونت
+      if (!booting) return;
+      push(errs, (e && e.message || 'خطای ناشناخته') + (e && e.lineno ? ' — خط ' + e.lineno + (e.colno ? ':' + e.colno : '') : '') + (e && e.filename ? ' — ' + String(e.filename).split('/').pop().slice(0, 40) : ''));
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      if (!booting) return;
+      var r = e && e.reason;
+      push(rej, (r && (r.message || r.error)) || String(r));
+    });
+    function blank() {
+      var b = document.body;
+      if (!b) return true;
+      var s = document.querySelector('.screen.active');
+      if (s && s.offsetHeight > 40) return false;
+      return String(b.innerText || '').replace(/\s+/g, '').length < 20;
+    }
+    function el(tag, css, text) { var x = document.createElement(tag); if (css) x.style.cssText = css; if (text != null) x.textContent = text; return x; }
+    function clearAll() {
+      var keep = {}; try { ['plApiToken'].forEach(function (k) { var v = localStorage.getItem(k); if (v != null) keep[k] = v; }); } catch (e) {}
+      var jobs = [];
+      try { if (window.caches && caches.keys) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })); } catch (e) {}
+      try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })); } catch (e) {}
+      try { localStorage.clear(); Object.keys(keep).forEach(function (k) { localStorage.setItem(k, keep[k]); }); } catch (e) {}
+      try { sessionStorage.clear(); } catch (e) {}
+      Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+    }
+    function show(full) {
+      if (box || !document.body) return;
+      box = el('div', full
+        ? 'position:fixed;inset:0;z-index:2147483000;background:#fff;color:#0f172a;padding:20px 16px;overflow:auto;font:14px/1.9 Tahoma,sans-serif;direction:rtl;text-align:right'
+        : 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#fef2f2;color:#7f1d1d;border:1px solid #fca5a5;border-radius:12px;padding:10px 12px;font:12px/1.8 Tahoma,sans-serif;direction:rtl;text-align:right;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:45vh;overflow:auto');
+      box.id = 'boot-error-box';
+      box.appendChild(el('div', 'font-weight:700;font-size:' + (full ? '17px' : '13px'), full ? 'اپ بالا نیامد' : 'هنگام بالا آمدن اپ خطا رخ داد'));
+      if (full) box.appendChild(el('div', 'color:#475569;margin:6px 0 10px', 'از همین صفحه عکس بگیرید و برای پشتیبانی بفرستید. اگر «پاک کردن حافظهٔ اپ» را بزنید، نسخهٔ تازه بار می‌شود (کلید دسترسی پاک نمی‌شود).'));
+      var list = errs.concat(full ? rej.map(function (x) { return 'وعدهٔ ردشده: ' + x; }) : []);
+      if (!list.length) list = ['خطایی ثبت نشد؛ صفحه پس از ۸ ثانیه هنوز خالی بود (شاید کند بودن اینترنت یا بسته بودن دسترسی به سرور).'];
+      var pre = el('div', 'direction:ltr;text-align:left;unicode-bidi:plaintext;background:' + (full ? '#f1f5f9' : '#fff') + ';border-radius:8px;padding:8px;margin:6px 0;font-family:monospace;font-size:12px;white-space:pre-wrap;word-break:break-word');
+      pre.textContent = list.join('\n') + '\n— ' + new Date().toISOString().slice(0, 16) + ' · ' + String(navigator.userAgent || '').slice(0, 120);
+      box.appendChild(pre);
+      var bar = el('div', 'display:flex;gap:8px;flex-wrap:wrap;margin-top:6px');
+      var btn = function (label, fn, main) { var b = el('button', 'font:inherit;padding:8px 12px;border-radius:10px;cursor:pointer;border:1px solid ' + (main ? '#1d4ed8;background:#1d4ed8;color:#fff' : '#cbd5e1;background:#fff;color:#0f172a'), label); b.type = 'button'; b.onclick = fn; bar.appendChild(b); };
+      btn('بازخوانی', function () { location.reload(); }, true);
+      btn('پاک کردن حافظهٔ اپ و بازخوانی', clearAll);
+      if (!full) btn('بستن', function () { box.remove(); });
+      box.appendChild(bar);
+      document.body.appendChild(box);
+    }
+    function check() {
+      booting = false;
+      if (blank()) show(true); else if (errs.length) show(false);
+    }
+    window.addEventListener('load', function () { setTimeout(check, 8000); });
+    // اگر رویداد load هرگز نرسید (اسکریپتی گیر کرد) باز هم بررسی شود
+    setTimeout(function () { if (booting) check(); }, 20000);
+  })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>صف استعلام — مهندس مزروعی</title>
   <!-- فونت بدون مسدودکردن رندر: صفحه با فونت جایگزین فوری نمایش می‌یابد و Vazirmatn بعد از لود جایگزین می‌شود -->
@@ -10627,7 +10692,7 @@
         var subj = norm(r.subject), det = norm(r.detail);
         if (!subj && !det) return;
         var hit = null;
-        for (var i = 0; i < sheetItems.length; i++) {
+        for (var i = 0; sheetItems.length > i; i++) { // بدون نویسهٔ «کوچک‌تر»: include این فایل را HTML می‌خواند و آن را &lt; می‌کرد
           var it = sheetItems[i];
           if (norm(it.subject) !== subj) continue;
           var sd = norm(it.detail);
@@ -10682,7 +10747,7 @@
     });
   }
 
-  // filterQs: "&in_inbox=eq.true" (صف مدیر) یا "&salesperson=eq.<نام>" (اپ بازاریاب)
+  // filterQs: "&in_inbox=eq.true" (صف مدیر) یا "&salesperson=eq.(نام)" (اپ بازاریاب)
   function pullCards(filterQs, timeoutMs) {
     if (!enabled()) return Promise.reject(new Error("fast layer off"));
     if (downUntil() > Date.now()) return Promise.reject(new Error("fast layer paused"));
