@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261216203852">
+  <meta name="x-build" content="20261216204700">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261216203852" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261216204700" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1132,6 +1132,7 @@
     .fd-rb-st { font-size: 12px; line-height: 1.9; color: #334155; }
     .fd-rb-st .ok { color: #166534; font-weight: 800; }
     .fd-rb-st .bad { color: #b91c1c; font-weight: 800; }
+    .fd-rb-in { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-family: monospace; font-size: 12px; margin-top: 8px; }
     #fd-rb-code { width: 100%; box-sizing: border-box; min-height: 70px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-family: monospace; font-size: 11px; direction: ltr; margin-top: 8px; }
     .fd-rb-acts { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     body[data-prices-only="1"] #fd-rb-card { display: none; }
@@ -2047,6 +2048,16 @@
           <div class="fd-rb-acts"><button class="btn btn-main" type="button" onclick="fdRbSave()">ذخیره و آزمودن</button></div>
         </details>
         <div class="fd-rb-acts"><button class="fd-mini" type="button" onclick="fdRbTest()">آزمودن اتصال</button><button class="fd-mini danger" type="button" id="fd-rb-remove" onclick="fdRbRemove()">حذف نشست</button></div>
+        <!-- رلهٔ داخل ایران (تیکت ۵۰۰): روبیکا از 1405/09/21 دسترسی سرور گوگل را بسته است -->
+        <div class="fd-rb-st" id="fd-rb-relay-st" style="margin-top:8px"></div>
+        <details id="fd-rb-relay"><summary class="fd-sub" style="cursor:pointer;margin-top:6px">رلهٔ داخل ایران</summary>
+          <div class="fd-info" style="margin-top:6px">روبیکا از خارج ایران بسته است؛ درخواست‌های رمزشده از سرور ایرانی (رله) می‌روند. نشانی و کلید را مدیر سرور می‌دهد (راهنما: <code>tools/rubika-relay/README.md</code>). کلید را جای دیگری نفرستید؛ بعد از ذخیره دیگر نمایش داده نمی‌شود.</div>
+          <input id="fd-rb-relay-url" class="fd-rb-in" type="url" dir="ltr" placeholder="https://api.hlift.ir/rubika" autocomplete="off">
+          <input id="fd-rb-relay-key" class="fd-rb-in" type="password" dir="ltr" placeholder="کلید رله (خالی = همان کلید قبلی)" autocomplete="new-password">
+          <label class="fd-sub" style="display:block;margin-top:6px"><input id="fd-rb-relay-self" type="checkbox"> گواهی خودامضا (فقط رلهٔ بدون دامنه)</label>
+          <div class="fd-rb-acts"><button class="btn btn-main" type="button" onclick="fdRbRelaySave()">ذخیره و آزمودن</button><button class="fd-mini danger" type="button" id="fd-rb-relay-remove" onclick="fdRbRelayRemove()">برداشتن رله</button></div>
+        </details>
+        <div class="fd-rb-acts"><button class="fd-mini" type="button" onclick="fdRbRelayTest()">آزمودن رله</button></div>
       </div>
       <div class="fd-card fd-info">
         <b>روبیکا</b> با حساب ایزوله خودکار خوانده می‌شود (کارت بالا)؛ حساب باید عضو کانال تأمین‌کننده باشد. کانال خصوصی: شناسهٔ GUID کانال را به‌جای نشانی بنویسید.<br>
@@ -6073,7 +6084,48 @@
       el.innerHTML = lines.join('<br>');
       document.getElementById('fd-rb-remove').hidden = !rb.configured;
       var setup = document.getElementById('fd-rb-setup');
-      if (setup && !rb.configured) setup.open = true;
+      if (setup && !rb.configured) setup.open = true;      fdRbRelayRender(rb);
+    }
+    // رلهٔ داخل ایران (تیکت ۵۰۰)؛ کلید هرگز از سرور برنمی‌گردد
+    function fdRbRelayRender(rb) {
+      var el = document.getElementById('fd-rb-relay-st');
+      if (!el) return;
+      var r = (rb && rb.relay) || {};
+      var lines = [];
+      if (!r.configured) lines.push('رلهٔ داخل ایران: <span class="bad">تنظیم نشده</span>');
+      else {
+        lines.push('رلهٔ داخل ایران: <span class="ok">فعال</span> · <span dir="ltr">' + escapeHtml(r.url || '') + '</span>' + (r.selfSigned ? ' · گواهی خودامضا' : ''));
+        if (r.okAt) lines.push('آخرین پاسخ رله: ' + escapeHtml(puFa(new Date(r.okAt).toLocaleString('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', month: 'numeric', day: 'numeric' }))));
+      }
+      if (r.error) lines.push('<span class="bad">' + escapeHtml(r.error) + '</span>');
+      if (rb && rb.relayTest) lines.push(escapeHtml(rb.relayTest));
+      el.innerHTML = lines.join('<br>');
+      var u = document.getElementById('fd-rb-relay-url');
+      if (u && !u.value && r.url) u.value = r.url;
+      var c = document.getElementById('fd-rb-relay-self');
+      if (c) c.checked = !!r.selfSigned;
+      document.getElementById('fd-rb-relay-remove').hidden = !r.configured;
+    }
+    function fdRbRelayDone(st) { if (fdState.board) fdState.board.rubika = st; fdRbRender(st); }
+    function fdRbRelaySave() {
+      var url = (document.getElementById('fd-rb-relay-url').value || '').trim();
+      var key = (document.getElementById('fd-rb-relay-key').value || '').trim();
+      if (!url) { toast('نشانی رله را بزنید', true); return; }
+      document.getElementById('fd-rb-relay-st').textContent = 'در حال آزمودن رله...';
+      runGas('savePriceFinderRubikaRelay', url, key, document.getElementById('fd-rb-relay-self').checked).then(function (st) {
+        document.getElementById('fd-rb-relay-key').value = '';
+        fdRbRelayDone(st); toast('رله ذخیره شد');
+      }).catch(function (err) { fdRbRelayRender(fdState.board && fdState.board.rubika); toast((err && err.message) || 'رله ذخیره نشد', true); });
+    }
+    function fdRbRelayTest() {
+      document.getElementById('fd-rb-relay-st').textContent = 'در حال آزمودن رله...';
+      runGas('testPriceFinderRubikaRelay').then(fdRbRelayDone)
+        .catch(function (err) { toast((err && err.message) || 'آزمودن انجام نشد', true); fdRbRelayRender(fdState.board && fdState.board.rubika); });
+    }
+    function fdRbRelayRemove() {
+      if (!confirm('رله برداشته شود؟ روبیکا دوباره مستقیم خوانده می‌شود (که از خارج ایران بسته است).')) return;
+      runGas('savePriceFinderRubikaRelay', '', '', false).then(function (st) { document.getElementById('fd-rb-relay-url').value = ''; fdRbRelayDone(st); toast('رله برداشته شد'); })
+        .catch(function (err) { toast((err && err.message) || 'برداشته نشد', true); });
     }
     function fdRbSave() {
       var code = (document.getElementById('fd-rb-code').value || '').trim();
