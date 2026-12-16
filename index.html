@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261215201106">
+  <meta name="x-build" content="20261216203344">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261215201106" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261216203344" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -6065,6 +6065,9 @@
         if (rb.nextAt) lines.push('نوبت بعدی حدود ساعت ' + escapeHtml(puFa(rb.nextAt)));
         if (rb.coolUntil) lines.push('<span class="bad">مکث بعد از محدودیت روبیکا تا ' + escapeHtml(puFa(rb.coolUntil)) + '</span>');
       }
+      // تیکت ۵۰۰: بیش از ۶ ساعت بی‌خواندن موفق → هشدار روشن با راه جایگزین
+      if (rb.configured && rb.stale) lines.push('<span class="bad">⚠ کانال‌های روبیکا بیش از ۶ ساعت خوانده نشده‌اند؛ تا برگشتن اتصال، پست‌ها را به ربات تلگرام فوروارد کنید.</span>');
+      if (rb.dcError) lines.push('<span class="bad">' + escapeHtml(rb.dcError) + '</span>');
       if (rb.error) lines.push('<span class="bad">' + escapeHtml(rb.error) + '</span>');
       if (rb.test) lines.push(escapeHtml(rb.test));
       el.innerHTML = lines.join('<br>');
