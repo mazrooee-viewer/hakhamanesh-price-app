@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261216211536">
+  <meta name="x-build" content="20261216211710">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261216211536" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261216211710" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1399,6 +1399,10 @@
           جداول برندهای آینده
           <span class="count" id="count-ft">ردیف‌های لیست قیمت برندهای آینده؛ انتقال به جدول اصلی با یک دکمه</span>
         </button>
+        <button class="home-btn home-ft" type="button" onclick="openFutureParts()">
+          جداول قطعات آینده
+          <span class="count" id="count-fp">قطعه‌هایی که در شیت قیمت ردیف ندارند (قفل درب، فلکه، …)؛ با قیمت لیست و قیمت ویژه</span>
+        </button>
         <button class="home-btn home-sc" type="button" onclick="openSiteCrawl()">
           قیمت سایت‌ها
           <span class="count" id="count-sc">قیمت فروشگاه‌های اینترنتی کنار قیمت جدول؛ هر شب خوانده می‌شود</span>
@@ -1820,6 +1824,29 @@
       <div id="ft-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="ftLoad()">بازخوانی</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-fp" class="screen">
+    <div class="top">
+      <div class="top-row">
+        <div>
+          <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
+          <h1>جداول قطعات آینده</h1>
+          <div class="meta">قطعه‌هایی که در شیت قیمت ردیف ندارند؛ هر نوع در تب «نوع_قطعات آینده»</div>
+        </div>
+        <div class="date-badge" data-date-slot></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hpm-hint">پرایس فایندر و دکمهٔ «ذخیره در قطعات آینده» آپلودر قیمت قطعه‌هایی را که در شیت قیمت ردیف ندارند این‌جا نگه می‌دارند. نوع قطعه از جدول «انواع قطعات آینده» شیت تعیین می‌شود (نوع تازه را همان‌جا اضافه کنید) و قطعهٔ ناشناخته در «سایر» می‌آید. لیست تازهٔ همان قطعه و برند قیمت را تازه می‌کند و قیمت پیشین «قبلی» می‌شود. «قیمت ویژه» قیمت فروش ویژه یا تخفیف است.</div>
+      <div class="ft-tabs" id="fp-tabs"></div>
+      <div class="lt-bar" id="lt-fp"></div>
+      <div id="fp-body"><div class="empty">در حال بارگذاری...</div></div>
+      <div class="pt-bar">
+        <button class="btn btn-ghost" type="button" data-fp-new>ردیف دستی</button>
+        <button class="btn btn-ghost" type="button" onclick="fpLoad()">بازخوانی</button>
       </div>
     </div>
   </section>
@@ -5187,6 +5214,20 @@
         { k: 'status', label: 'وضعیت', get: function (r) { return r.status || 'تازه'; } }
       ]
     };
+    // جداول قطعات آینده (FutureParts.js، 1405/09/25)
+    LT_CFG.fp = {
+      render: function () { fpRender(); },
+      search: 'جستجو: نام، برند، منبع…',
+      text: function (r) { return [r.name, r.brand, r.source, r.note].join(' '); },
+      filters: [{ k: 'brand', label: 'برند', get: function (r) { return r.brand; } }, ltPriceFilter_('pr', function (r) { return r.price; })],
+      sorts: [
+        { k: 'price', label: 'قیمت', dir: -1, get: function (r) { return Number(r.price) || null; } },
+        { k: 'special', label: 'قیمت ویژه', dir: -1, get: function (r) { return Number(r.special) || null; } },
+        { k: 'date', label: 'تاریخ', dir: -1, get: function (r) { return r.date; } },
+        { k: 'name', label: 'نام', get: function (r) { return r.name; } },
+        { k: 'brand', label: 'برند', get: function (r) { return r.brand; } }
+      ]
+    };
     // کاتالوگ‌ها
     LT_CFG.ct = {
       render: function () { ctRender(); },
@@ -5749,7 +5790,7 @@
       return '<span class="fd-st ' + l.cls + '">' + escapeHtml(l.text) + '</span>';
     }
     function fdStClass(st) {
-      return st === 'ثبت شد' || st === 'ثبت کامل' ? 'done' : st === 'ثبت غیر کامل' ? 'partial' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : st === 'تکراری' ? 'dup' : 'muted';
+      return st === 'ثبت شد' || st === 'ثبت کامل' ? 'done' : st === 'ثبت غیر کامل' ? 'partial' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : st === 'تکراری' ? 'dup' : 'muted'; // «برند آینده»، «قطعات آینده»، «کاتالوگ»: muted
     }
     function fdRender() {
       var b = fdState.board;
@@ -6725,7 +6766,7 @@
     // صفحهٔ آپلودر یک بار با getUploaderPage گرفته و در قاب گذاشته می‌شود و تا بسته شدن اپ زنده می‌ماند.
     // همهٔ google.script.run آپلودر از __uploaderBridge همین صفحه (runGas) رد می‌شود؛ فقط توابع UP_FNS_ مجازند.
     var UP_CAT_ = { 'موتور': 'motors', 'تابلو فرمان': 'tablo', 'درب': 'doors', 'ریل': 'rails', 'تراول کابل': 'travel', 'کابین': 'cabin', 'کارسلینگ': 'cabinFrame', 'خرده‌ریز': 'parts' };
-    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true, closePriceFinderReview: true };
+    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true, closePriceFinderReview: true, saveFuturePartsFromUploader: true };
     var upState = { loaded: false, loading: false, prefill: null, groupKey: '', from: 'screen-home', committed: false };
     window.__uploaderBridge = {
       call: function (fn, argsJson, ok, fail) {
@@ -7568,6 +7609,95 @@
       var tab = t.closest('[data-ct-tab]');
       if (tab) { ctState.cat = tab.getAttribute('data-ct-tab'); ctRender(); return; }
       if (t.closest('[data-ct-del]')) ctDelete(t.closest('[data-ct-del]'));
+    });
+
+    // ===== جداول قطعات آینده (سرور: FutureParts.js؛ 1405/09/25) =====
+    var fpState = { data: null, type: '', busy: false, adding: false };
+    function openFutureParts() {
+      setHeaderDates(todayJalali());
+      showScreen('screen-fp');
+      fpLoad();
+    }
+    function fpLoad() {
+      var body = document.getElementById('fp-body');
+      if (!fpState.data) body.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+      return runGas('getFutureParts').then(function (d) {
+        if (!d || d.ok === false) throw new Error((d && d.error) || 'پاسخ نامعتبر');
+        fpState.data = d;
+        var n = 0;
+        d.tabs.forEach(function (t) { n += t.rows.length; });
+        if (!fpState.type || !d.tabs.some(function (t) { return t.type === fpState.type; })) {
+          var firstFull = d.tabs.filter(function (t) { return t.rows.length; })[0];
+          fpState.type = (firstFull || d.tabs[0] || {}).type || '';
+        }
+        var el = document.getElementById('count-fp');
+        if (el) el.textContent = n ? puFa(n) + ' قطعه در جداول قطعات آینده' : 'قطعه‌ای در جداول قطعات آینده نیست';
+        fpRender();
+      }).catch(function (e) { body.innerHTML = '<div class="empty">' + nrEsc(e.message || e) + '</div>'; });
+    }
+    function fpTab() { var d = fpState.data; return d ? d.tabs.filter(function (t) { return t.type === fpState.type; })[0] : null; }
+    function fpMoney(n) { return Number(n) > 0 ? Number(n).toLocaleString('fa-IR') : ''; }
+    function fpRowHtml(r) {
+      var html = '<div class="ft-row" data-fp-id="' + nrEsc(r.id || '') + '"><div class="nr-grid">';
+      html += '<label>نام قطعه<input data-fp-f="name" value="' + nrEsc(r.name || '') + '"></label>';
+      html += '<label>برند<input data-fp-f="brand" value="' + nrEsc(r.brand || '') + '"></label>';
+      html += '<label>قیمت (تومان)<input data-fp-f="price" inputmode="numeric" value="' + nrEsc(r.price || '') + '"></label>';
+      html += '<label>قیمت ویژه (تومان)<input data-fp-f="special" inputmode="numeric" value="' + nrEsc(r.special || '') + '"></label></div>';
+      html += '<div class="nr-meta">' + (r.price ? 'قیمت: ' + fpMoney(r.price) + ' تومان' + (r.special ? ' · ویژه: ' + fpMoney(r.special) : '') + '<br>' : '') +
+        (r.prev ? 'قیمت قبلی: ' + fpMoney(r.prev) + ' · ' : '') + (r.date ? 'تاریخ: ' + nrEsc(r.date) + ' · ' : '') + (r.source ? 'منبع: ' + nrEsc(r.source) : '') +
+        (r.doc ? ' · <a href="' + nrEsc(r.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + (r.note ? '<br>' + nrEsc(r.note) : '') + '</div>';
+      html += '<div class="nr-actions"><button class="btn btn-main" type="button" data-fp-save>ذخیره</button>' + (r.id ? '<button class="btn btn-ghost" type="button" data-fp-del>حذف</button>' : '') + '</div>';
+      return html + '</div>';
+    }
+    function fpRender() {
+      var d = fpState.data;
+      if (!d) return;
+      document.getElementById('fp-tabs').innerHTML = d.tabs.map(function (t) {
+        return '<button type="button" class="ft-tab' + (t.type === fpState.type ? ' on' : '') + '" data-fp-tab="' + nrEsc(t.type) + '">' + nrEsc(t.type) + (t.rows.length ? ' (' + puFa(t.rows.length) + ')' : '') + '</button>';
+      }).join('');
+      var t = fpTab();
+      if (!t) { document.getElementById('fp-body').innerHTML = '<div class="empty">نوع قطعه‌ای تعریف نشده است.</div>'; return; }
+      ltBar_('fp', t.rows);
+      var html = '';
+      if (fpState.adding) html += '<div class="ft-brand">' + fpRowHtml({ id: '' }) + '</div>';
+      var vis = ltApply_('fp', t.rows);
+      if (!t.rows.length) html += '<div class="empty">هنوز قیمتی برای «' + nrEsc(t.type) + '» نیامده است.</div>';
+      else if (!vis.length) html += '<div class="empty">ردیفی با این فیلترها نیست.</div>';
+      else html += '<div class="ft-brand">' + vis.map(fpRowHtml).join('') + '</div>';
+      document.getElementById('fp-body').innerHTML = html;
+    }
+    function fpSave(btn) {
+      var row = btn.closest('.ft-row');
+      if (!row || fpState.busy) return;
+      var v = function (f) { return row.querySelector('[data-fp-f="' + f + '"]').value.trim(); };
+      var data = { name: v('name'), brand: v('brand'), price: Number(ftFaNum(v('price'))) || 0, special: Number(ftFaNum(v('special'))) || 0 };
+      if (!data.name) { toast('نام قطعه خالی است'); return; }
+      fpState.busy = true; btn.disabled = true;
+      runGas('saveFuturePart', fpState.type, row.getAttribute('data-fp-id'), data).then(function (r) {
+        fpState.busy = false;
+        if (!r || !r.ok) throw new Error((r && r.error) || 'ذخیره نشد');
+        fpState.adding = false;
+        toast('ذخیره شد');
+        fpLoad();
+      }).catch(function (e) { fpState.busy = false; btn.disabled = false; toast(e.message || String(e)); });
+    }
+    function fpDelete(btn) {
+      var row = btn.closest('.ft-row');
+      if (!row || fpState.busy || !confirm('این قطعه از جدول حذف شود؟')) return;
+      btn.disabled = true;
+      runGas('deleteFuturePart', fpState.type, row.getAttribute('data-fp-id')).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
+        fpLoad();
+      }).catch(function (e) { btn.disabled = false; toast(e.message || String(e)); });
+    }
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest || !t.closest('#screen-fp')) return;
+      var tab = t.closest('[data-fp-tab]');
+      if (tab) { fpState.type = tab.getAttribute('data-fp-tab'); fpState.adding = false; fpRender(); return; }
+      if (t.closest('[data-fp-new]')) { fpState.adding = true; fpRender(); return; }
+      if (t.closest('[data-fp-save]')) fpSave(t.closest('[data-fp-save]'));
+      else if (t.closest('[data-fp-del]')) fpDelete(t.closest('[data-fp-del]'));
     });
 
     // ===== جداول برندهای آینده (سرور: FutureTables.js؛ 1405/09/19) =====
