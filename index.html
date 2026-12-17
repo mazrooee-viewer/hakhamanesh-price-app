@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261217175222">
+  <meta name="x-build" content="20261217183253">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261217175222" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261217183253" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1818,7 +1818,7 @@
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">پرایس فایندر و آپلودر ردیف‌های برندهای «برندهای آینده» را این‌جا نگه می‌دارند: آنچه از نام ردیف خوانده شد پر است و بقیه خالی می‌ماند تا از کاتالوگ پر شود. لیست تازهٔ همان برند قیمت را تازه می‌کند (قیمت پیشین «قبلی» می‌شود) و ردیف تازه را اضافه می‌کند. ردیف «ناقص» کلید کامل ندارد و منتقل نمی‌شود. «انتقال به جدول اصلی» ردیف‌های کامل برند را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه، قیمت‌ها را ثبت و برند را از فهرست «برندهای آینده» برمی‌دارد.</div>
+      <div class="hpm-hint">پرایس فایندر و آپلودر ردیف‌های برندهای آینده را این‌جا و در تب «برند <دسته> آینده» شیت نگه می‌دارند؛ ستون‌های اول هر تب عین جدول اصلی همان دسته است تا ردیف‌ها با کپی و پیست زیر جدول اصلی بروند، و فهرست برندهای آینده همان برندهای این تب‌هاست: آنچه از نام ردیف خوانده شد پر است و بقیه خالی می‌ماند تا از کاتالوگ پر شود. لیست تازهٔ همان برند قیمت را تازه می‌کند (قیمت پیشین «قبلی» می‌شود) و ردیف تازه را اضافه می‌کند. ردیف «ناقص» کلید کامل ندارد و منتقل نمی‌شود. «انتقال به جدول اصلی» ردیف‌های کامل برند را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه، قیمت‌ها را ثبت می‌کند و برند دیگر برند آینده نیست.</div>
       <div class="ft-tabs" id="ft-tabs"></div>
       <div class="lt-bar" id="lt-ft"></div>
       <div id="ft-body"><div class="empty">در حال بارگذاری...</div></div>
@@ -5218,8 +5218,8 @@
     LT_CFG.fp = {
       render: function () { fpRender(); },
       search: 'جستجو: نام، برند، منبع…',
-      text: function (r) { return [r.name, r.brand, r.source, r.note].join(' '); },
-      filters: [{ k: 'brand', label: 'برند', get: function (r) { return r.brand; } }, ltPriceFilter_('pr', function (r) { return r.price; })],
+      text: function (r) { var sp = r.specs || {}; return [r.name, r.brand, r.country, r.source, r.note].concat(Object.keys(sp).map(function (k) { return sp[k]; })).join(' '); },
+      filters: [{ k: 'brand', label: 'برند', get: function (r) { return r.brand; } }, { k: 'country', label: 'کشور', get: function (r) { return r.country; } }, ltPriceFilter_('pr', function (r) { return r.price; })],
       sorts: [
         { k: 'price', label: 'قیمت', dir: -1, get: function (r) { return Number(r.price) || null; } },
         { k: 'special', label: 'قیمت ویژه', dir: -1, get: function (r) { return Number(r.special) || null; } },
@@ -7641,6 +7641,10 @@
       var html = '<div class="ft-row" data-fp-id="' + nrEsc(r.id || '') + '"><div class="nr-grid">';
       html += '<label>نام قطعه<input data-fp-f="name" value="' + nrEsc(r.name || '') + '"></label>';
       html += '<label>برند<input data-fp-f="brand" value="' + nrEsc(r.brand || '') + '"></label>';
+      html += '<label>کشور سازنده<input data-fp-f="country" value="' + nrEsc(r.country || '') + '"></label>';
+      ((fpTab() || {}).specs || []).forEach(function (h) {
+        html += '<label>' + nrEsc(h) + '<input data-fp-spec="' + nrEsc(h) + '" value="' + nrEsc((r.specs || {})[h] || '') + '"></label>';
+      });
       html += '<label>قیمت (تومان)<input data-fp-f="price" inputmode="numeric" value="' + nrEsc(r.price || '') + '"></label>';
       html += '<label>قیمت ویژه (تومان)<input data-fp-f="special" inputmode="numeric" value="' + nrEsc(r.special || '') + '"></label></div>';
       html += '<div class="nr-meta">' + (r.price ? 'قیمت: ' + fpMoney(r.price) + ' تومان' + (r.special ? ' · ویژه: ' + fpMoney(r.special) : '') + '<br>' : '') +
@@ -7670,7 +7674,8 @@
       var row = btn.closest('.ft-row');
       if (!row || fpState.busy) return;
       var v = function (f) { return row.querySelector('[data-fp-f="' + f + '"]').value.trim(); };
-      var data = { name: v('name'), brand: v('brand'), price: Number(ftFaNum(v('price'))) || 0, special: Number(ftFaNum(v('special'))) || 0 };
+      var data = { name: v('name'), brand: v('brand'), country: v('country'), specs: {}, price: Number(ftFaNum(v('price'))) || 0, special: Number(ftFaNum(v('special'))) || 0 };
+      Array.prototype.forEach.call(row.querySelectorAll('[data-fp-spec]'), function (el) { data.specs[el.getAttribute('data-fp-spec')] = el.value.trim(); });
       if (!data.name) { toast('نام قطعه خالی است'); return; }
       fpState.busy = true; btn.disabled = true;
       runGas('saveFuturePart', fpState.type, row.getAttribute('data-fp-id'), data).then(function (r) {
@@ -7752,7 +7757,7 @@
       d.future.forEach(function (f) { if (!f.cat || f.cat === c.cat) add(f.brand); });
       c.rows.forEach(function (r) { add(r.brand); brands[r.brand].push(r); });
       var html = '';
-      if (!order.length) html = '<div class="empty">برندی در این دسته نیست. برند آینده را در تب «برندهای آینده» شیت اضافه کنید.</div>';
+      if (!order.length) html = '<div class="empty">برندی در این دسته نیست. برند آینده را در تب «برند … آینده» همین دسته در شیت بنویسید (ستون اول برند؛ نام‌های دیگر در ستون «نام‌های دیگر برند»).</div>';
       var ftFlt = ltFiltered_('ft');
       order.forEach(function (b) {
         var rows = brands[b];
