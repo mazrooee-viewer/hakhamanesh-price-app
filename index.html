@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261217190745">
+  <meta name="x-build" content="20261217190939">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","reprocessPriceFinderFind","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","reprocessPriceFinderFind","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261217190745" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261217190939" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5834,17 +5834,19 @@
         return '<li>' + escapeHtml(puFa(m[1])) + ':<ul>' + subs.map(function (x) { return '<li dir="auto">' + escapeHtml(x) + '</li>'; }).join('') + '</ul></li>';
       }).join('') + '</ol>';
     }
-    function fdOpenReview(id) {
+    // all = true (دکمهٔ رفرش): همهٔ ردیف‌های فایل؛ وگرنه فقط ردیف‌های ثبت‌نشده
+    function fdOpenReview(id, all) {
       var win = upFrameWin();
       if (win && win.__uploaderHasPending && win.__uploaderHasPending() &&
           !confirm('پیش‌نمایش قبلی آپلودر هنوز منتقل نشده. کنار گذاشته شود؟')) return;
       openUploader(null);
-      document.getElementById('up-meta').textContent = 'بازبینی پرایس فایندر: فقط ردیف‌های ثبت‌نشده';
-      var req = upState.pfReq = { id: id, data: null };
+      document.getElementById('up-meta').textContent = all ? 'پرایس فایندر: همهٔ ردیف‌های فایل' : 'بازبینی پرایس فایندر: فقط ردیف‌های ثبت‌نشده';
+      var req = upState.pfReq = { id: id, all: !!all, data: null };
       upDeliverPfReview();
       runGas('getPriceFinderReviewData', id).then(function (res) {
         if (upState.pfReq !== req) return;
         req.data = res || { ok: false, error: 'پاسخی از سرور نیامد' };
+        if (req.data.ok !== false) req.data.showAll = req.all;
         upDeliverPfReview();
       }, function (err) {
         if (upState.pfReq !== req) return;
@@ -5961,19 +5963,9 @@
       fdLoad(false).then(function () { btn.disabled = false; btn.textContent = 'بیشتر'; });
     }
     var FD_REDO_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.73 14.07A8 8 0 1 1 17.66 6.34"/><path d="M20 4v5h-5"/></svg>';
-    // دکمهٔ رفرش هر ردیف (1405/09/18): همان فایل ذخیره‌شده با منطق امروز پرایس فایندر دوباره پردازش و ثبت می‌شود
-    function fdRedo(id, btn) {
-      if (btn && btn.disabled) return;
-      if (btn) { btn.disabled = true; btn.classList.add('spin'); }
-      toast('در حال پردازش دوباره...');
-      runGas('reprocessPriceFinderFind', id).then(function (r) {
-        if (!r || !r.ok) toast((r && r.error) || 'پردازش دوباره انجام نشد', true);
-        else toast('پردازش دوباره: ' + (r.status || 'انجام شد'));
-        return fdLoad(false);
-      }).catch(function (err) {
-        toast((err && err.message) || 'پردازش دوباره انجام نشد', true);
-      }).then(function () { if (btn) { btn.disabled = false; btn.classList.remove('spin'); } });
-    }
+    // دکمهٔ رفرش هر ردیف (درخواست مدیر 1405/09/26): آپلودر با همهٔ ردیف‌های همان فایل باز می‌شود، بی‌پرسش اولیه؛
+    // دسته، برند، واحد و مالیات همان حدس پرایس فایندر است و در نوار بالای پیش‌نمایش اصلاح می‌شود. تا «تایید انتقال» چیزی ثبت نمی‌شود.
+    function fdRedo(id) { fdOpenReview(id, true); }
     // تیکت دستی (در جزئیات ردیف): فرم تیکت اپ با نام و مشخصات همان یافته باز می‌شود؛ کاربر فقط شرح مشکل را می‌نویسد.
     function fdTicket(id) {
       var f = ((fdState.board && fdState.board.finds) || []).filter(function (x) { return x.id === id; })[0];
@@ -6086,7 +6078,7 @@
           '<td class="fd-c-st">' + fdStBadge(f) + '</td>' +
           '<td class="fd-c-num">' + (hasNums ? puFa(f.matched || 0) + '<i>از ' + puFa(f.rows || 0) + '</i>' : '—') + '</td>' +
           // به جای «تیکت» دکمهٔ رفرش: همان فایل دوباره پردازش می‌شود (درخواست مدیر 1405/09/18)؛ تیکت دستی در جزئیات ردیف
-          '<td class="fd-c-tk">' + (f.status === 'در صف' ? '' : '<button class="fd-redo" type="button" title="پردازش دوباره" aria-label="پردازش دوباره" onclick="event.stopPropagation(); fdRedo(' + idJs + ', this)">' + FD_REDO_SVG + '</button>') + '</td>' +
+          '<td class="fd-c-tk">' + (f.status === 'در صف' ? '' : '<button class="fd-redo" type="button" title="باز کردن همهٔ ردیف‌ها در آپلودر" aria-label="باز کردن همهٔ ردیف‌ها در آپلودر" onclick="event.stopPropagation(); fdRedo(' + idJs + ')">' + FD_REDO_SVG + '</button>') + '</td>' +
           '</tr>' +
           (open ? '<tr class="fd-tr-detail"><td colspan="7"><div class="fd-det-box">' + (detail ? '<div class="fd-det">' + detail + '</div>' : '') +
             (f.note ? fdNoteHtml(f.note) : '') + (links ? '<div class="fd-links">' + links + '</div>' : '') + '</div></td></tr>' : '');
