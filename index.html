@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261218132753">
+  <meta name="x-build" content="20261218133013">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218132753" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218133013" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5821,8 +5821,16 @@
     // و فقط ردیف‌های ثبت‌نشده‌اش مثل آپلودر نشان داده می‌شود (getPriceFinderReviewData؛ تا «تایید انتقال» چیزی نوشته نمی‌شود).
     // توضیح یافته (درخواست مدیر 1405/09/18): هر مشکل در یک سطر شماره‌دار؛ نام ردیف‌های بی‌کلید هر کدام در سطر جدا زیر همان شماره.
     // سرور بخش‌ها را با « — » و دلیل‌های واحد/مالیات را با « · » پشت هم می‌نویسد (گزارش‌های قدیمی هم همین‌اند).
+    // بخش «N ردیف …: نام؛ نام» با « · » شکسته نمی‌شود (تیکت ۵۰۱، 1405/09/27): نام ردیف‌ها خودشان « · » دارند؛ همان pfNoteParts_ سرور
     function fdNoteParts(note) {
-      return String(note || '').split(/\n+|\s+—\s+|\s+·\s+/).map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+      var out = [];
+      String(note || '').split(/\n+|\s+—\s+/).forEach(function (seg) {
+        seg = seg.trim();
+        if (!seg) return;
+        if (/^\d+ ردیف[^:]{0,60}:/.test(seg)) { out.push(seg); return; }
+        seg.split(/\s+·\s+/).forEach(function (x) { x = x.trim(); if (x) out.push(x); });
+      });
+      return out;
     }
     function fdNoteHtml(note) {
       var parts = fdNoteParts(note);
