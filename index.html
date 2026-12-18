@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261218210429">
+  <meta name="x-build" content="20261218211518">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getNewRowHeaders","approveNewRowDraft","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getNewRowHeaders","approveNewRowDraft","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218210429" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218211518" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5335,9 +5335,31 @@
     }
     function ptCatTable(cat) { return ((ptState.data && ptState.data.tables) || []).filter(function (t) { return t.cat === cat; })[0] || null; }
 
+    // صف ثبت قیمت سرور ایران (platform/STEP1_PRICES.md): ثبتی که گوگل بعداً نپذیرفت به همان کسی که ثبت کرده گفته می‌شود.
+    // فقط ثبت‌های بعد از آخرین پیام دیده‌شده؛ نسخه‌ای که این دستور را ندارد (مستقیم از گوگل) بی‌صدا رد می‌شود.
+    var OB_SEEN_KEY = 'hliftPriceOutboxSeen';
+    var OB_FN_FA = { savePriceTables: 'جداول قیمت', savePriceUpdateDaily: 'به‌روزرسانی روزانه' };
+    function obCheck() {
+      var seen = 0;
+      try { seen = Number(localStorage.getItem(OB_SEEN_KEY)) || 0; } catch (e) {}
+      runGasQuiet('myPriceOutbox', { after: seen }).then(function (r) {
+        if (!r) return;
+        if (!seen) { try { localStorage.setItem(OB_SEEN_KEY, String(r.lastId || 0)); } catch (e) {} if (!(r.problems || []).length) return; }
+        var msgs = [];
+        (r.problems || []).forEach(function (p) {
+          if ((p.refused || []).length) p.refused.forEach(function (f) { msgs.push('«' + (f.key || ('ردیف ' + puFa(f.row))) + '»: ' + (f.error || 'ثبت نشد')); });
+          else msgs.push((OB_FN_FA[p.fn] || 'ثبت قیمت') + ': ' + (p.error || 'ثبت نشد'));
+        });
+        if (msgs.length) toast('این قیمت‌ها روی سرور ایران ثبت شده بود ولی گوگل نپذیرفت؛ دوباره ثبت کنید — ' + msgs.slice(0, 5).join('، ') + (msgs.length > 5 ? ' و ' + puFa(msgs.length - 5) + ' قلم دیگر' : ''), true);
+        var last = Math.max.apply(null, [seen, r.lastId || 0].concat((r.problems || []).map(function (p) { return p.id; })));
+        try { localStorage.setItem(OB_SEEN_KEY, String(last)); } catch (e) {}
+      }).catch(function () {});
+    }
+
     function openPriceTables() {
       setHeaderDates(todayJalali());
       showScreen('screen-tables');
+      obCheck();
       if (!ptState.data) {
         var cached = ptLsRead();
         if (cached && cached.tables) ptState.data = ptSortMotor_(cached);
@@ -6307,6 +6329,7 @@
       }).catch(function (err) { toast((err && err.message) || 'اعلان فعال نشد', true); });
     }
     function openPriceUpdate() {
+      obCheck();
       setHeaderDates(todayJalali());
       showScreen('screen-prices');
       if (puState.board) puRender();
