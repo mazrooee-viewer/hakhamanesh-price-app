@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261218202432">
+  <meta name="x-build" content="20261218203356">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218202432" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218203356" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -6814,7 +6814,7 @@
     // صفحهٔ آپلودر یک بار با getUploaderPage گرفته و در قاب گذاشته می‌شود و تا بسته شدن اپ زنده می‌ماند.
     // همهٔ google.script.run آپلودر از __uploaderBridge همین صفحه (runGas) رد می‌شود؛ فقط توابع UP_FNS_ مجازند.
     var UP_CAT_ = { 'موتور': 'motors', 'تابلو فرمان': 'tablo', 'درب': 'doors', 'ریل': 'rails', 'تراول کابل': 'travel', 'کابین': 'cabin', 'کارسلینگ': 'cabinFrame', 'خرده‌ریز': 'parts' };
-    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true, closePriceFinderReview: true, saveFuturePartsFromUploader: true };
+    var UP_FNS_ = { previewImageCatalog: true, listCatalogBrands: true, commitMatchedCatalogPrices: true, listPriceSources: true, saveUploaderReviewImage: true, listUploaderReviewImages: true, removeUploaderReviewImage: true, getUploaderReviewImageData: true, setUploaderReviewStatus: true, recordUploaderReviewRetest: true, closePriceFinderReview: true, saveFuturePartsFromUploader: true, getNewRowHeaders: true, approveNewRowDraft: true };
     var upState = { loaded: false, loading: false, prefill: null, groupKey: '', from: 'screen-home', committed: false };
     window.__uploaderBridge = {
       call: function (fn, argsJson, ok, fail) {
