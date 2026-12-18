@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261218133620">
+  <meta name="x-build" content="20261218142835">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218133620" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218142835" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1022,6 +1022,10 @@
     .fd-st.error { background: #fee2e2; color: #991b1b; }
     .fd-st.queued { background: #e0f2fe; color: #075985; }
     .fd-st.muted { background: #f1f5f9; color: #64748b; }
+    .fd-st-btn { border: 0; font-family: inherit; cursor: pointer; }
+    .fd-st-menu { position: fixed; z-index: 3000; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 10px 30px rgba(15,23,42,.18); padding: 6px; display: flex; flex-direction: column; gap: 4px; max-height: 70vh; overflow-y: auto; }
+    .fd-st-menu .fd-st { border: 0; font-family: inherit; cursor: pointer; text-align: center; padding: 6px 14px; font-size: 12px; }
+    .fd-st-menu .fd-st.cur { outline: 2px solid #0f172a; }
     .fd-st.dup { background: #fff1f2; color: #e11d48; } /* تکراری: قرمز کم‌رنگ (درخواست مدیر 1405/09/18) */
     .fd-nums { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     .fd-nums span { font-size: 11px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px 8px; color: #334155; }
@@ -5787,10 +5791,47 @@
     }
     function fdStBadge(f) {
       var l = fdStLabel(f);
+      // تیکت ۵۱۰ (1405/09/27): با زدن برچسب، فهرست برچسب‌ها مثل کشو باز می‌شود و مدیر یکی را برمی‌گزیند (ردیف «در صف» نه)
+      if (f && f.id && f.status !== 'در صف') return '<button type="button" class="fd-st fd-st-btn ' + l.cls + '" title="تغییر وضعیت" onclick="event.stopPropagation(); fdStMenu(' + escapeHtml(JSON.stringify(String(f.id))) + ', this)">' + escapeHtml(l.text) + ' ▾</button>';
       return '<span class="fd-st ' + l.cls + '">' + escapeHtml(l.text) + '</span>';
     }
+    var FD_ST_LIST_ = ['ثبت کامل', 'ثبت غیر کامل', 'نیاز به بررسی', 'تعیین تکلیف شد', 'برند آینده', 'قطعات آینده', 'کاتالوگ', 'لیست قیمت نبود', 'تکراری', 'خطا']; // همان PF_MANUAL_STATUSES_ سرور
+    function fdStMenuClose() { var m = document.getElementById('fd-st-menu'); if (m) m.remove(); }
+    function fdStMenu(id, btn) {
+      var had = document.getElementById('fd-st-menu');
+      fdStMenuClose();
+      if (had && had.getAttribute('data-id') === id) return;
+      var f = ((fdState.board && fdState.board.finds) || []).filter(function (x) { return x.id === id; })[0];
+      var cur = f ? fdStLabel(f).text : '';
+      var m = document.createElement('div');
+      m.id = 'fd-st-menu'; m.className = 'fd-st-menu'; m.setAttribute('data-id', id);
+      m.innerHTML = FD_ST_LIST_.map(function (st) {
+        return '<button type="button" class="fd-st ' + fdStClass(st) + (st === cur ? ' cur' : '') + '" data-st="' + escapeHtml(st) + '">' + escapeHtml(st) + '</button>';
+      }).join('');
+      document.body.appendChild(m);
+      var r = btn.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+      var left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
+      var top = r.bottom + 4 + h > window.innerHeight - 8 ? Math.max(8, r.top - h - 4) : r.bottom + 4;
+      m.style.left = left + 'px'; m.style.top = top + 'px';
+      m.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var b = e.target.closest('[data-st]');
+        if (!b) return;
+        var st = b.getAttribute('data-st');
+        fdStMenuClose();
+        if (st === cur) return;
+        toast('در حال تغییر وضعیت...');
+        runGas('setPriceFinderFindStatus', id, st).then(function (res) {
+          if (!res || res.ok === false) { toast((res && res.error) || 'تغییر وضعیت انجام نشد', true); return; }
+          toast('وضعیت: ' + st + (res.ticketClosed ? ' · تیکت خودکار بسته شد' : ''));
+          return fdLoad(false);
+        }).catch(function (err) { toast((err && err.message) || 'تغییر وضعیت انجام نشد', true); });
+      });
+    }
+    document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('#fd-st-menu')) fdStMenuClose(); });
+    window.addEventListener('scroll', fdStMenuClose, true);
     function fdStClass(st) {
-      return st === 'ثبت شد' || st === 'ثبت کامل' ? 'done' : st === 'ثبت غیر کامل' ? 'partial' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : st === 'تکراری' ? 'dup' : 'muted'; // «برند آینده»، «قطعات آینده»، «کاتالوگ»: muted
+      return st === 'ثبت شد' || st === 'ثبت کامل' || st === 'تعیین تکلیف شد' ? 'done' : st === 'ثبت غیر کامل' ? 'partial' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : st === 'تکراری' ? 'dup' : 'muted'; // «برند آینده»، «قطعات آینده»، «کاتالوگ»: muted
     }
     function fdRender() {
       var b = fdState.board;
@@ -6068,7 +6109,7 @@
         var links = [
           f.file ? '<a href="' + escapeHtml(f.file) + '" target="_blank" rel="noopener">مشاهدهٔ فایل ↗</a>' : '',
           f.link ? '<a href="' + escapeHtml(f.link) + '" target="_blank" rel="noopener">مشاهدهٔ پست ↗</a>' : '',
-          f.status === 'نیاز به بررسی' && f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + idJs + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : '',
+          (f.status === 'نیاز به بررسی' || fdStLabel(f).text === 'ثبت غیر کامل') && f.id ? /* تیکت ۵۰۸ (قدیمی «ثبت شد» با ردیف کم هم) */ '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdOpenReview(' + idJs + ');">بررسی ردیف‌های ثبت‌نشده ↗</a>' : '',
           f.id ? '<a href="#" onclick="event.preventDefault(); event.stopPropagation(); fdTicket(' + idJs + ');">ثبت تیکت ↗</a>' : ''
         ].filter(function (x) { return x; }).join('');
         // نام فایل دیگر در جدول نیست (درخواست مدیر 1405/09/17: «آیکن به تنهایی کافیست»)؛ در جزئیات ردیف و راهنمای آیکن می‌ماند
