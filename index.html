@@ -7,12 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261218153317">
+  <meta name="x-build" content="20261218180753">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getNewRowHeaders","approveNewRowDraft","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
   var KEY_STORE = "plApiToken";
   function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218153317" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218180753" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -632,6 +632,13 @@
     .nr-grid input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 13px; min-width: 0; }
     .nr-grid input.nr-guess { background: #fff7d6; border-color: #e0b84a; }
     .nr-grid input[readonly] { background: #f1f5f9; }
+    .nr-tbl-wrap { overflow-x: auto; }
+    .nr-tbl { border-collapse: collapse; font-size: 12px; }
+    .nr-tbl th { background: #f1f5f9; color: var(--navy); font-size: 11px; font-weight: 800; padding: 6px 8px; border: 1px solid var(--line); white-space: nowrap; }
+    .nr-tbl td { border: 1px solid var(--line); padding: 3px; }
+    .nr-tbl input, .nr-tbl select { width: 110px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; font-family: inherit; font-size: 12px; }
+    .nr-tbl input.nr-guess { background: #fff7d6; border-color: #e0b84a; }
+    .nr-tbl input[readonly] { background: #f1f5f9; }
     .nr-meta { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.7; word-break: break-word; }
     .nr-actions { display: flex; gap: 8px; margin-top: 10px; }
     .nr-done { font-size: 12px; color: var(--muted); padding: 6px 0; border-bottom: 1px dashed var(--line); }
@@ -1396,8 +1403,8 @@
           <span class="count">صدور و آرشیو لیست قیمت</span>
         </button>
         <button class="home-btn home-nr" type="button" onclick="openNewRows()">
-          ردیف‌های تازه
-          <span class="count" id="count-nr">ردیف پیشنهادی موتور، تابلو، درب، ریل و تراول کابل؛ با تأیید شما به جدول اضافه می‌شود</span>
+          کلیدهای در انتظار بررسی
+          <span class="count" id="count-nr">ردیف‌های بی‌کلید موتور، تابلو، درب، ریل و تراول کابل؛ با «تایید انتقال» به آخرین ردیف جدول اضافه می‌شوند</span>
         </button>
         <button class="home-btn home-ft" type="button" onclick="openFutureTables()">
           جداول برندهای آینده
@@ -1732,14 +1739,14 @@
       <div class="top-row">
         <div>
           <button class="back" type="button" onclick="event.preventDefault(); showHome();">بازگشت</button>
-          <h1>ردیف‌های تازه</h1>
-          <div class="meta">ردیف‌هایی از لیست قیمت که برندشان در جدول هست ولی خودشان نیستند</div>
+          <h1>کلیدهای در انتظار بررسی</h1>
+          <div class="meta">ردیف‌های بی‌کلید لیست قیمت (پرایس فایندر یا آپلود دستی) که برندشان در جدول هست</div>
         </div>
         <div class="date-badge" data-date-slot></div>
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">پرایس فایندر و آپلودر این ردیف‌ها را آماده کرده‌اند و هنوز در شیت نیستند. خانه‌های زرد حدسی‌اند (از نزدیک‌ترین ردیف همان برند)؛ پیش از تأیید بررسی و در صورت نیاز اصلاح کنید. «تأیید و ثبت» ردیف را با قالب همان جدول به شیت مبدأ و جدول قیمت اپ اضافه و قیمتش را ثبت می‌کند. ردیف ممنوعه (کلید تکراری یا ردیفی که قبلاً از جدول حذف شده) هرگز پیشنهاد نمی‌شود. درب (اندازه یا بازشوی تازهٔ برند موجود، کنار ردیف‌های همان نوع)، ریل (سازندهٔ تازه) و تراول کابل (کشور یا «تمام مس» تازهٔ سازندهٔ موجود) خانهٔ حدسی ندارند.</div>
+      <div class="hpm-hint">هر ردیف بی‌کلیدی که پرایس فایندر یا آپلود دستی خوانده و برندش در جدول اصلی ردیف دارد این‌جا می‌آید و هنوز در شیت نیست. ردیف اول هر کارت سرستون جدول شیت است و ردیف دوم مشخصات همین ردیف. خانه‌های زرد حدسی‌اند و خانه‌های خالی را باید کامل کنید (خانه‌های 🔑 کلید کنترلی را می‌سازند). «تایید انتقال» ردیف را در آخرین ردیف همان جدول با قالب و فرمول ردیف بالایی درج می‌کند؛ کلید کنترلی با فرمول جدول ساخته می‌شود، شناسهٔ یکتا می‌گیرد، در شیت All می‌نشیند و قیمتش ثبت می‌شود. ردیف ممنوعه (کلید تکراری یا ردیفی که قبلاً از جدول حذف شده) پذیرفته نمی‌شود. برند تازه‌ای که در جدول اصلی ردیف ندارد فقط در «جداول برندهای آینده» می‌ماند.</div>
       <div id="nr-body"><div class="empty">در حال بارگذاری...</div></div>
       <div class="pt-bar">
         <button class="btn btn-ghost" type="button" onclick="nrLoad()">بازخوانی</button>
@@ -1759,7 +1766,7 @@
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">هر شب (ساعت یک تا هشت بامداد) سایت‌های روشن یکی‌یکی خوانده می‌شوند. قیمت سایت فقط برای مقایسه کنار قیمت جدول ثبت می‌شود و قیمت جدول را عوض نمی‌کند. ردیف تازهٔ برندهای موجود به «ردیف‌های تازه»، برند آینده به «جداول برندهای آینده» و مشخصات فنی به «کاتالوگ‌ها» می‌رود. «قیمت مشکوک» یعنی اختلاف با جدول بیش از ۶۰ درصد است (شاید واحد ریال و تومان یا تطبیق نادرست).</div>
+      <div class="hpm-hint">هر شب (ساعت یک تا هشت بامداد) سایت‌های روشن یکی‌یکی خوانده می‌شوند. قیمت سایت فقط برای مقایسه کنار قیمت جدول ثبت می‌شود و قیمت جدول را عوض نمی‌کند. ردیف بی‌کلید برندهای موجود به «کلیدهای در انتظار بررسی»، برند آینده به «جداول برندهای آینده» و مشخصات فنی به «کاتالوگ‌ها» می‌رود. «قیمت مشکوک» یعنی اختلاف با جدول بیش از ۶۰ درصد است (شاید واحد ریال و تومان یا تطبیق نادرست).</div>
       <div class="ft-brand">
         <div class="ft-brand-head"><b>سایت‌ها</b><span class="nr-tag" id="sc-sites-n"></span></div>
         <div id="sc-sites"><div class="empty">در حال بارگذاری...</div></div>
@@ -1793,7 +1800,7 @@
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">کاتالوگ فنی (بی‌قیمت) از دو راه این‌جا می‌آید: پرایس فایندر فایل کاتالوگ کانال‌ها را خودش می‌خواند، و شما فایل یا نشانی صفحهٔ کاتالوگ را این‌جا می‌دهید. هر ردیف کاتالوگ خانه‌های خالی ردیف‌های همان برند در جداول برندهای آینده، و خانه‌های حدسی ردیف‌های تازهٔ موتور را پر می‌کند؛ فقط وقتی همهٔ ردیف‌های جور کاتالوگ یک مقدار بگویند. خانه‌ای که پر است عوض نمی‌شود.</div>
+      <div class="hpm-hint">کاتالوگ فنی (بی‌قیمت) از دو راه این‌جا می‌آید: پرایس فایندر فایل کاتالوگ کانال‌ها را خودش می‌خواند، و شما فایل یا نشانی صفحهٔ کاتالوگ را این‌جا می‌دهید. هر ردیف کاتالوگ خانه‌های خالی ردیف‌های همان برند در جداول برندهای آینده، و خانه‌های حدسی ردیف‌های «کلیدهای در انتظار بررسی» موتور را پر می‌کند؛ فقط وقتی همهٔ ردیف‌های جور کاتالوگ یک مقدار بگویند. خانه‌ای که پر است عوض نمی‌شود.</div>
       <div class="ft-tabs" id="ct-tabs"></div>
       <div class="ct-form">
         <label>برند<input id="ct-brand" list="ct-brands" placeholder="نام برند همان‌طور که در جدول است"></label>
@@ -7357,7 +7364,7 @@
       osvApplyFit();
     }
 
-    // ===== ردیف‌های تازه (سرور: NewRows.js؛ 1405/09/19) =====
+    // ===== کلیدهای در انتظار بررسی (پیش‌تر «ردیف‌های تازه»؛ سرور: NewRows.js؛ 1405/09/19، 1405/09/27) =====
     var nrState = { data: null, busy: false };
     function openNewRows() {
       setHeaderDates(todayJalali());
@@ -7372,49 +7379,60 @@
         if (!d || d.ok === false) throw new Error((d && d.error) || 'پاسخ نامعتبر');
         nrState.data = d;
         var c = document.getElementById('count-nr');
-        if (c) c.textContent = d.pending.length ? puFa(d.pending.length) + ' ردیف در انتظار تأیید' : 'ردیف در انتظاری نیست';
+        if (c) c.textContent = d.pending.length ? puFa(d.pending.length) + ' کلید در انتظار بررسی' : 'کلیدی در انتظار بررسی نیست';
         nrRender();
       }).catch(function (e) { body.innerHTML = '<div class="empty">' + nrEsc(e.message || e) + '</div>'; });
     }
+    // کارت = جدول دو ردیفه (تصمیم مدیر 1405/09/27): ردیف اول سرستون جدول شیت، ردیف دوم مشخصات ردیف (قابل ویرایش).
     function nrFields(p) {
       var d = nrState.data || {};
-      var mx = d.catCols && d.catCols[p.cat]; // درب، ریل، تراول کابل (مرحلهٔ چهارم): همهٔ ستون‌ها کلیدی‌اند، برند ثابت
+      var cells = []; // [{ name, key, html }]
+      var inp = function (i, g, ro) {
+        return '<input data-nr-col="' + i + '" value="' + nrEsc(p.cols[i]) + '"' + (g ? ' class="nr-guess" title="حدسی"' : '') + (ro ? ' readonly' : '') + '>';
+      };
+      var mx = d.catCols && d.catCols[p.cat]; // درب، ریل، تراول کابل: همهٔ ستون‌ها کلیدی‌اند
       if (mx) {
-        var h = '';
         mx.forEach(function (name, i) {
-          var g = (p.guess || []).indexOf(i) >= 0; // سازنده/کشور حدسی (زرد، قابل ویرایش)
-          h += '<label>' + nrEsc(name) + ' 🔑<input data-nr-col="' + i + '" value="' + nrEsc(p.cols[i]) + '"' + (g ? ' class="nr-guess" title="حدسی"' : '') + (i === 0 && !g ? ' readonly' : '') + '></label>';
+          var g = (p.guess || []).indexOf(i) >= 0;
+          cells.push({ name: name, key: true, html: inp(i, g, i === 0 && !g && !p.manual) });
         });
-        return h + '<label>قیمت (تومان)<input data-nr-price value="' + nrEsc(p.price) + '" inputmode="numeric"></label>';
+      } else {
+        var motor = p.cat === 'موتور';
+        var names = motor ? d.motorCols : d.panelCols;
+        var keyCols = motor ? [0, 1, 3, 4, 5, 8, 9, 15] : [1, 2, 3, 4];
+        for (var i = 0; i < names.length; i++) {
+          if (!names[i] || (!motor && i === 0)) continue; // ستون کلید تابلو فرمولی است؛ موتور: ستون کلید و قیمت نیست، «گونه» = ستون P
+          var g = p.guess.indexOf(i) >= 0;
+          var bi = motor ? 0 : 1;
+          var ro = i === bi && nrState.data && String(p.cols[i] || '') !== ''; // برند عوض نمی‌شود (خالیِ پیش‌نویس دستی پر می‌شود)
+          cells.push({ name: names[i], key: keyCols.indexOf(i) >= 0, html: inp(i, g, ro) });
+        }
+        if (!motor) {
+          var kwOpts = '<option value="">—</option>' + (d.panelKws || []).map(function (k) {
+            var v = String(Number(String(k).replace('/', '.')));
+            return '<option value="' + nrEsc(v) + '"' + (String(p.kw) === v ? ' selected' : '') + '>' + nrEsc(k) + '</option>';
+          }).join('');
+          cells.push({ name: 'توان (ستون قیمت)', key: true, html: p.manual ? '<select data-nr-kw>' + kwOpts + '</select>' : '<input value="' + nrEsc(p.kw) + '" readonly>' });
+        }
       }
-      var motor = p.cat === 'موتور';
-      var names = motor ? d.motorCols : d.panelCols;
-      var keyCols = motor ? [0, 1, 3, 4, 5, 8, 9, 15] : [1, 2, 3, 4];
-      var html = '';
-      for (var i = 0; i < names.length; i++) {
-        if (!names[i] || (!motor && i === 0)) continue; // ستون کلید تابلو فرمولی است؛ موتور: ستون کلید و قیمت نیست، «گونه» = ستون P
-        var g = p.guess.indexOf(i) >= 0;
-        var ro = motor ? i === 0 : i === 1; // برند عوض نمی‌شود
-        html += '<label>' + nrEsc(names[i]) + (keyCols.indexOf(i) >= 0 ? ' 🔑' : '') +
-          '<input data-nr-col="' + i + '" value="' + nrEsc(p.cols[i]) + '"' + (g ? ' class="nr-guess" title="حدسی"' : '') + (ro ? ' readonly' : '') + '></label>';
-      }
-      html += '<label>قیمت (تومان)' + (p.kw ? ' — توان ' + nrEsc(p.kw) : '') + '<input data-nr-price value="' + nrEsc(p.price) + '" inputmode="numeric"></label>';
-      return html;
+      cells.push({ name: 'قیمت (تومان)', key: false, html: '<input data-nr-price value="' + nrEsc(p.price) + '" inputmode="numeric">' });
+      return '<div class="nr-tbl-wrap"><table class="nr-tbl"><thead><tr>' + cells.map(function (c) { return '<th>' + nrEsc(c.name) + (c.key ? ' 🔑' : '') + '</th>'; }).join('') +
+        '</tr></thead><tbody><tr>' + cells.map(function (c) { return '<td>' + c.html + '</td>'; }).join('') + '</tr></tbody></table></div>';
     }
     function nrRender() {
       var d = nrState.data;
       var body = document.getElementById('nr-body');
       if (!d) return;
       var html = '';
-      if (!d.pending.length) html += '<div class="empty">ردیف تازه‌ای در انتظار تأیید نیست.</div>';
+      if (!d.pending.length) html += '<div class="empty">کلیدی در انتظار بررسی نیست.</div>';
       d.pending.forEach(function (p) {
         html += '<div class="nr-card" data-nr-id="' + nrEsc(p.id) + '">' +
           '<div class="nr-head"><span class="nr-tag">' + nrEsc(p.cat) + '</span>' + nrEsc(p.brand) + '</div>' +
-          '<div class="nr-key">کلید: ' + nrEsc(p.key) + '</div>' +
-          '<div class="nr-grid">' + nrFields(p) + '</div>' +
+          '<div class="nr-key">' + (p.manual && /^نام: /.test(p.key) ? 'کلید پس از کامل کردن خانه‌های 🔑 ساخته می‌شود' : 'کلید: ' + nrEsc(p.key)) + '</div>' +
+          nrFields(p) +
           '<div class="nr-meta">نام در لیست: ' + nrEsc(p.name) + '<br>منبع: ' + nrEsc(p.source) + ' · ' + nrEsc(p.date) +
           (p.doc ? ' · <a href="' + nrEsc(p.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + '</div>' +
-          '<div class="nr-actions"><button class="btn btn-main" type="button" data-nr-ok="' + nrEsc(p.id) + '">تأیید و ثبت</button>' +
+          '<div class="nr-actions"><button class="btn btn-main" type="button" data-nr-ok="' + nrEsc(p.id) + '">تایید انتقال</button>' +
           '<button class="btn btn-ghost" type="button" data-nr-no="' + nrEsc(p.id) + '">رد</button></div></div>';
       });
       if (d.done.length) {
@@ -7437,14 +7455,17 @@
         var n = Number(v.replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }));
         cols[i] = v !== '' && !isNaN(n) && typeof p.cols[i] === 'number' ? n : v;
       });
+      var kwSel = card.querySelector('[data-nr-kw]');
       var priceRaw = card.querySelector('[data-nr-price]').value.replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }).replace(/[,،٬\s]/g, '');
       var price = Number(priceRaw);
       if (!(price > 0)) { toast('قیمت معتبر نیست'); return; }
-      if (!confirm('ردیف «' + p.key + '» به جدول ' + p.cat + ' اضافه و قیمتش ثبت شود؟')) return;
+      if (!confirm('این ردیف در آخرین ردیف جدول ' + p.cat + ' درج، کلیدش ساخته و قیمتش ثبت شود؟')) return;
       nrState.busy = true;
       btn.disabled = true;
       btn.textContent = 'در حال ثبت...';
-      runGas('approveNewRowProposal', id, { cols: cols, price: price }).then(function (r) {
+      var edits = { cols: cols, price: price };
+      if (kwSel) edits.kw = kwSel.value;
+      runGas('approveNewRowProposal', id, edits).then(function (r) {
         nrState.busy = false;
         if (!r || !r.ok) throw new Error((r && r.error) || 'ثبت نشد');
         toast('ردیف ' + puFa(r.row) + ' به جدول اضافه شد' + (r.priceOk ? ' و قیمت ثبت شد' : '؛ قیمت ثبت نشد: ' + (r.priceError || '')) +
@@ -7453,7 +7474,7 @@
       }).catch(function (e) {
         nrState.busy = false;
         btn.disabled = false;
-        btn.textContent = 'تأیید و ثبت';
+        btn.textContent = 'تایید انتقال';
         toast(e.message || String(e));
       });
     }
