@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261218205408">
+  <meta name="x-build" content="20261218205512">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218205408" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261218205512" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -5647,7 +5647,7 @@
       var jobs = [];
       for (var i = 0; i < rows.length; i += PT_SAVE_CHUNK) jobs.push({ rows: rows.slice(i, i + PT_SAVE_CHUNK) });
       for (var j = 0; j < wage.length; j += PT_SAVE_CHUNK) jobs.push({ rows: wage.slice(j, j + PT_SAVE_CHUNK), wage: true });
-      var tot = { failed: 0, histErr: '', errMsg: '', mirror: false, fresh: {}, derived: [] };
+      var tot = { failed: 0, queued: 0, histErr: '', errMsg: '', mirror: false, fresh: {}, derived: [] };
       var fail = function (id, msg) {
         var r = ptFindRow(id);
         if (r && prev[id]) { r.p = prev[id].p; r.d = prev[id].d; }
@@ -5661,6 +5661,8 @@
         ((res && res.results) || []).forEach(function (x) {
           var id = (job.wage ? x.cell : x.row) + '|' + x.key;
           var r = ptFindRow(id);
+          // گوگل در دسترس نبود: قیمت روی سرور ایران ثبت شد و خودش بعداً به شیت می‌رسد (مرحلهٔ ۱ مهاجرت، صف ثبت قیمت)
+          if (x.status === 'queued') { tot.queued++; return; }
           if (x.status === 'changed' || x.status === 'equal') {
             if (x.derived && x.status === 'changed') tot.derived.push(x.key); // تیکت ۴۴۲: ریل وابسته
             if (x.key && (x.date || day)) (tot.fresh[x.date || day] = tot.fresh[x.date || day] || []).push(x.key);
@@ -5686,6 +5688,7 @@
         ptState.pend = Math.max(0, (ptState.pend || 1) - 1);
         if (ptState.data) ptLsWrite(ptState.data);
         if (document.getElementById('screen-tables').classList.contains('active')) ptRender();
+        if (tot.queued && !tot.failed) toast(puFa(tot.queued) + ' قیمت روی سرور ایران ثبت شد؛ گوگل الان در دسترس نیست و هر وقت وصل شد خودش به شیت می‌رسد');
         if (tot.failed) toast(puFa(tot.failed) + ' قیمت در شیت ثبت نشد' + (tot.errMsg ? ': ' + tot.errMsg : '') + ' — دوباره «ذخیره» بزنید', true);
         if (tot.histErr) toast('قیمت‌ها ذخیره شد ولی تاریخچه ثبت نشد: ' + tot.histErr, true);
         else if (tot.derived.length) toast('ریل‌های وابسته هم به‌روز شد: ' + tot.derived.join('، '));
@@ -6739,6 +6742,7 @@
       toast(okMsg);
       puEnqueue(function () {
         return runGas('savePriceUpdateDaily', payload).then(function (res) {
+          if (res && res.queued) { toast('«' + it.name + '» روی سرور ایران ثبت شد؛ هر وقت گوگل وصل شد به شیت می‌رسد'); return; }
           if (res && res.linked && res.linked.length) toast('ریل‌های وابسته هم به‌روز شد: ' + res.linked.join('، ')); // تیکت ۴۴۲
           refreshEngine_(true).catch(function () {}); // تیکت ۴۱۹: تاریخ تازه در فرم
         }).catch(function (err) {
