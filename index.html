@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261219192605">
+  <meta name="x-build" content="20261219193132">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -131,7 +131,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261219192605" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261219193132" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -7670,6 +7670,12 @@
         html += '<details class="ft-brand ct-brand"' + (isOpen ? ' open' : '') + ' data-ct-brand="' + nrEsc(b) + '"><summary class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-tag">' + puFa(brands[b].length) + ' ردیف</span></summary>' +
           '<div class="ct-brand-rows">' + (isOpen ? ctRowsHtml(c, brands[b]) : '') + '</div></details>';
       });
+      var sq = d.site || {};
+      if (sq.total) { // کاتالوگ‌های پی‌دی‌اف سایت‌ها (SiteCatalogs.js، 1405/09/28)
+        html = '<div class="nr-meta" id="ct-site-q">کاتالوگ‌های سایت‌ها: ' + puFa(sq.total) + ' فایل — ' +
+          ['خوانده شد', 'در صف', 'کاتالوگ نبود', 'قبلاً خوانده شده', 'بزرگ', 'خطا'].filter(function (k) { return sq[k]; }).map(function (k) { return puFa(sq[k]) + ' ' + k; }).join('، ') +
+          ' (فهرست کامل در تب «کاتالوگ سایت‌ها» شیت)</div>' + html;
+      }
       document.getElementById('ct-body').innerHTML = html;
     }
     function ctRowsHtml(c, rows) {
