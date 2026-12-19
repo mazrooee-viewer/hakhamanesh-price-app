@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261219184819">
+  <meta name="x-build" content="20261219192605">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -131,7 +131,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261219184819" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261219192605" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -2700,6 +2700,8 @@
     }
     // هم‌سان cabinTableType_ سرور (CabinCompact.js): گیربکس و 1:1 یک ردیف، MR و MRL یک ردیف
     var CABIN_PLAIN = 'بدون تزئینات', CABIN_PLAIN_BASE = 'تمام استیل', CABIN_PLAIN_MUL = 0.6;
+    // کابین‌های بی‌ردیف → ضریب روی پایهٔ تمام استیل (ام دی اف-استیل: تصمیم مدیر 1405/09/28)
+    var CABIN_DERIVED = { 'بدون تزئینات': 0.6, 'ام دی اف-استیل': 0.9 };
     function cabinTableType(system) {
       var s = String(system == null ? '' : system).replace(/\s+/g, ' ').trim();
       var n = s.replace(/\s+/g, '');
@@ -3474,10 +3476,10 @@
         }
       }
 
-      // جدول کابین سه ردیف دارد (گیربکس -1:1، MR=MRL، هیدرولیک)؛ «بدون تزئینات» = پایهٔ تمام استیل × ۰٫۶ (CabinCompact.js، 1405/09/18)
+      // جدول کابین سه ردیف دارد (گیربکس -1:1، MR=MRL، هیدرولیک)؛ «بدون تزئینات» = پایهٔ تمام استیل × ۰٫۶ و «ام دی اف-استیل» × ۰٫۹ (CabinCompact.js، 1405/09/18 و 09/28)
       var cabinName = String(values.cabin || '').trim();
-      var cabinPlain = cabinName === CABIN_PLAIN;
-      var cabinLook = cabinPlain ? CABIN_PLAIN_BASE : cabinName;
+      var cabinMul = Object.prototype.hasOwnProperty.call(CABIN_DERIVED, cabinName) ? CABIN_DERIVED[cabinName] : 0;
+      var cabinLook = cabinMul ? CABIN_PLAIN_BASE : cabinName;
       var cabin = null;
       if (cabinName && cabinName !== 'ندارد') {
         (eng.cabins || []).some(function (c) {
@@ -3490,7 +3492,7 @@
       }
       if (!cabin) prices.cabin = '';
       else {
-        prices.cabin = fmtPrice(roundToman((cabin.prices[String(values.caps)] || 0) * (cabinPlain ? CABIN_PLAIN_MUL : 1)));
+        prices.cabin = fmtPrice(roundToman((cabin.prices[String(values.caps)] || 0) * (cabinMul || 1)));
         markFresh_('cabin', cabinFreshKey_(cabin, values));
       }
       // کارسلینگ ردیف مستقل فرم محاسبه است (کلید carSling): فقط هیدرولیک یا دو درب مجانب؛ در جمع حساب می‌شود
