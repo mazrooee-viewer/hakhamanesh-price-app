@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261219174542">
+  <meta name="x-build" content="20261219182838">
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
 (function () {
@@ -120,7 +120,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261219174542" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261219182838" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -619,6 +619,10 @@
     .ct-form { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 14px; display: grid; gap: 8px; }
     .ct-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
     .ct-form input { font-family: inherit; font-size: 14px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+    .ct-brand > summary { cursor: pointer; list-style: none; }
+    .ct-brand > summary::-webkit-details-marker { display: none; }
+    .ct-brand > summary::before { content: '▸'; color: var(--muted); margin-left: 6px; }
+    .ct-brand[open] > summary::before { content: '▾'; }
     .ct-row { border-top: 1px dashed var(--line); padding: 6px 0; display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; font-size: 13px; }
     .ct-row .ct-vals { flex: 1; line-height: 1.8; }
     .ct-row .ct-vals span { display: inline-block; background: #f1f5f9; border-radius: 8px; padding: 0 6px; margin: 0 0 2px 4px; }
@@ -1800,7 +1804,7 @@
       </div>
     </div>
     <div class="wrap">
-      <div class="hpm-hint">کاتالوگ فنی (بی‌قیمت) از دو راه این‌جا می‌آید: پرایس فایندر فایل کاتالوگ کانال‌ها را خودش می‌خواند، و شما فایل یا نشانی صفحهٔ کاتالوگ را این‌جا می‌دهید. هر ردیف کاتالوگ خانه‌های خالی ردیف‌های همان برند در جداول برندهای آینده، و خانه‌های حدسی ردیف‌های «کلیدهای در انتظار بررسی» موتور را پر می‌کند؛ فقط وقتی همهٔ ردیف‌های جور کاتالوگ یک مقدار بگویند. خانه‌ای که پر است عوض نمی‌شود.</div>
+      <div class="hpm-hint">کاتالوگ فنی (بی‌قیمت) از دو راه این‌جا می‌آید: پرایس فایندر فایل کاتالوگ کانال‌ها را خودش می‌خواند، و شما فایل یا نشانی صفحهٔ کاتالوگ را این‌جا می‌دهید. هر ردیف کاتالوگ خانه‌های خالی ردیف‌های همان برند در جداول برندهای آینده، و خانه‌های حدسی ردیف‌های «کلیدهای در انتظار بررسی» موتور را پر می‌کند؛ فقط وقتی همهٔ ردیف‌های جور کاتالوگ یک مقدار بگویند. خانه‌ای که پر است عوض نمی‌شود. هر کاتالوگ اول جدول فنی می‌شود و بعد برند به برند می‌نشیند: این‌جا هر برند یک کارت تاشو است و در تب «کاتالوگ <دسته>» شیت بالای ردیف‌های هر برند یک سطر عنوان رنگی می‌آید.</div>
       <div class="ft-tabs" id="ct-tabs"></div>
       <div class="ct-form">
         <label>برند<input id="ct-brand" list="ct-brands" placeholder="نام برند همان‌طور که در جدول است"></label>
@@ -7641,22 +7645,40 @@
       var c = ctCat();
       document.getElementById('ct-brands').innerHTML = c.brands.map(function (b) { return '<option value="' + nrEsc(b) + '">'; }).join('');
       ltBar_('ct', c.rows);
-      var brands = {}, order = [];
-      ltApply_('ct', c.rows).forEach(function (r) { if (!brands[r.brand]) { brands[r.brand] = []; order.push(r.brand); } brands[r.brand].push(r); });
+      var brands = {}, order = [], shown = ltApply_('ct', c.rows);
+      var filtered = shown.length < c.rows.length; // جستجو یا فیلتر: کارت‌های جور باز می‌شوند
+      shown.forEach(function (r) { if (!brands[r.brand]) { brands[r.brand] = []; order.push(r.brand); } brands[r.brand].push(r); });
       var html = order.length ? '' : (c.rows.length ? '<div class="empty">ردیفی با این جستجو یا فیلتر نیست.</div>' : '<div class="empty">هنوز کاتالوگی برای ' + nrEsc(c.label) + ' نیامده است.</div>');
+      // کارت تاشوی هر برند (تصمیم مدیر 1405/09/28)؛ ردیف‌ها فقط وقتی کارت باز است ساخته می‌شوند (کاتالوگ موتور هزاران ردیف دارد)
+      ctState.groups = brands;
+      ctState.open = ctState.open || {};
       order.forEach(function (b) {
-        html += '<div class="ft-brand"><div class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-tag">' + puFa(brands[b].length) + ' ردیف</span></div>';
-        brands[b].forEach(function (r) {
-          var vals = c.cols.map(function (name, i) { return i && String(r.cols[i]) !== '' ? '<span>' + nrEsc(name) + ': ' + nrEsc(r.cols[i]) + '</span>' : ''; }).join('');
-          html += '<div class="ct-row" data-ct-id="' + nrEsc(r.id) + '"><div class="ct-vals">' + (r.model ? '<b>' + nrEsc(r.model) + '</b> ' : '') + vals +
-            (r.spec ? '<div class="nr-meta">' + nrEsc(r.spec) + '</div>' : '') +
-            '<div class="nr-meta">' + nrEsc(r.source || '') + (r.date ? ' · ' + nrEsc(r.date) : '') + (r.doc ? ' · <a href="' + nrEsc(r.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + '</div></div>' +
-            '<button class="btn btn-ghost" type="button" data-ct-del>حذف</button></div>';
-        });
-        html += '</div>';
+        var key = ctState.cat + '|' + b, isOpen = filtered || !!ctState.open[key];
+        html += '<details class="ft-brand ct-brand"' + (isOpen ? ' open' : '') + ' data-ct-brand="' + nrEsc(b) + '"><summary class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-tag">' + puFa(brands[b].length) + ' ردیف</span></summary>' +
+          '<div class="ct-brand-rows">' + (isOpen ? ctRowsHtml(c, brands[b]) : '') + '</div></details>';
       });
       document.getElementById('ct-body').innerHTML = html;
     }
+    function ctRowsHtml(c, rows) {
+      return rows.map(function (r) {
+        var vals = c.cols.map(function (name, i) { return i && String(r.cols[i]) !== '' ? '<span>' + nrEsc(name) + ': ' + nrEsc(r.cols[i]) + '</span>' : ''; }).join('');
+        return '<div class="ct-row" data-ct-id="' + nrEsc(r.id) + '"><div class="ct-vals">' + (r.model ? '<b>' + nrEsc(r.model) + '</b> ' : '') + vals +
+          (r.spec ? '<div class="nr-meta">' + nrEsc(r.spec) + '</div>' : '') +
+          '<div class="nr-meta">' + nrEsc(r.source || '') + (r.date ? ' · ' + nrEsc(r.date) : '') + (r.doc ? ' · <a href="' + nrEsc(r.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + '</div></div>' +
+          '<button class="btn btn-ghost" type="button" data-ct-del>حذف</button></div>';
+      }).join('');
+    }
+    document.addEventListener('toggle', function (ev) {
+      var d = ev.target;
+      if (!d || !d.matches || !d.matches('details[data-ct-brand]')) return;
+      var b = d.getAttribute('data-ct-brand'), key = ctState.cat + '|' + b;
+      ctState.open = ctState.open || {};
+      if (d.open) {
+        ctState.open[key] = true;
+        var box = d.querySelector('.ct-brand-rows');
+        if (box && !box.children.length) box.innerHTML = ctRowsHtml(ctCat(), (ctState.groups || {})[b] || []);
+      } else delete ctState.open[key];
+    }, true);
     function ctReadFile(f) {
       return new Promise(function (resolve, reject) {
         var r = new FileReader();
