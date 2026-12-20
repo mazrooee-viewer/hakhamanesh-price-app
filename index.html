@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261220123302">
+  <meta name="x-build" content="20261220124625">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -131,7 +131,7 @@
   window.google.script.run = run;
   window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261220123302" };
+  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261220124625" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -640,6 +640,7 @@
     .ct-table td { padding: 5px 8px; border-bottom: 1px solid #eef2f7; text-align: center; white-space: nowrap; }
     .ct-table tbody tr:nth-child(even) td { background: #fafcff; }
     .ct-table td.ct-model { font-weight: 800; direction: ltr; }
+    .ct-table td.ct-sv { direction: ltr; text-align: right; unicode-bidi: plaintext; }
     .ct-table td.ct-spec { white-space: normal; min-width: 220px; max-width: 320px; text-align: right; color: var(--muted); font-size: 11.5px; }
     .ct-table td.ct-src { font-size: 11px; color: var(--muted); }
     .ct-table tr.ct-row { display: table-row; }
@@ -7688,17 +7689,59 @@
       }
       document.getElementById('ct-body').innerHTML = html;
     }
+    // «مشخصات دیگر» به جفت‌های «برچسب ← مقدار» شکسته می‌شود تا هر مشخصهٔ تکرارشونده ستون خودش را بگیرد (درخواست مدیر 1405/09/29).
+    // «برچسب: مقدار» / «برچسب عدد واحد» (بار 300 کیلوگرم) / «عدد برچسب» (2.95 آمپر به ازای هر کیلووات)؛ تکه‌ای که هیچ‌کدام نیست برچسب ندارد.
+    var CT_SPEC_LABELS_ = { 'آمپر به ازای هر کیلووات': 'آمپر بر کیلووات' };
+    function ctSpecSplit(spec) {
+      var out = [];
+      String(spec || '').split(/\s*[؛;]\s*|,\s+(?=[A-Za-z\u0600-\u06FF])/).forEach(function (p) {
+        p = p.trim(); if (!p) return;
+        var m = p.match(/^([^:：]{0,39}[^\d\s:：])\s*[:：]\s*(.+)$/), label = '', value = p; // «2:71» نسبت است نه برچسب
+        if (m && !/^\d/.test(m[1])) { label = m[1].trim(); value = m[2].trim(); }
+        else if ((m = p.match(/^([^\d]{2,40}?)\s+(\d[\s\S]*)$/))) { label = m[1].trim(); value = m[2].trim(); }
+        else if ((m = p.match(/^(\d[\d.,/]*)\s+([^\d]{2,40})$/))) { label = m[2].trim(); value = m[1]; }
+        if (label) label = CT_SPEC_LABELS_[label] || label;
+        out.push({ label: label, value: value });
+      });
+      return out;
+    }
+    // ستون‌های مشخصات یک برند: برچسبی که در دست‌کم دو ردیف (یا در تنها ردیف) آمده، به ترتیب اولین دیده‌شدن، حداکثر ۸ ستون؛ بقیه در «مشخصات دیگر».
+    function ctSpecCols(rows) {
+      var count = {}, order = [];
+      rows.forEach(function (r) {
+        var seen = {};
+        ctSpecSplit(r.spec).forEach(function (x) {
+          if (!x.label || seen[x.label]) return; seen[x.label] = 1;
+          if (!count[x.label]) { count[x.label] = 0; order.push(x.label); }
+          count[x.label]++;
+        });
+      });
+      var need = rows.length > 1 ? 2 : 1;
+      var labels = order.filter(function (l) { return count[l] >= need; }).slice(0, 8);
+      var cells = rows.map(function (r) {
+        var map = {}, rest = [];
+        ctSpecSplit(r.spec).forEach(function (x) {
+          if (x.label && labels.indexOf(x.label) >= 0 && !(x.label in map)) map[x.label] = x.value;
+          else rest.push(x.label ? x.label + ': ' + x.value : x.value);
+        });
+        return { map: map, rest: rest.join('؛ ') };
+      });
+      return { labels: labels, cells: cells, hasRest: cells.some(function (c) { return c.rest; }) };
+    }
     // ردیف‌های یک برند به‌صورت جدول (درخواست مدیر 1405/09/29): فقط ستون‌هایی که در این برند مقدار دارند؛ جدول در کارت افقی اسکرول می‌شود.
     function ctRowsHtml(c, rows) {
       var idx = [];
       c.cols.forEach(function (name, i) { if (i && rows.some(function (r) { return String(r.cols[i] == null ? '' : r.cols[i]) !== ''; })) idx.push(i); });
-      var hasModel = rows.some(function (r) { return r.model; }), hasSpec = rows.some(function (r) { return r.spec; });
+      var hasModel = rows.some(function (r) { return r.model; }), sp = ctSpecCols(rows);
       var head = (hasModel ? '<th>مدل</th>' : '') + idx.map(function (i) { return '<th>' + nrEsc(c.cols[i]) + '</th>'; }).join('') +
-        (hasSpec ? '<th>مشخصات دیگر</th>' : '') + '<th>منبع</th><th></th>';
-      var body = rows.map(function (r) {
+        sp.labels.map(function (l) { return '<th class="ct-spec-h">' + nrEsc(l) + '</th>'; }).join('') +
+        (sp.hasRest ? '<th>مشخصات دیگر</th>' : '') + '<th>منبع</th><th></th>';
+      var body = rows.map(function (r, k) {
+        var sc = sp.cells[k];
         return '<tr class="ct-row" data-ct-id="' + nrEsc(r.id) + '">' + (hasModel ? '<td class="ct-model">' + nrEsc(r.model || '') + '</td>' : '') +
           idx.map(function (i) { return '<td>' + nrEsc(r.cols[i] == null ? '' : r.cols[i]) + '</td>'; }).join('') +
-          (hasSpec ? '<td class="ct-spec">' + nrEsc(r.spec || '') + '</td>' : '') +
+          sp.labels.map(function (l) { return '<td class="ct-sv">' + nrEsc(sc.map[l] == null ? '' : sc.map[l]) + '</td>'; }).join('') +
+          (sp.hasRest ? '<td class="ct-spec">' + nrEsc(sc.rest) + '</td>' : '') +
           '<td class="ct-src">' + (r.doc ? '<a href="' + nrEsc(r.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + (r.date ? '<div>' + nrEsc(r.date) + '</div>' : '') + '</td>' +
           '<td><button class="ct-del" type="button" data-ct-del title="حذف این ردیف" aria-label="حذف">✕</button></td></tr>';
       }).join('');
