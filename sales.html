@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261221212742">
+  <meta name="x-build" content="20261221214537">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -21,119 +21,312 @@
   })();</script>
 <script>
 /* شِیم google.script.run → API JSON (https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec) */
-(function () {
-  var API = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getNewRowHeaders","approveNewRowDraft","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPackageWatch","runPackageWatchNow","listPriceSources"];
-  var TTL = { getPriceEngineData: 600000, getFastLayerConfig: 3600000 };
-  var KEY_STORE = "plApiToken";
-  function getKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; } }
-  function setKey(k) { try { localStorage.setItem(KEY_STORE, k); } catch (e) {} }
-  try {
-    var sp = new URLSearchParams(location.search);
-    var urlKey = sp.get("key");
-    if (urlKey) {
-      setKey(urlKey.trim());
-      sp.delete("key");
-      var rest = sp.toString();
-      history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
-    }
-  } catch (e) {}
-  var asking = null;
-  function askKey(reason) {
-    if (!asking) {
-      asking = Promise.resolve().then(function () {
-        var k = window.prompt(reason === "AUTH_INVALID" ? "کلید دسترسی معتبر نیست. کلید جدید را وارد کنید:" : "کلید دسترسی را وارد کنید:");
-        k = String(k || "").trim();
-        if (k) setKey(k);
-        return k;
-      });
-      var clear = function () { asking = null; };
-      asking.then(clear, clear);
-    }
-    return asking;
+/*
+ * hlift-client.js — the one client every app uses (PWA, Windows app, Android app, Node scripts).
+ *
+ * Every app sends the same command: {fn, args, token} -> {ok, result | error}.
+ * The command goes to our server (api.hlift.ir). If the server cannot be reached,
+ * the same command goes straight to Apps Script, so the apps keep working.
+ *
+ * Usage in a page:
+ *   load hlift-client.js with a script tag, then:
+ *   var api = HliftClient.create({ servers: ["https://api.hlift.ir/rpc", GAS_EXEC_URL] });
+ *   api.call("getUsdRates", []).then(...);
+ *   HliftClient.installScriptRunShim(api, ["getUsdRates", ...]); // old google.script.run code keeps working
+ *
+ * Usage in Node:
+ *   const HliftClient = require("./hlift-client.js");
+ *
+ * No dependencies. Plain ES5 so it also runs in old Android WebViews.
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.HliftClient = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var AUTH_RETRY_ERRORS = { AUTH_REQUIRED: true, AUTH_INVALID: true };
+
+  function memoryStorage() {
+    var m = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; },
+      setItem: function (k, v) { m[k] = String(v); },
+      removeItem: function (k) { delete m[k]; }
+    };
   }
+
+  function defaultStorage() {
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("__hlift_probe", "1");
+        localStorage.removeItem("__hlift_probe");
+        return localStorage;
+      }
+    } catch (e) {}
+    return memoryStorage();
+  }
+
   function authMessage(err) {
     if (err === "AUTH_FORBIDDEN") return "این کلید اجازهٔ این بخش را ندارد";
     if (err === "AUTH_REQUIRED" || err === "AUTH_INVALID") return "کلید دسترسی لازم است";
     return err;
   }
-  function rawCall(fn, args) {
-    var used = getKey();
-    return fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ fn: fn, args: args, token: used }),
-      redirect: "follow",
-      credentials: "omit"
-    }).then(function (r) { return r.text(); }).then(function (t) {
-      var o;
-      try { o = JSON.parse(t); } catch (e) { throw new Error("پاسخ نامعتبر سرور"); }
-      return { o: o, used: used };
-    });
+
+  function RpcError(message, code) {
+    var e = new Error(message);
+    e.code = code || "";
+    return e;
   }
-  function call(fn, args) {
-    return rawCall(fn, args).then(function (res) {
-      var o = res.o;
-      if (o && o.ok) return o.result;
-      var err = (o && o.error) || "خطای سرور";
-      if (err !== "AUTH_REQUIRED" && err !== "AUTH_INVALID") throw new Error(authMessage(err));
-      var retry = function () {
-        return rawCall(fn, args).then(function (res2) {
-          if (res2.o && res2.o.ok) return res2.o.result;
-          throw new Error(authMessage((res2.o && res2.o.error) || "خطای سرور"));
+
+  // May the same command be sent to the next server after this failure?
+  // Reads: yes for any transport failure. Writes: only when the connection itself failed, because
+  // after a timeout or a 5xx the first server may already have done the work (duplicate inquiry/PDF).
+  function canTryNext(e, isRead) {
+    if (!e || !e.transport) return false;
+    if (isRead) return true;
+    return e.stage === "connect";
+  }
+
+  function create(options) {
+    options = options || {};
+    var servers = (options.servers || []).filter(Boolean);
+    if (!servers.length) throw new Error("HliftClient: at least one server URL is required");
+    var fetchFn = options.fetch || (typeof fetch !== "undefined" ? fetch.bind(typeof self !== "undefined" ? self : globalThis) : null);
+    if (!fetchFn) throw new Error("HliftClient: fetch is not available");
+    var storage = options.storage || defaultStorage();
+    var tokenKey = options.tokenKey || "plApiToken";
+    var cacheSeconds = options.cacheSeconds || {};      // fn -> seconds (from contract/functions.json)
+    var readFns = options.readFns || null;              // fn -> true for reads (from contract/functions.json)
+    var timeoutMs = options.timeoutMs || 0;             // 0 = no timeout (long Apps Script jobs are normal)
+    var askToken = options.askToken || null;            // function(reason) -> Promise<string>
+    var onServerChange = options.onServerChange || function () {};
+    var preferred = 0;                                  // index of the server that worked last
+    var asking = null;
+
+    function getToken() { try { return storage.getItem(tokenKey) || ""; } catch (e) { return ""; } }
+    function setToken(t) { try { storage.setItem(tokenKey, String(t || "").trim()); } catch (e) {} }
+
+    function post(url, fn, args, token) {
+      // Only when a timeout is set: setTimeout(abort, 0) would cancel every request at once.
+      var controller = timeoutMs > 0 && typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+      return fetchFn(url, {
+        method: "POST",
+        // text/plain keeps the request "simple" (no CORS preflight); Apps Script needs it too.
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ fn: fn, args: args || [], token: token }),
+        redirect: "follow",
+        credentials: "omit",
+        signal: controller ? controller.signal : undefined
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        // The apps recognise this text as "the answer was lost": an issue is then checked, not sent again.
+        if (r.status >= 500 || r.status === 429) {
+          var se = new Error("پاسخ نامعتبر سرور (" + r.status + ")"); se.transport = true; se.stage = "response"; throw se;
+        }
+        return r.text();
+      }, function (e) {
+        if (timer) clearTimeout(timer);
+        e = e || new Error("network");
+        e.transport = true;
+        // An abort is our timeout: the request may have arrived. Anything else: it never got through.
+        e.stage = e.name === "AbortError" ? "timeout" : "connect";
+        throw e;
+      }).then(function (text) {
+        try { return JSON.parse(text); } catch (e) {
+          var pe = new Error("پاسخ نامعتبر سرور"); pe.transport = true; pe.stage = "response"; throw pe;
+        }
+      });
+    }
+
+    // Try the preferred server first, then the others in order.
+    function isRead(fn) {
+      if (typeof readFns === "function") return !!readFns(fn);
+      if (readFns) return !!readFns[fn];
+      return /^(get|list|preview|find|webList|whoAmI)/.test(fn);
+    }
+
+    function send(fn, args, token) {
+      var read = isRead(fn);
+      var order = [preferred];
+      for (var i = 0; i < servers.length; i++) if (i !== preferred) order.push(i);
+      var lastErr = null;
+      function attempt(k) {
+        if (k >= order.length) return Promise.reject(lastErr || new Error("no server"));
+        var idx = order[k];
+        return post(servers[idx], fn, args, token).then(function (o) {
+          if (idx !== preferred) { preferred = idx; onServerChange(servers[idx]); }
+          return o;
+        }, function (e) {
+          if (!canTryNext(e, read)) throw e;
+          lastErr = e;
+          return attempt(k + 1);
+        });
+      }
+      return attempt(0);
+    }
+
+    function ask(reason) {
+      if (!askToken) return Promise.resolve("");
+      if (!asking) {
+        asking = Promise.resolve(askToken(reason)).then(function (t) {
+          t = String(t || "").trim();
+          if (t) setToken(t);
+          return t;
+        });
+        var clear = function () { asking = null; };
+        asking.then(clear, clear);
+      }
+      return asking;
+    }
+
+    function call(fn, args) {
+      var used = getToken();
+      return send(fn, args, used).then(function (o) {
+        if (o && o.ok) return o.result;
+        var err = (o && o.error) || "خطای سرور";
+        if (!AUTH_RETRY_ERRORS[err]) throw RpcError(authMessage(err), err);
+        var retry = function () {
+          return send(fn, args, getToken()).then(function (o2) {
+            if (o2 && o2.ok) return o2.result;
+            var e2 = (o2 && o2.error) || "خطای سرور";
+            throw RpcError(authMessage(e2), e2);
+          });
+        };
+        if (getToken() && getToken() !== used) return retry();
+        return ask(err).then(function (t) {
+          if (!t) throw RpcError(authMessage(err), err);
+          return retry();
+        });
+      });
+    }
+
+    function store(key, v) {
+      try { storage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
+    }
+
+    // Stale-while-revalidate: answer from the local copy at once, refresh it in the background.
+    function cachedCall(fn, args) {
+      var ttl = cacheSeconds[fn];
+      if (!ttl || (args && args.length)) return call(fn, args);
+      var key = "hlift:rpc:" + fn;
+      try {
+        var raw = storage.getItem(key);
+        if (raw) {
+          var o = JSON.parse(raw);
+          if (o && (Date.now() - o.t) < ttl * 1000) {
+            call(fn, args).then(function (r) { store(key, r); }, function () {});
+            return Promise.resolve(o.v);
+          }
+        }
+      } catch (e) {}
+      return call(fn, args).then(function (r) { store(key, r); return r; });
+    }
+
+    return {
+      call: call,
+      cachedCall: cachedCall,
+      getToken: getToken,
+      setToken: setToken,
+      servers: function () { return servers.slice(); },
+      activeServer: function () { return servers[preferred]; }
+    };
+  }
+
+  // Recreates google.script.run on top of the client, so existing page code runs unchanged.
+  function installScriptRunShim(client, fnNames, target) {
+    target = target || (typeof window !== "undefined" ? window : globalThis);
+    function Runner() { this.ok = null; this.fail = null; this.user = undefined; }
+    Runner.prototype.withSuccessHandler = function (f) { this.ok = f; return this; };
+    Runner.prototype.withFailureHandler = function (f) { this.fail = f; return this; };
+    Runner.prototype.withUserObject = function (u) { this.user = u; return this; };
+    fnNames.forEach(function (fn) {
+      Runner.prototype[fn] = function () {
+        var args = Array.prototype.slice.call(arguments);
+        var self = this;
+        client.cachedCall(fn, args).then(function (r) {
+          if (self.ok) self.ok(r, self.user);
+        }, function (e) {
+          if (self.fail) self.fail(e, self.user); else if (typeof console !== "undefined") console.error(e);
         });
       };
-      if (getKey() && getKey() !== res.used) return retry();
-      return askKey(err).then(function (k) {
-        if (!k) throw new Error(authMessage(err));
-        return retry();
-      });
     });
+    var run = {};
+    ["withSuccessHandler", "withFailureHandler", "withUserObject"].concat(fnNames).forEach(function (m) {
+      run[m] = function () { var r = new Runner(); return r[m].apply(r, arguments); };
+    });
+    target.google = target.google || {};
+    target.google.script = target.google.script || {};
+    target.google.script.run = run;
+    target.google.script.host = target.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
+    return run;
   }
-  function store(key, v) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} }
-  function cachedCall(fn, args) {
-    var ttl = TTL[fn];
-    if (!ttl || (args && args.length)) return call(fn, args);
-    var key = "gasrpc:" + fn;
+
+  // Turns contract/functions.json into the options the client needs.
+  function fromContract(contract) {
+    var fns = (contract && contract.functions) || {};
+    var names = Object.keys(fns);
+    var cacheSeconds = {};
+    var readFns = {};
+    names.forEach(function (n) {
+      if (fns[n].cacheSeconds) cacheSeconds[n] = fns[n].cacheSeconds;
+      if (fns[n].kind === "read") readFns[n] = true;
+    });
+    return { names: names, cacheSeconds: cacheSeconds, readFns: readFns };
+  }
+
+  return {
+    create: create,
+    installScriptRunShim: installScriptRunShim,
+    fromContract: fromContract,
+    memoryStorage: memoryStorage,
+    version: "1.0.0"
+  };
+});
+
+(function () {
+  var GAS = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
+  var SERVER = "https://api.hlift.ir/rpc";
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getNewRowHeaders","approveNewRowDraft","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var TTL = { getPriceEngineData: 600, getFastLayerConfig: 3600 };
+  var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPriceForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPackageWatch":true,"listPriceSources":true};
+  var KEY_STORE = "plApiToken";
+  // کدام سرورها، به ترتیب. localStorage.plApiServers (JSON آرایه) برای تست دستی همه را جایگزین می‌کند.
+  function servers() {
     try {
-      var raw = localStorage.getItem(key);
-      if (raw) {
-        var o = JSON.parse(raw);
-        if (o && (Date.now() - o.t) < ttl) {
-          call(fn, args).then(function (r) { store(key, r); }).catch(function () {});
-          return Promise.resolve(o.v);
-        }
-      }
+      var o = JSON.parse(localStorage.getItem("plApiServers") || "null");
+      if (Array.isArray(o) && o.length) return o;
     } catch (e) {}
-    return call(fn, args).then(function (r) { store(key, r); return r; });
+    var host = (typeof location !== "undefined" && location.hostname) || "";
+    var onOurDomain = host === "hlift.ir" || host.slice(-9) === ".hlift.ir";
+    return onOurDomain ? [SERVER, GAS] : [GAS];
   }
-  function Runner() { this.ok = null; this.fail = null; this.user = undefined; }
-  Runner.prototype.withSuccessHandler = function (f) { this.ok = f; return this; };
-  Runner.prototype.withFailureHandler = function (f) { this.fail = f; return this; };
-  Runner.prototype.withUserObject = function (u) { this.user = u; return this; };
-  FNS.forEach(function (fn) {
-    Runner.prototype[fn] = function () {
-      var args = Array.prototype.slice.call(arguments);
-      var self = this;
-      cachedCall(fn, args).then(function (r) {
-        if (self.ok) self.ok(r, self.user);
-      }, function (e) {
-        if (self.fail) self.fail(e, self.user); else console.error(e);
-      });
-    };
+  var client = HliftClient.create({
+    servers: servers(),
+    tokenKey: KEY_STORE,
+    cacheSeconds: TTL,
+    readFns: READS,
+    fetch: function (u, i) { return fetch(u, i); },
+    askToken: function (reason) {
+      return window.prompt(reason === "AUTH_INVALID" ? "کلید دسترسی معتبر نیست. کلید جدید را وارد کنید:" : "کلید دسترسی را وارد کنید:");
+    }
   });
-  var run = {};
-  ["withSuccessHandler", "withFailureHandler", "withUserObject"].concat(FNS).forEach(function (m) {
-    run[m] = function () { var r = new Runner(); return r[m].apply(r, arguments); };
-  });
-  window.google = window.google || {};
-  window.google.script = window.google.script || {};
-  window.google.script.run = run;
-  window.google.script.host = window.google.script.host || { close: function () {}, setHeight: function () {}, setWidth: function () {} };
+  try {
+    var sp = new URLSearchParams(location.search);
+    var urlKey = sp.get("key");
+    if (urlKey) {
+      client.setToken(urlKey.trim());
+      sp.delete("key");
+      var rest = sp.toString();
+      history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+    }
+  } catch (e) {}
+  HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: call, cachedCall: cachedCall, api: API, build: "20261221212742" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261221214537" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
-  cachedCall("getFastLayerConfig", []).then(function (cfg) {
+  client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
   }).catch(function () {});
 })();
