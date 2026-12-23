@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261223143610">
+  <meta name="x-build" content="20261223153258">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -288,9 +288,9 @@
 (function () {
   var GAS = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
   var SERVER = "https://api.hlift.ir/rpc";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","getNewRowHeaders","approveNewRowDraft","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600, getFastLayerConfig: 3600 };
-  var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPriceForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPriceFinderResult":true,"getPackageWatch":true,"listPriceSources":true};
+  var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPriceForecast":true,"getItemForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPriceFinderResult":true,"getPackageWatch":true,"listPriceSources":true};
   var KEY_STORE = "plApiToken";
   // کدام سرورها، به ترتیب. localStorage.plApiServers (JSON آرایه) برای تست دستی همه را جایگزین می‌کند.
   function servers() {
@@ -324,7 +324,7 @@
   } catch (e) {}
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261223143610" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261223153258" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -740,6 +740,22 @@
     #mp-layer .mp-cancel { background: #f1f5f9; color: #0f172a; }
     .age-hint { display: block; font-size: 10px; font-weight: 700; color: #6d28d9; margin-top: 1px; white-space: nowrap; }
     .age-none { background: #e2e8f0; color: #64748b; }
+    /* پیش‌بینی هر ردیف (تیکت ۵۲۹): فقط با تپ روی کپسول روزشمار، زیر همان ردیف باز می‌شود */
+    .fc-strip { margin: 14px 0 8px; padding: 10px 12px; border-radius: 14px; border: 1px solid #ddd6fe; background: linear-gradient(270deg, #f8fafc, #f5f3ff); animation: fcIn .18s ease-out; }
+    @keyframes fcIn { from { opacity: 0; transform: translateY(-6px); } }
+    .fc-line { display: flex; align-items: center; gap: 8px; }
+    .fc-end { flex: none; text-align: center; font-size: 10.5px; color: #64748b; line-height: 1.6; }
+    .fc-end b { display: block; font-size: 13px; color: #0f172a; font-variant-numeric: tabular-nums; direction: ltr; }
+    .fc-end.fc-to b { color: #6d28d9; font-size: 14.5px; }
+    .fc-road { flex: 1; min-width: 34px; height: 3px; border-radius: 3px; background: linear-gradient(270deg, #cbd5e1, #7c3aed); position: relative; }
+    .fc-road i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; background: #7c3aed; color: #fff; font-style: normal; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .fc-how { margin-top: 6px; font-size: 10.5px; color: #64748b; line-height: 1.7; }
+    .fc-btns { display: flex; gap: 8px; margin-top: 8px; }
+    .fc-btns button { flex: 1; border: 0; border-radius: 10px; padding: 9px 6px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #7c3aed; color: #fff; }
+    .fc-btns button.fc-all { background: #ede9fe; color: #5b21b6; }
+    .fc-btns button.fc-back { background: #f1f5f9; color: #0f172a; }
+    .fc-btns button:disabled { opacity: .55; }
+    #form-fields input.price.price-fc, #form-fields input.price[readonly].price-fc { background: #f5f3ff; color: #6d28d9; border-color: #c4b5fd; }
     /* منبع قیمت (1405/09/09): تپ روی کپسول روزشمار → برچسب کوچک زیر آن؛ تپ دوباره → پنهان */
     .price-wrap { position: relative; }
     .age-src { position: absolute; top: calc(100% + 1px); left: 0; z-index: 6; max-width: 190px; padding: 1px 7px; border-radius: 999px; background: #0f172a; color: #fff; font-size: 9.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; box-shadow: 0 2px 6px rgba(15, 23, 42, .18); }
@@ -884,6 +900,11 @@
     .nr-tbl input[readonly] { background: #f1f5f9; }
     .nr-meta { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.7; word-break: break-word; }
     .nr-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .nr-card.nr-q { opacity: .75; border-color: #93c5fd; background: #f8fbff; }
+    .nr-card.nr-q .nr-tbl { pointer-events: none; }
+    .nr-qchip { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 800; }
+    .nr-qchip.nr-qrun { background: #dcfce7; color: #166534; }
+    .nr-err { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: #fee2e2; color: #991b1b; font-size: 12px; line-height: 1.7; }
     .nr-done { font-size: 12px; color: var(--muted); padding: 6px 0; border-bottom: 1px dashed var(--line); }
     .home-tickets { background: #ecfdf5; color: #064e3b; border-color: #059669; }
     /* ===== بخش «تیکت‌ها» (TicketList.js؛ 1405/09/15) ===== */
@@ -3551,6 +3572,7 @@
     function markFresh_(field, key) {
       markForecast_(field, key);
       var d = freshDate_(key);
+      (state.priceKeys = state.priceKeys || {})[field] = String(key || '').trim();
       if (d) { state.priceDates[field] = d; markSource_(field, key, d); }
       var n = naDate_(key);
       if (n && puNaActive(n, d)) state.priceNA[field] = n;
@@ -3588,7 +3610,7 @@
         var n = naDate_(k);
         if (n && puNaActive(n, d)) na = n;
       });
-      if (best) { state.priceDates[field] = best; markSource_(field, bestKey, best); }
+      if (best) { state.priceDates[field] = best; markSource_(field, bestKey, best); (state.priceKeys = state.priceKeys || {})[field] = String(bestKey).trim(); }
       if (na) state.priceNA[field] = na;
     }
     // دستمزد: «دستمزد <قلم>/<نوع>/<نفر>» (ALL_SYNC_WAGE_ROWS_ سرور)؛ نفر همان سرستون M2:U2 که pickWage انتخاب کرد
@@ -3709,6 +3731,7 @@
       state.priceForecast = {};
       state.priceSources = {};
       state.priceDocs = {};
+      state.priceKeys = {};
       if (!eng) return prices;
 
       var motor = findMotor(values);
@@ -8071,6 +8094,41 @@
       return '<div class="nr-tbl-wrap"><table class="nr-tbl"><thead><tr>' + cells.map(function (c) { return '<th>' + nrEsc(c.name) + (c.key ? ' 🔑' : '') + '</th>'; }).join('') +
         '</tr></thead><tbody><tr>' + cells.map(function (c) { return '<td>' + c.html + '</td>'; }).join('') + '</tr></tbody></table></div>';
     }
+    // صف ثبت (تیکت ۵۳۰، 1405/10/02؛ NewRows.js): تأیید = رفتن در صف سرور؛ فقط همان کارت عوض می‌شود تا ویرایش بقیهٔ کارت‌ها نپرد.
+    function nrQ_(id) { return ((nrState.data && nrState.data.queue) || []).filter(function (x) { return x.id === id; })[0] || null; }
+    function nrFoot_(p) {
+      var q = nrQ_(p.id);
+      if (q && q.st !== 'err') {
+        return '<div class="nr-actions"><span class="nr-qchip' + (q.st === 'run' ? ' nr-qrun' : '') + '">' + (q.st === 'run' ? 'در حال ثبت…' : 'در صف ثبت' + (q.pos ? ' · نوبت ' + puFa(q.pos) : '')) + '</span>' +
+          (q.st === 'run' ? '' : '<button class="btn btn-ghost" type="button" data-nr-cancel="' + nrEsc(p.id) + '">لغو از صف</button>') + '</div>';
+      }
+      return (q ? '<div class="nr-err">ثبت نشد: ' + nrEsc(q.err) + '</div>' : '') +
+        '<div class="nr-actions"><button class="btn btn-main" type="button" data-nr-ok="' + nrEsc(p.id) + '">تایید انتقال</button>' +
+        '<button class="btn btn-ghost" type="button" data-nr-no="' + nrEsc(p.id) + '">رد</button></div>';
+    }
+    function nrCard_(id) {
+      var all = document.querySelectorAll('#nr-body .nr-card');
+      for (var i = 0; i < all.length; i++) if (all[i].getAttribute('data-nr-id') === id) return all[i];
+      return null;
+    }
+    function nrPaintQueue_() {
+      ((nrState.data && nrState.data.pending) || []).forEach(function (p) {
+        var card = nrCard_(p.id), foot = card && card.querySelector('.nr-foot');
+        if (!foot) return;
+        var q = nrQ_(p.id), on = !!(q && q.st !== 'err'), html = nrFoot_(p);
+        card.classList.toggle('nr-q', on);
+        card.querySelectorAll('.nr-tbl input, .nr-tbl select').forEach(function (i) { i.disabled = on; });
+        if (foot._h !== html) { foot.innerHTML = html; foot._h = html; }
+      });
+    }
+    function nrCount_() {
+      var n = nrState.data ? nrState.data.pending.length : 0;
+      var c = document.getElementById('count-nr');
+      if (c) c.textContent = n ? puFa(n) + ' کلید در انتظار بررسی' : 'کلیدی در انتظار بررسی نیست';
+    }
+    function nrDoneHtml_(p) {
+      return '<div class="nr-done">' + nrEsc(p.status) + ' · ' + nrEsc(p.cat) + ' · ' + nrEsc(p.key) + ' · ' + nrEsc(p.done) + (p.note ? ' — ' + nrEsc(p.note) : '') + '</div>';
+    }
     function nrRender() {
       var d = nrState.data;
       var body = document.getElementById('nr-body');
@@ -8078,28 +8136,73 @@
       var html = '';
       if (!d.pending.length) html += '<div class="empty">کلیدی در انتظار بررسی نیست.</div>';
       d.pending.forEach(function (p) {
+        var q = nrQ_(p.id), ed = (q && q.edits) || {};
+        if (Array.isArray(ed.cols) && ed.cols.length) p = Object.assign({}, p, { cols: ed.cols, price: ed.price || p.price, kw: ed.kw || p.kw });
         html += '<div class="nr-card" data-nr-id="' + nrEsc(p.id) + '">' +
           '<div class="nr-head"><span class="nr-tag">' + nrEsc(p.cat) + '</span>' + nrEsc(p.brand) + '</div>' +
           '<div class="nr-key">' + (p.manual && /^نام: /.test(p.key) ? 'کلید پس از کامل کردن خانه‌های 🔑 ساخته می‌شود' : 'کلید: ' + nrEsc(p.key)) + '</div>' +
           nrFields(p) +
           '<div class="nr-meta">نام در لیست: ' + nrEsc(p.name) + '<br>منبع: ' + nrEsc(p.source) + ' · ' + nrEsc(p.date) +
           (p.doc ? ' · <a href="' + nrEsc(p.doc) + '" target="_blank" rel="noopener">سند</a>' : '') + '</div>' +
-          '<div class="nr-actions"><button class="btn btn-main" type="button" data-nr-ok="' + nrEsc(p.id) + '">تایید انتقال</button>' +
-          '<button class="btn btn-ghost" type="button" data-nr-no="' + nrEsc(p.id) + '">رد</button></div></div>';
+          '<div class="nr-foot">' + nrFoot_(p) + '</div></div>';
       });
-      if (d.done.length) {
-        html += '<h3 style="margin:16px 0 6px;font-size:14px;color:var(--navy)">تعیین تکلیف‌شده‌های اخیر</h3>';
-        d.done.forEach(function (p) {
-          html += '<div class="nr-done">' + nrEsc(p.status) + ' · ' + nrEsc(p.cat) + ' · ' + nrEsc(p.key) + ' · ' + nrEsc(p.done) + (p.note ? ' — ' + nrEsc(p.note) : '') + '</div>';
-        });
-      }
+      html += '<div id="nr-dones">' + (d.done.length ? '<h3 style="margin:16px 0 6px;font-size:14px;color:var(--navy)">تعیین تکلیف‌شده‌های اخیر</h3>' + d.done.map(nrDoneHtml_).join('') : '') + '</div>';
       body.innerHTML = html;
+      nrPaintQueue_();
+      nrWatch_();
     }
     function nrFindP(id) { return ((nrState.data && nrState.data.pending) || []).filter(function (p) { return p.id === id; })[0] || null; }
+    function nrRemoveCard_(id, status) {
+      var d = nrState.data, p = nrFindP(id), card = nrCard_(id);
+      if (!d || !p) return;
+      d.pending = d.pending.filter(function (x) { return x.id !== id; });
+      d.done.unshift(Object.assign({}, p, { status: status, done: todayJalali(), note: '' }));
+      if (card && card.parentNode) card.parentNode.removeChild(card);
+      var box = document.getElementById('nr-dones');
+      if (box) box.innerHTML = '<h3 style="margin:16px 0 6px;font-size:14px;color:var(--navy)">تعیین تکلیف‌شده‌های اخیر</h3>' + d.done.map(nrDoneHtml_).join('');
+      nrCount_();
+    }
+    function nrSetQueue_(queue, recent) {
+      var d = nrState.data;
+      if (!d) return;
+      var sending = nrState.sending || {};
+      var next = (queue || []).slice();
+      (d.queue || []).forEach(function (q) {
+        if (next.some(function (x) { return x.id === q.id; })) return;
+        if (sending[q.id] || q.local) { next.push(q); return; } // هنوز به سرور نرسیده یا همان‌جا خطا گرفته
+        var r = (recent || []).filter(function (x) { return x.id === q.id; })[0];
+        if (!r) return;
+        toast('ردیف ' + puFa(r.row) + ' به جدول اضافه شد' + (r.priceOk ? ' و قیمت ثبت شد' : '؛ قیمت ثبت نشد: ' + (r.priceError || '')) +
+          (r.formAdded && r.formAdded.length ? '؛ به فهرست فرم فروش اضافه شد: ' + r.formAdded.join('، ') : '') +
+          (r.findSettled ? '؛ یافتهٔ پرایس فایندر «تعیین تکلیف شد»' : ''), !r.priceOk);
+        nrRemoveCard_(q.id, 'ثبت شد');
+      });
+      d.queue = next;
+      nrPaintQueue_();
+    }
+    // تا صف خالی نشده هر ۵ ثانیه وضعیت سرور؛ اگر سرور در حال اجرا نیست همان‌جا اجرای صف صدا زده می‌شود
+    function nrWatch_() {
+      if (nrState.timer) return;
+      if (!((nrState.data && nrState.data.queue) || []).some(function (q) { return q.st !== 'err'; })) return;
+      nrState.timer = setTimeout(function () {
+        runGasQuiet('newRowQueueStatus').then(function (s) {
+          nrState.timer = null;
+          if (!s || !s.ok) return nrWatch_();
+          nrSetQueue_(s.queue, s.recent);
+          if (!s.running && s.queue.some(function (q) { return q.st !== 'err'; })) nrRun_();
+          nrWatch_();
+        }).catch(function () { nrState.timer = null; nrWatch_(); });
+      }, 5000);
+    }
+    function nrRun_() {
+      if (nrState.run && Date.now() - nrState.run < 60000) return;
+      nrState.run = Date.now();
+      runGasQuiet('runNewRowQueue').then(function () { nrState.run = 0; }, function () { nrState.run = 0; });
+    }
     function nrApprove(id, btn) {
       var p = nrFindP(id);
       var card = btn.closest('.nr-card');
-      if (!p || !card || nrState.busy) return;
+      if (!p || !card) return;
       var cols = p.cols.slice();
       card.querySelectorAll('[data-nr-col]').forEach(function (inp) {
         var i = Number(inp.getAttribute('data-nr-col'));
@@ -8111,33 +8214,44 @@
       var priceRaw = card.querySelector('[data-nr-price]').value.replace(/[۰-۹]/g, function (x) { return String(x.charCodeAt(0) - 0x06F0); }).replace(/[,،٬\s]/g, '');
       var price = Number(priceRaw);
       if (!(price > 0)) { toast('قیمت معتبر نیست'); return; }
-      if (!confirm('این ردیف در آخرین ردیف جدول ' + p.cat + ' درج، کلیدش ساخته و قیمتش ثبت شود؟')) return;
-      nrState.busy = true;
-      btn.disabled = true;
-      btn.textContent = 'در حال ثبت...';
       var edits = { cols: cols, price: price };
       if (kwSel) edits.kw = kwSel.value;
-      runGas('approveNewRowProposal', id, edits).then(function (r) {
-        nrState.busy = false;
-        if (!r || !r.ok) throw new Error((r && r.error) || 'ثبت نشد');
-        toast('ردیف ' + puFa(r.row) + ' به جدول اضافه شد' + (r.priceOk ? ' و قیمت ثبت شد' : '؛ قیمت ثبت نشد: ' + (r.priceError || '')) +
-          (r.formAdded && r.formAdded.length ? '؛ به فهرست فرم فروش اضافه شد: ' + r.formAdded.join('، ') : '') +
-          (r.findSettled ? '؛ یافتهٔ پرایس فایندر «تعیین تکلیف شد»' : ''));
-        nrLoad();
+      var d = nrState.data;
+      d.queue = (d.queue || []).filter(function (q) { return q.id !== id; });
+      d.queue.push({ id: id, st: 'wait', pos: d.queue.filter(function (q) { return q.st === 'wait'; }).length + 1, edits: edits });
+      (nrState.sending = nrState.sending || {})[id] = true;
+      nrPaintQueue_();
+      // فرستادن‌ها پشت سر هم: ترتیب نوبت همان ترتیب تپ می‌ماند
+      nrState.chain = (nrState.chain || Promise.resolve()).then(function () { return runGasQuiet('queueNewRowProposal', id, edits); }).then(function (r) {
+        delete nrState.sending[id];
+        if (!r || !r.ok) throw new Error((r && r.error) || 'در صف نرفت');
+        nrSetQueue_(r.queue);
+        nrRun_();
+        nrWatch_();
       }).catch(function (e) {
-        nrState.busy = false;
-        btn.disabled = false;
-        btn.textContent = 'تایید انتقال';
-        toast(e.message || String(e));
+        delete nrState.sending[id];
+        d.queue = (d.queue || []).filter(function (q) { return q.id !== id; });
+        d.queue.push({ id: id, st: 'err', local: true, err: e.message || String(e), edits: edits });
+        nrPaintQueue_();
+        toast(e.message || String(e), true);
       });
+      bgTrack(nrState.chain);
+    }
+    function nrCancel_(id, btn) {
+      btn.disabled = true;
+      nrState.chain = (nrState.chain || Promise.resolve()).then(function () { return runGasQuiet('cancelNewRowQueue', id); }).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'لغو نشد');
+        nrState.data.queue = (nrState.data.queue || []).filter(function (q) { return q.id !== id; });
+        nrSetQueue_(r.queue);
+      }).catch(function (e) { btn.disabled = false; toast(e.message || String(e), true); });
     }
     function nrReject(id, btn) {
-      if (nrState.busy || !confirm('این پیشنهاد رد شود؟')) return;
+      if (!confirm('این پیشنهاد رد شود؟')) return;
       btn.disabled = true;
       runGas('rejectNewRowProposal', id).then(function (r) {
         if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
         if (r.findSettled) toast('همهٔ ردیف‌های بی‌کلید یافته تعیین تکلیف شد؛ برچسب یافته «تعیین تکلیف شد» شد');
-        nrLoad();
+        nrRemoveCard_(id, 'رد شد');
       }).catch(function (e) { btn.disabled = false; toast(e.message || String(e)); });
     }
     document.addEventListener('click', function (ev) {
@@ -8146,7 +8260,9 @@
       var ok = t.closest('[data-nr-ok]');
       if (ok) { nrApprove(ok.getAttribute('data-nr-ok'), ok); return; }
       var no = t.closest('[data-nr-no]');
-      if (no) nrReject(no.getAttribute('data-nr-no'), no);
+      if (no) { nrReject(no.getAttribute('data-nr-no'), no); return; }
+      var cq = t.closest('[data-nr-cancel]');
+      if (cq) nrCancel_(cq.getAttribute('data-nr-cancel'), cq);
     });
 
     // ===== قیمت سایت‌ها (سرور: SiteCrawler.js؛ 1405/09/22) =====
@@ -9840,6 +9956,7 @@
       // کلید «قیمت دستی» فرم شیت (FormManualPrice.js): کارت تازه قیمت دستی کارت قبلی را در شیت پاک می‌کند
       state.manualCardKey = state.customNew ? 'custom|' + Date.now() : String(state.salesperson || '') + '|' + String(state.row || '');
       state.manualPrices = {};
+      fcClose_();
       closeManualPrice();
       var destWrap = document.getElementById('custom-dest-wrap');
       if (destWrap) destWrap.style.display = state.customNew ? '' : 'none';
@@ -9903,6 +10020,7 @@
           var t = ev.target && ev.target.closest ? ev.target.closest('.age') : ev.target;
           if (!t || !t.classList || !t.classList.contains('age') || !t.id || t.id.indexOf('age-') !== 0) return;
           toggleAgeSource_(t.id.slice(4));
+          fcToggle_(t.id.slice(4));
         };
       }
     }
@@ -10377,6 +10495,7 @@
     // ===== منبع قیمت روی کپسول روزشمار (1405/09/09) =====
     // یک برچسب در هر لحظه؛ تپ روی همان کپسول پنهانش می‌کند، تپ روی کپسول دیگر به آن قلم می‌رود.
     function ageSourceText_(key) {
+      if (fcManual_(key)) return 'منبع: پیش‌بینی، فقط همین فرم';
       if (manualPriceOf(key) != null) return 'منبع: دستی مدیر';
       var s = state.priceSources && state.priceSources[key];
       if (s) return 'منبع: ' + s;
@@ -10430,6 +10549,151 @@
       state.ageSrcOpen = key;
     }
 
+    // ===== پیش‌بینی قیمت هر ردیف فرم (تیکت ۵۲۹، 1405/10/02) =====
+    // تپ روی کپسول روزشمار (هر قیمتی که مال امروز نیست): نوار باریک زیر همان ردیف، از قیمت ثبت‌شده تا قیمت امروز.
+    // «فقط همین فرم» = قیمت دستی همین کارت با نشان بنفش؛ «برای همه» = تأیید پیش‌بینی روی جدول قیمت‌ها (PriceForecast.js).
+    var fcCache_ = {};
+    function fcStore_() { try { return JSON.parse(localStorage.getItem('mzFcManual') || '{}') || {}; } catch (e) { return {}; } }
+    function fcId_(key) { return String(state.manualCardKey || '') + '|' + key; }
+    function fcManual_(key) {
+      var v = manualPriceOf(key);
+      return v != null && v > 0 && fcStore_()[fcId_(key)] === v;
+    }
+    function fcRemember_(key, value) {
+      var m = fcStore_(), id = fcId_(key);
+      delete m[id];
+      if (value) m[id] = value;
+      Object.keys(m).slice(0, -80).forEach(function (k) { delete m[k]; });
+      try { localStorage.setItem('mzFcManual', JSON.stringify(m)); } catch (e) {}
+    }
+    function fcClose_() {
+      state.fcOpen = '';
+      var old = document.querySelectorAll ? document.querySelectorAll('#form-fields .fc-strip') : [];
+      for (var i = 0; i < old.length; i++) if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
+    }
+    function fcToday_(key) {
+      var info = usdChangeInfo((state.priceDates || {})[key]);
+      var d = usdEnDigits_(String((state.priceDates || {})[key] || '')), t = usdEnDigits_(todayJalali());
+      return !d || d >= t ? null : (info || { pct: null });
+    }
+    function fcToggle_(key) {
+      var was = state.fcOpen === key;
+      fcClose_();
+      if (was) return;
+      var fc = (state.priceForecast || {})[key];
+      var active = fc && fc.active;
+      if (state.priceNA && state.priceNA[key]) return;
+      if (!active && !fcManual_(key) && (manualPriceOf(key) != null || !fcToday_(key))) return;
+      var age = document.getElementById('age-' + key);
+      var row = age && age.closest ? age.closest('.calc-row') : null;
+      if (!row) return;
+      state.fcOpen = key;
+      var box = document.createElement('div');
+      box.className = 'fc-strip';
+      box.setAttribute('data-fc', key);
+      row.parentNode.insertBefore(box, row.nextSibling);
+      fcRender_(box, key);
+    }
+    function fcTable_(key) {
+      var t = state.tablePrices ? parseNum(state.tablePrices[key]) : 0;
+      if (t > 0) return t;
+      var el = document.getElementById('p-' + key);
+      return manualPriceOf(key) == null && el ? parseNum(el.getAttribute('data-raw') || el.value) || 0 : 0;
+    }
+    function fcLineHtml_(from, fromLabel, to, pct) {
+      return '<div class="fc-line"><div class="fc-end"><b>' + (from ? fmtPrice(from) : '—') + '</b>' + escapeHtml(fromLabel) + '</div>' +
+        '<div class="fc-road">' + (pct == null ? '' : '<i>' + usdPctText_(Math.round(pct * 10) / 10) + '</i>') + '</div>' +
+        '<div class="fc-end fc-to"><b>' + fmtPrice(to) + '</b>پیش‌بینی امروز</div></div>';
+    }
+    function fcRender_(box, key) {
+      var date = (state.priceDates || {})[key] || '';
+      var fc = (state.priceForecast || {})[key];
+      var table = fcTable_(key);
+      if (fcManual_(key)) {
+        var mv = manualPriceOf(key);
+        box.innerHTML = fcLineHtml_(table, 'قیمت جدول ' + puFa(date), mv, table ? (mv / table - 1) * 100 : null) +
+          '<div class="fc-how">این قیمت فقط در همین فرم است.</div><div class="fc-btns"><button type="button" class="fc-back" data-fc-act="undo">برگشت به قیمت جدول</button></div>';
+        return;
+      }
+      if (fc && fc.active) {
+        box.innerHTML = fcLineHtml_(fc.real, 'قیمت واقعی ' + puFa(date), fc.p, fc.real ? (fc.p / fc.real - 1) * 100 : null) +
+          '<div class="fc-how">تأیید ' + puFa(fc.d || '') + '؛ در جدول قیمت‌ها برای همه نشسته است.</div>' +
+          '<div class="fc-btns"><button type="button" class="fc-back" data-fc-act="revert">برگشت به قیمت واقعی برای همه</button></div>';
+        return;
+      }
+      var k = (state.priceKeys || {})[key] || '';
+      var hit = k && fcCache_[k];
+      if (k && !hit) {
+        box.innerHTML = '<div class="fc-how">در حال محاسبهٔ پیش‌بینی…</div>';
+        runGasQuiet('getItemForecast', k).then(function (r) { fcCache_[k] = r || {}; }, function (e) { fcCache_[k] = { why: (e && e.message) || 'پاسخ نیامد', retry: true }; }).then(function () {
+          if (state.fcOpen === key && box.parentNode) fcRender_(box, key);
+          if (fcCache_[k] && fcCache_[k].retry) delete fcCache_[k];
+        });
+        return;
+      }
+      var f = hit && hit.forecast;
+      var to = 0, how = '', all = false;
+      if (f && f.forecast > 0) {
+        // ردیفی که از چند قیمت یا تعداد ساخته می‌شود: همان نسبت رشد روی مبلغ خود ردیف
+        to = f.price && table && Math.abs(table - f.price) > 1 ? Math.round(table * f.forecast / f.price / 10000) * 10000 : f.forecast;
+        how = f.method + ' (' + (f.peers || []).join('، ') + ') · اطمینان ' + f.confidence + ((f.warns || []).length ? ' · ⚠ ' + f.warns.join('؛ ') : '');
+        all = true;
+      } else {
+        var usd = fcToday_(key);
+        if (usd && usd.pct != null && table) {
+          to = Math.round(table * (1 + usd.pct / 100) / 10000) * 10000;
+          how = 'تخمین با رشد دلار از روز ثبت قیمت. پیش‌بینی با برندهای هم‌وزن نشد: ' + ((hit && hit.why) || 'کلید قیمت ندارد');
+        }
+      }
+      if (!to) { box.innerHTML = '<div class="fc-how">برای این ردیف پیش‌بینی ممکن نیست' + (hit && hit.why ? ': ' + escapeHtml(hit.why) : '') + '</div>'; return; }
+      box.setAttribute('data-to', to);
+      var one = state.formMode === 'package' ? '' : '<button type="button" data-fc-act="one">فقط همین فرم</button>';
+      box.innerHTML = fcLineHtml_(table, 'ثبت ' + puFa(date), to, table ? (to / table - 1) * 100 : null) +
+        '<div class="fc-how">' + escapeHtml(how) + '</div><div class="fc-btns">' + one +
+        (all ? '<button type="button" class="fc-all" data-fc-act="all">برای همه در جدول قیمت‌ها</button>' : '') + '</div>';
+    }
+    function fcRecalc_() {
+      try { applyLocalCalc(); } catch (e) { refreshTotals(); }
+    }
+    function fcAct_(box, act, btn) {
+      var key = box.getAttribute('data-fc');
+      var k = (state.priceKeys || {})[key] || '';
+      if (act === 'one') {
+        var to = Number(box.getAttribute('data-to'));
+        if (!(to > 0)) return;
+        (state.manualPrices = state.manualPrices || {})[key] = to;
+        fcRemember_(key, to);
+        fcClose_();
+        fcRecalc_();
+        toast('قیمت پیش‌بینی فقط در همین فرم نشست');
+      } else if (act === 'undo') {
+        state.manualPrices[key] = null;
+        fcRemember_(key, 0);
+        fcClose_();
+        fcRecalc_();
+        toast('قیمت جدول برگشت');
+      } else {
+        var apply = act === 'all';
+        if (!k || !confirm(apply ? 'قیمت پیش‌بینی این قطعه در جدول قیمت‌ها برای همهٔ فرم‌ها و بازاریاب‌ها بنشیند؟ با رسیدن قیمت واقعی خودش جایگزین می‌شود.' : 'قیمت واقعی قبلی این قطعه برای همه برگردد؟')) return;
+        btn.disabled = true;
+        btn.textContent = 'در حال ثبت…';
+        bgTrack(runGas(apply ? 'applyPriceForecast' : 'revertPriceForecast', { keys: [k], staleDays: 0 }).then(function (r) {
+          if (apply ? !r.applied : !r.reverted) throw new Error((((r.results || [])[0]) || {}).error || 'ثبت نشد');
+          fcCache_ = {};
+          if (state.fcOpen === key) fcClose_();
+          toast(apply ? 'پیش‌بینی در جدول قیمت‌ها نشست؛ برای همه' : 'قیمت واقعی برای همه برگشت');
+          return refreshEngine_(true);
+        }).catch(function (e) {
+          if (box.parentNode) fcRender_(box, key);
+          toast('انجام نشد: ' + ((e && e.message) || ''), true);
+        }));
+      }
+    }
+    document.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-fc-act]') : null;
+      if (b) fcAct_(b.closest('.fc-strip'), b.getAttribute('data-fc-act'), b);
+    });
+
     function applyAgeBadges(fromUsd) {
       var dates = state.priceDates || {};
       var stats = { count: 0, warn: 0, bad: 0, max: null };
@@ -10443,6 +10707,7 @@
         var fcast = state.priceForecast && state.priceForecast[f.key];
         var manualV = manualPriceOf(f.key);
         if (na) info = { cls: 'age-old', text: 'ناموجود', title: PU_NA_TEXT + ' · ثبت ' + na + ' — برند دیگری انتخاب کنید' };
+        else if (manualV != null && fcManual_(f.key)) { info = { cls: 'age-forecast', text: 'پیش‌بینی', title: 'قیمت پیش‌بینی، فقط در همین فرم — برای برگشت روی همین کپسول بزنید' }; fcast = null; }
         else if (manualV != null) { info = { cls: 'age-manual', text: 'دستی', title: 'قیمت دستی مدیر (جای قیمت جدول) — برای تغییر روی قیمت بزنید' }; fcast = null; }
         else if (fcast && fcast.active) info = { cls: 'age-forecast', text: fcast.s === 'منقضی' ? 'پیش‌بینی منقضی' : 'پیش‌بینی',
           title: 'قیمت پیش‌بینی (تأیید ' + (fcast.d || '') + ')؛ قیمت واقعی قبلی ' + (fcast.real ? formatShortPathPrice(fcast.real) : 'نداشت') + ' · تاریخ قیمت واقعی ' + (dates[f.key] || '—') };
@@ -10494,6 +10759,7 @@
         var na = state.priceNA && state.priceNA[f.key];
         if (el.classList) el.classList.toggle('price-na', !!na);
         if (el.classList) el.classList.toggle('price-manual', manualPriceOf(f.key) != null && !na);
+        if (el.classList) el.classList.toggle('price-fc', fcManual_(f.key) && !na);
         if (na) { el.value = PU_NA_TEXT; el.title = PU_NA_TEXT + ' (ثبت ' + na + ')'; }
         else if (el.title) el.title = '';
       });
