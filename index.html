@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261223204755">
+  <meta name="x-build" content="20261223210650">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261223204755" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261223210650" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3048,6 +3048,17 @@
     function isHyd(values) {
       return motorKind(values).indexOf('هیدرولیک') >= 0;
     }
+    // «پیش فرض» ریل درخواستی = سایز جدول «تعداد ریل» برای نوع، توقف و ظرفیت (همان '_Calc'!B38 شیت؛ railDefaultPick_ در RailTypes.js)
+    function railDefaultSize(values, eng) {
+      var hyd = String(values.system || '').trim() === 'هیدرولیک', cap = Number(values.caps) || 0;
+      var list = (eng.railDefaults || {})[(hyd ? 'هیدرولیک' : 'سایر') + '|' + String(values.stop || '').trim()] || [], up = null, down = null;
+      list.forEach(function (x) {
+        if (x[0] >= cap) { if (!up || x[0] < up[0]) up = x; }
+        else if (!down || x[0] > down[0]) down = x;
+      });
+      return (up || down || [0, (eng.railSizes || [])[0] || ''])[1];
+    }
+
     function carSlingForCabin(values, eng) {
       var system = String((values && values.system) || '').trim();
       var input = String((values && values.input) || '').trim();
@@ -3837,7 +3848,7 @@
       prices.carSling = fmtPrice(roundToman(carSlingForCabin(values, eng)));
       if (parseNum(prices.carSling) > 0) markFresh_('carSling', carSlingFreshKey_(values));
 
-      var railSize = values.requestedRail === 'پیش فرض' ? (eng.railSizes[0] || '') : values.requestedRail;
+      var railSize = values.requestedRail === 'پیش فرض' ? railDefaultSize(values, eng) : values.requestedRail;
       var rail = null;
       (eng.rails || []).some(function (r) {
         if (eq(r.name, values.rail)) { rail = r; return true; }
