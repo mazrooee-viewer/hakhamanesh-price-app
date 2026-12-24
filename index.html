@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261224202332">
+  <meta name="x-build" content="20261224203818">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261224202332" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261224203818" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3149,26 +3149,27 @@
       if (t.indexOf('MR') >= 0) return 1;
       return 0;
     }
-    function lookupUpsPrice(values, eng) {
-      if (!values || values.ups !== 'دارد') return 0;
-      var panel = String(values.panelBrand || '');
-      var key = '';
-      if (panel.indexOf('پارس') >= 0) key = 'پارس';
-      else if (panel.indexOf('آریان') >= 0) key = 'آریان';
-      else if (panel.indexOf('آرکل') >= 0 || panel.indexOf('ارکل') >= 0) key = 'آرکل';
-      if (!key) return 0;
-      // هیدرولیک (تصمیم مدیر 1405/09/04): یک UPS برای همهٔ ظرفیت‌ها (ردیف «هیدرولیک» همان برند)
-      var cap = (String(values.system || '').trim() === 'هیدرولیک' || String(values.panelType || '').trim() === 'هیدرولیک')
-        ? 'هیدرولیک' : String(parseInt(values.caps, 10) || '');
-      if (!cap || cap === 'NaN') return 0;
-      var rows = (eng && eng.upsRows) || [];
-      for (var i = 0; i < rows.length; i++) {
-        var row = rows[i];
-        if (String(row.brand || '').trim() === key && (cap === 'هیدرولیک' ? row.cap === 'هیدرولیک' : String(parseInt(row.cap, 10)) === cap)) {
-          return row.price || 0;
-        }
+    // UPS (تیکت ۵۵۰، 1405/10/03؛ همان upsPickRow_ سرور در UpsRule.js): کاوا از توان تابلو (جدول «قانون UPS»)، قیمت از ردیف
+    // برند تابلو؛ برند بی‌قیمت → پارس همان کاوا. power: توان تابلو (ستون «نوع تابلو»ی موتور).
+    function upsPick_(values, eng, power) {
+      var out = { brand: '', kva: '', price: 0, key: '', fallback: false };
+      if (!values || values.ups !== 'دارد') return out;
+      var panel = String(values.panelBrand || '').trim();
+      if (!panel || panel === 'ندارد') return out;
+      out.brand = panel.indexOf('پارس') >= 0 ? 'پارس' : (/آرکل|ارکل|آرکیوب|ارکیوب|آرکد|ارکد/.test(panel) ? 'آریان آرکل' : (panel.indexOf('آریان') >= 0 ? 'آریان' : 'پارس'));
+      if (String(values.system || '').trim() === 'هیدرولیک' || String(values.panelType || '').trim() === 'هیدرولیک') out.kva = 'هیدرولیک';
+      else {
+        var kw = parseFloat(String(power == null ? '' : power).replace('/', '.')) || 0;
+        var rule = ((eng && eng.upsRule) || []).slice().sort(function (a, b) { return a[0] - b[0]; });
+        if (!rule.length) rule = [[7.5, 1.5], [11, 2], [30, 3]];
+        if (kw > 0) out.kva = String((rule.filter(function (x) { return kw <= x[0]; })[0] || rule[rule.length - 1])[1]);
       }
-      return 0;
+      if (!out.kva) return out;
+      var find = function (b) { return ((eng && eng.upsRows) || []).filter(function (r) { return r.brand === b && String(r.kva) === out.kva && r.price > 0; })[0]; };
+      var hit = find(out.brand);
+      if (!hit) { hit = find('پارس'); out.fallback = !!hit; }
+      if (hit) { out.price = hit.price; out.key = hit.key || ''; }
+      return out;
     }
     // === DOOR_COVER_FACTOR_START ===
     function doorCoverFactor(values, lux) {
@@ -3611,23 +3612,7 @@
       var n = naDate_(key);
       if (n && puNaActive(n, d)) state.priceNA[field] = n;
     }
-    // روزشمار UPS / کارسلینگ (کلید ستون L تب All): «UPS/برند/توان/ظرفیت» یا «UPS/برند/هیدرولیک»، «کارسلینگ/کششی|هیدرولیک/ظرفیت»
-    function upsFreshKey_(values) {
-      var panel = String(values.panelBrand || '');
-      var brand = panel.indexOf('پارس') >= 0 ? 'پارس' : (panel.indexOf('آریان') >= 0 ? 'آریان' : ((panel.indexOf('آرکل') >= 0 || panel.indexOf('ارکل') >= 0) ? 'آرکل' : ''));
-      if (!brand) return '';
-      var hyd = String(values.system || '').trim() === 'هیدرولیک' || String(values.panelType || '').trim() === 'هیدرولیک';
-      if (hyd) return 'UPS/' + brand + '/هیدرولیک';
-      var cap = String(parseInt(values.caps, 10) || '');
-      var map = (state.engine && state.engine.freshness) || {};
-      var pre = 'UPS/' + brand + '/', hit = '';
-      Object.keys(map).some(function (k) {
-        var t = String(k).trim();
-        if (t.indexOf(pre) === 0 && t.split('/').length === 4 && t.split('/')[3] === cap) { hit = t; return true; }
-        return false;
-      });
-      return hit;
-    }
+    // روزشمار کارسلینگ (کلید ستون L تب All): «کارسلینگ/کششی|هیدرولیک/ظرفیت»؛ کلید UPS را upsPick_ می‌دهد
     function carSlingFreshKey_(values) {
       var want = String(values.system || '').trim() === 'هیدرولیک' ? 'هیدرولیک' : 'کششی';
       return 'کارسلینگ/' + want + '/' + String(parseInt(values.caps, 10) || String(values.caps || '').trim());
@@ -3793,9 +3778,9 @@
         if (panel && power) markFresh_('panelBrand', panel.key + '/' + power);
       }
 
-      var upsAmount = lookupUpsPrice(values, eng);
-      prices.ups = values.ups === 'دارد' ? (upsAmount ? fmtPrice(upsAmount) : '-') : '';
-      if (upsAmount) markFresh_('ups', upsFreshKey_(values));
+      var upsHit = upsPick_(values, eng, power);
+      prices.ups = values.ups === 'دارد' ? (upsHit.price ? fmtPrice(upsHit.price) : '-') : '';
+      if (upsHit.price) markFresh_('ups', upsHit.key);
       prices.photocell = values.photocell === 'دارد' ? fmtPrice(eng.photocell) : '';
       if (values.photocell === 'دارد') markFresh_('photocell', eng.fixedKeys && eng.fixedKeys.photocell);
 
@@ -5855,7 +5840,7 @@
         out.open = by(function (n) { return n.replace(/ /g, '').split('=').indexOf(s) >= 0; });
         if (t.cat === 'دستمزد نصب' && key === 'installDoor' && s !== 'هیدرولیک') out.open = by(function (n) { return n === 'کششی'; });
       } else if (t.cat === 'UPS') {
-        out.open = by(function (n) { return !!n && ptNorm(vals.panelBrand).split(' ').indexOf(n) >= 0; });
+        out.open = by(function (n) { return !!n && n === ptNorm(upsPick_({ ups: 'دارد', panelBrand: vals.panelBrand }, null, 0).brand); });
       } else if (t.cat === 'قیمت ثابت') {
         out.open = by(function (n) { return n.indexOf(key === 'photocell' ? 'فوتوسل' : 'آهن کشی') >= 0; });
       } else out.open = by(function (n) { return n === v; });
@@ -8103,7 +8088,7 @@
       if (mx) {
         mx.forEach(function (name, i) {
           var g = (p.guess || []).indexOf(i) >= 0;
-          cells.push({ name: name, key: true, html: inp(i, g, i === 0 && !g && !p.manual) });
+          cells.push({ name: name, key: true, html: inp(i, g, false) }); // برند هم قابل ویرایش (تیکت ۵۴۸)
         });
       } else {
         var motor = p.cat === 'موتور';
@@ -8112,9 +8097,7 @@
         for (var i = 0; i < names.length; i++) {
           if (!names[i] || (!motor && i === 0)) continue; // ستون کلید تابلو فرمولی است؛ موتور: ستون کلید و قیمت نیست، «گونه» = ستون P
           var g = p.guess.indexOf(i) >= 0;
-          var bi = motor ? 0 : 1;
-          var ro = i === bi && nrState.data && String(p.cols[i] || '') !== ''; // برند عوض نمی‌شود (خالیِ پیش‌نویس دستی پر می‌شود)
-          cells.push({ name: names[i], key: keyCols.indexOf(i) >= 0, html: inp(i, g, ro) });
+          cells.push({ name: names[i], key: keyCols.indexOf(i) >= 0, html: inp(i, g, false) }); // برند هم قابل ویرایش (تیکت ۵۴۸)
         }
         if (!motor) {
           var kwOpts = '<option value="">—</option>' + (d.panelKws || []).map(function (k) {
@@ -8139,6 +8122,19 @@
       return (q ? '<div class="nr-err">ثبت نشد: ' + nrEsc(q.err) + '</div>' : '') +
         '<div class="nr-actions"><button class="btn btn-main" type="button" data-nr-ok="' + nrEsc(p.id) + '">تایید انتقال</button>' +
         '<button class="btn btn-ghost" type="button" data-nr-no="' + nrEsc(p.id) + '">رد</button></div>';
+    }
+    // عوض کردن نام برند (تیکت ۵۴۸، 1405/10/03): کلید بالای کارت همان لحظه با نام تازه نشان داده می‌شود؛ کلید نهایی را سرور از خانه‌ها می‌سازد.
+    function nrKeyWithBrand_(p, brand) {
+      var old = String((p.cat === 'تابلو فرمان' ? p.cols[1] : p.cols[0]) || p.brand || '').trim();
+      brand = String(brand || '').trim();
+      return old && brand && old !== brand ? String(p.key).split(old).join(brand) : String(p.key);
+    }
+    function nrBrandInput_(inp) {
+      var card = inp.closest && inp.closest('.nr-card'), p = card && nrFindP(card.getAttribute('data-nr-id'));
+      if (!p || Number(inp.getAttribute('data-nr-col')) !== (p.cat === 'تابلو فرمان' ? 1 : 0)) return;
+      var head = card.querySelector('.nr-brand'), key = card.querySelector('.nr-key');
+      if (head) head.textContent = inp.value.trim() || p.brand;
+      if (key && !/^نام: /.test(p.key)) key.textContent = 'کلید: ' + nrKeyWithBrand_(p, inp.value);
     }
     function nrCard_(id) {
       var all = document.querySelectorAll('#nr-body .nr-card');
@@ -8173,7 +8169,7 @@
         var q = nrQ_(p.id), ed = (q && q.edits) || {};
         if (Array.isArray(ed.cols) && ed.cols.length) p = Object.assign({}, p, { cols: ed.cols, price: ed.price || p.price, kw: ed.kw || p.kw });
         html += '<div class="nr-card" data-nr-id="' + nrEsc(p.id) + '">' +
-          '<div class="nr-head"><span class="nr-tag">' + nrEsc(p.cat) + '</span>' + nrEsc(p.brand) + '</div>' +
+          '<div class="nr-head"><span class="nr-tag">' + nrEsc(p.cat) + '</span><span class="nr-brand">' + nrEsc(p.brand) + '</span></div>' +
           '<div class="nr-key">' + (p.manual && /^نام: /.test(p.key) ? 'کلید پس از کامل کردن خانه‌های 🔑 ساخته می‌شود' : 'کلید: ' + nrEsc(p.key)) + '</div>' +
           nrFields(p) +
           '<div class="nr-meta">نام در لیست: ' + nrEsc(p.name) + '<br>منبع: ' + nrEsc(p.source) + ' · ' + nrEsc(p.date) +
@@ -8182,6 +8178,8 @@
       });
       html += '<div id="nr-dones">' + (d.done.length ? '<h3 style="margin:16px 0 6px;font-size:14px;color:var(--navy)">تعیین تکلیف‌شده‌های اخیر</h3>' + d.done.map(nrDoneHtml_).join('') : '') + '</div>';
       body.innerHTML = html;
+      body.oninput = function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-nr-col')) nrBrandInput_(e.target); };
+      body.querySelectorAll('[data-nr-col]').forEach(nrBrandInput_); // ویرایش مانده در صف
       nrPaintQueue_();
       nrWatch_();
     }
@@ -10791,10 +10789,14 @@
         setPriceCell(el, prices && prices[f.key] != null ? prices[f.key] : '');
         // قلم ناموجود: مبلغ واقعی در data-raw می‌ماند (جمع دست نمی‌خورد) ولی مدیر به‌جای قیمت همین عبارت را می‌بیند
         var na = state.priceNA && state.priceNA[f.key];
-        if (el.classList) el.classList.toggle('price-na', !!na);
+        // UPS «دارد» که هیچ قیمتی (حتی پارس) ندارد: «بدون قیمت» قرمز، نه باکس پنهان (تیکت ۵۵۰)
+        var upsEl = f.key === 'ups' && document.getElementById('f-ups');
+        var noUps = !na && !!upsEl && upsEl.value === 'دارد' && String(priceCellRaw(el)).trim() !== '' && parseNum(priceCellRaw(el)) === 0 && manualPriceOf('ups') == null;
+        if (el.classList) el.classList.toggle('price-na', !!na || noUps);
         if (el.classList) el.classList.toggle('price-manual', manualPriceOf(f.key) != null && !na);
         if (el.classList) el.classList.toggle('price-fc', fcManual_(f.key) && !na);
         if (na) { el.value = PU_NA_TEXT; el.title = PU_NA_TEXT + ' (ثبت ' + na + ')'; }
+        else if (noUps) { el.value = 'بدون قیمت'; el.title = 'جدول UPS برای توان این تابلو قیمت ندارد'; }
         else if (el.title) el.title = '';
       });
       syncZeroDefaultPriceBoxes();
