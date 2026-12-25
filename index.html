@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261225141206">
+  <meta name="x-build" content="20261225142400">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -288,7 +288,7 @@
 (function () {
   var GAS = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
   var SERVER = "https://api.hlift.ir/rpc";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","startPriceFinderHistory","stopPriceFinderHistory","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600, getFastLayerConfig: 3600 };
   var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPriceForecast":true,"getItemForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPriceFinderResult":true,"getPackageWatch":true,"listPriceSources":true};
   // هر اپ کلید خودش را دارد: باز کردن لینک بازاریاب در مرورگر مدیر، کلید مدیر را عوض نمی‌کند (1405/10/02).
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225141206" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225142400" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1679,11 +1679,8 @@
         </button>
 
         <!-- دکمهٔ «مسیر کوتاه» حذف شد (تیکت ۴۴۱، 1405/09/10): ثبت قیمت و «تعویض کالا» در زبانهٔ روزانهٔ «به روز رسانی قیمت ها» است -->
-        <!-- فقط روی دستگاه مدیر دیده می‌شود (AppsHub.html) -->
-        <button class="home-btn home-apps" type="button" onclick="hubOpen()" hidden>
-          اپ‌ها
-          <span class="count">بررسی اپ‌های دیگر بدون توقف صف صدور</span>
-        </button>
+        <!-- دکمهٔ هر اپ جدا (تیکت ۵۵۶)؛ فقط روی دستگاه مدیر دیده می‌شود و AppsHub.html دکمه‌ها را همین‌جا می‌سازد -->
+        <span id="hub-home-anchor" hidden></span>
         <button class="home-btn home-tables" type="button" onclick="openPriceTables()">
           جداول قیمت
           <span class="count">موتور، تابلو، درب، ریل، کابین و … — ویرایش همهٔ جداول</span>
@@ -6449,14 +6446,19 @@
       fdRbRender(b.rubika);
       fdRenderFinds();
       var chans = b.channels || [];
+      var hist = b.history || {};
       var lbl = function (map, k) { return (b.options && b.options[map] && b.options[map][k]) || k; };
       document.getElementById('fd-channels').innerHTML = chans.length ? chans.map(function (c) {
         return '<div class="fd-ch' + (c.on ? '' : ' off') + '"><div class="fd-ch-name">' + escapeHtml(c.title) + '<span class="fd-plat">' + escapeHtml(c.platformLabel || c.platform) + '</span></div>' +
-          '<div class="fd-ch-acts">' + (c.pollable ? '<button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', false)">بررسی</button><button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', true)" title="آخرین لیست منتشرشده همین الآن پردازش شود">آخرین لیست</button>' : '') +
+          '<div class="fd-ch-acts">' + (c.pollable ? '<button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', false)">بررسی</button><button class="fd-mini" type="button" onclick="fdRunNow(' + c.row + ', true)" title="آخرین لیست منتشرشده همین الآن پردازش شود">آخرین لیست</button>' +
+            (hist[c.row] && hist[c.row].active
+              ? '<button class="fd-mini" type="button" onclick="fdHistory(' + c.row + ', false)" title="بایگانی کل کانال متوقف شود">توقف بایگانی</button>'
+              : '<button class="fd-mini" type="button" onclick="fdHistory(' + c.row + ', true)" title="همهٔ پست‌های قدیمی کانال فقط بایگانی شوند؛ قیمتی ثبت نمی‌شود">کل کانال</button>') : '') +
           '<button class="fd-mini" type="button" onclick="fdEdit(' + c.row + ')">ویرایش</button></div>' +
           '<div class="fd-ch-meta" dir="rtl">' + escapeHtml(c.raw) + ' · دسته: <b>' + escapeHtml(lbl('categories', c.category)) + '</b> · برند: <b>' + escapeHtml(c.brand || 'خودکار') +
           '</b> · واحد: <b>' + escapeHtml(lbl('units', c.unit)) + '</b> · مالیات: <b>' + escapeHtml(lbl('taxes', c.tax)) + '</b><br>' +
-          escapeHtml(puFa(c.status || '')) + (c.checked ? ' · بررسی: ' + escapeHtml(puFa(c.checked)) : '') + (c.lastList ? ' · آخرین لیست: ' + escapeHtml(puFa(c.lastList)) : '') + '</div></div>';
+          escapeHtml(puFa(c.status || '')) + (c.checked ? ' · بررسی: ' + escapeHtml(puFa(c.checked)) : '') + (c.lastList ? ' · آخرین لیست: ' + escapeHtml(puFa(c.lastList)) : '') +
+          (hist[c.row] ? '<br>' + escapeHtml(puFa(hist[c.row].text)) : '') + '</div></div>';
       }).join('') : '<div class="empty" style="padding:20px">کانالی ثبت نشده است. «+ افزودن کانال» را بزنید.</div>';
     }
     // یافته‌ها به ترتیب زمان دانلود (سرور مرتب می‌کند)، با سرفصل هر روز و فیلتر پیام‌رسان (1405/09/12)
@@ -6980,6 +6982,14 @@
         else toast(r && r.error ? r.error : 'بررسی انجام شد', !!(r && r.error));
       }).catch(function (err) { toast((err && err.message) || 'بررسی انجام نشد', true); })
         .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'بررسی همهٔ کانال‌ها الآن'; } });
+    }
+    // بایگانی کل کانال (تیکت ۵۵۷): پست‌های قدیمی فقط در درایو ذخیره می‌شوند و قیمتی ثبت نمی‌کنند
+    function fdHistory(row, start) {
+      if (start && !confirm('همهٔ پست‌های قدیمی این کانال صفحه‌به‌صفحه خوانده و فایل‌هایشان بایگانی شود؟ قیمتی ثبت نمی‌شود. روبیکا آهسته جلو می‌رود (هر ۲۰ تا ۴۰ دقیقه یک صفحه، فقط ۸ صبح تا ۱۱ شب).')) return;
+      runGas(start ? 'startPriceFinderHistory' : 'stopPriceFinderHistory', { row: row }).then(function (b) {
+        fdSetBoard(b); fdRender();
+        toast(start ? (b.historyMsg || 'بایگانی کل کانال شروع شد') : 'بایگانی کل کانال متوقف شد');
+      }).catch(function (err) { toast((err && err.message) || 'انجام نشد', true); });
     }
     function fdEnableNotify() {
       runGas('getNotifyStatus', { role: fdRole(), name: '' }).then(function (d) {
@@ -12687,7 +12697,8 @@
 
   <!-- «اپ‌ها» (درخواست مدیر 1405/10/04): اپ‌های واقعی دیگر داخل اپ صف صدور باز می‌شوند تا مدیر هنگام صدور آن‌ها را بررسی کند.
      اپ در قاب جدا باز می‌شود و همین صفحه بسته نمی‌شود، پس صف صدور ادامه دارد. نسخهٔ جدا از اپ‌ها ساخته نمی‌شود.
-     دکمه فقط روی دستگاهی دیده می‌شود که پنج بار پشت سر هم روی عنوان «صف استعلام قیمت» زده باشد. -->
+     تیکت ۵۵۶: به‌جای یک دکمهٔ «اپ‌ها» و فهرست، هر اپ دکمهٔ جدای خودش را در صفحهٔ اول دارد و یک‌راست باز می‌شود.
+     دکمه‌ها فقط روی دستگاهی دیده می‌شوند که پنج بار پشت سر هم روی عنوان «صف استعلام قیمت» زده باشد. -->
 <style>
   .home-apps { background: #e0f2fe; color: #0c3a57; border-color: #0369a1; }
   .home-apps[hidden] { display: none; }
@@ -12737,7 +12748,25 @@
   function hubInApp() { return hubIsOpen() && !hubEl('hub-layer').classList.contains('list'); }
 
   function hubAllowed() { try { return localStorage.getItem('plAppsHub') === '1'; } catch (e) { return false; } }
-  function hubShowButton() { var b = document.querySelector('.home-apps'); if (b) b.hidden = !hubAllowed(); }
+  // دکمهٔ هر اپ در صفحهٔ اول، پیش از نشانگر #hub-home-anchor
+  function hubShowButton() {
+    var anchor = hubEl('hub-home-anchor');
+    if (!anchor) return;
+    if (!document.querySelector('.home-btns .home-apps')) {
+      HUB_APPS.forEach(function (a) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'home-btn home-apps'; b.hidden = true;
+        b.setAttribute('data-app', a.id);
+        b.textContent = a.name;
+        var s = document.createElement('span'); s.className = 'count'; s.textContent = 'باز کردن بدون توقف صف صدور';
+        b.appendChild(s);
+        b.onclick = function () { hubOpen(a); };
+        anchor.parentNode.insertBefore(b, anchor);
+      });
+    }
+    var on = hubAllowed();
+    document.querySelectorAll('.home-btns .home-apps').forEach(function (b) { b.hidden = !on; });
+  }
   (function () {
     var h = document.querySelector('#screen-home h1'), n = 0, last = 0;
     if (h) h.addEventListener('click', function () {
@@ -12748,14 +12777,15 @@
       var on = !hubAllowed();
       try { if (on) localStorage.setItem('plAppsHub', '1'); else localStorage.removeItem('plAppsHub'); } catch (e) {}
       hubShowButton();
-      toast(on ? 'دکمهٔ «اپ‌ها» روی این دستگاه روشن شد' : 'دکمهٔ «اپ‌ها» روی این دستگاه خاموش شد');
+      toast(on ? 'دکمهٔ اپ‌ها روی این دستگاه روشن شد' : 'دکمهٔ اپ‌ها روی این دستگاه خاموش شد');
     });
     hubShowButton();
   })();
 
-  function hubOpen() {
+  // باز کردن یک اپ از دکمهٔ خودش در صفحهٔ اول؛ بی‌آرگومان (کد قدیمی) فهرست اپ‌ها
+  function hubOpen(a) {
     hub.problem = ''; hub.done = 0;
-    hubShowList();
+    if (a) hubOpenApp(a); else hubShowList();
     hubEl('hub-layer').classList.add('on');
     phoneBackSync_('hub');
     hubSync();
@@ -12801,9 +12831,8 @@
     hubEl('hub-body').appendChild(f);
   }
   function hubReload() { if (hub.app) hubFrame(); }
-  // برگشت: از اپ به فهرست اپ‌ها، از فهرست به صف صدور. اگر صدور مشکل داشته، یک‌راست به صف صدور.
+  // برگشت: یک‌راست به صف صدور (تیکت ۵۵۶: فهرست جدای اپ‌ها دیگر سر راه نیست). اپ باز در پس‌زمینه می‌ماند.
   function hubBack() {
-    if (hubInApp() && !hub.problem) { hubShowList(); return; }
     hubSource(null);
     hubEl('hub-layer').classList.remove('on');
     hub.problem = '';
