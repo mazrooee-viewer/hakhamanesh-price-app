@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261225142400">
+  <meta name="x-build" content="20261225152019">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -288,7 +288,7 @@
 (function () {
   var GAS = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
   var SERVER = "https://api.hlift.ir/rpc";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","startPriceFinderHistory","stopPriceFinderHistory","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","startPriceFinderHistory","stopPriceFinderHistory","getPartPriceHistory","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","listPriceSources"];
   var TTL = { getPriceEngineData: 600, getFastLayerConfig: 3600 };
   var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPriceForecast":true,"getItemForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPriceFinderResult":true,"getPackageWatch":true,"listPriceSources":true};
   // هر اپ کلید خودش را دارد: باز کردن لینک بازاریاب در مرورگر مدیر، کلید مدیر را عوض نمی‌کند (1405/10/02).
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225142400" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225152019" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1688,6 +1688,10 @@
         <button class="home-btn home-forecast" type="button" onclick="openPriceForecast()">
           پیش‌بینی قیمت
           <span class="count">برندهای کهنه یا بی‌قیمت از روی برند هم‌وزن — بررسی و تأیید</span>
+        </button>
+        <button class="home-btn home-parthist" type="button" onclick="openPartHistory()">
+          تاریخچهٔ قیمت قطعات
+          <span class="count">نمودار تغییر قیمت هر قطعه در یک یا دو سال</span>
         </button>
         <button class="home-btn home-prices" type="button" onclick="openPriceUpdate()">
           به روز رسانی قیمت ها
@@ -4342,6 +4346,7 @@
       else if (id === 'screen-do-tables') doLeave();
       else if (id === 'screen-finds') fdLeaveFinds();
       else if (id === 'screen-finder' && puPricesOnly()) openPriceUpdate();
+      else if (id === 'screen-parthist' && phState.item) phBackToList();
       else showHome();
     }
 
@@ -12755,7 +12760,7 @@
     if (!document.querySelector('.home-btns .home-apps')) {
       HUB_APPS.forEach(function (a) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'home-btn home-apps'; b.hidden = true;
+        b.type = 'button'; b.className = 'home-btn home-app-' + a.id + ' home-apps'; b.hidden = true; // نام جدا برای چینش دلخواه صفحهٔ اول
         b.setAttribute('data-app', a.id);
         b.textContent = a.name;
         var s = document.createElement('span'); s.className = 'count'; s.textContent = 'باز کردن بدون توقف صف صدور';
@@ -12859,6 +12864,179 @@
   }
   function hubIssueDone() { if (hubIsOpen()) { hub.done++; hubSync(); } }
   function hubIssueProblem(label) { if (hubIsOpen()) { hub.problem = 'صدور «' + (label || '') + '» مشکل دارد؛ برگشت را بزنید'; hubSync(); } }
+</script>
+
+  <!-- «تاریخچهٔ قیمت قطعات» (درخواست مدیر 1405/10/04): جستجوی قطعه و نمودار تغییر قیمت یک یا دو ساله از تب «price material history».
+     سرور: getPartPriceHistory در PartPriceHistory.js. نمودار با SVG ساده رسم می‌شود (کتابخانهٔ بیرونی ندارد). -->
+<style>
+  .home-parthist { background: #ecfeff; color: #164e63; border-color: #0891b2; }
+  .ph-search { display: flex; gap: 8px; margin-bottom: 10px; }
+  .ph-search input { flex: 1; min-width: 0; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 15px; }
+  .ph-list { display: flex; flex-direction: column; gap: 8px; }
+  .ph-item { text-align: right; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; font: inherit; cursor: pointer; }
+  .ph-item b { display: block; font-size: 14px; color: #0f172a; line-height: 1.7; }
+  .ph-item span { font-size: 12px; color: #64748b; }
+  .ph-range { display: flex; gap: 6px; margin: 8px 0; }
+  .ph-range button { flex: 1; min-height: 40px; border: 1px solid #0891b2; border-radius: 10px; background: #fff; color: #164e63; font: inherit; font-weight: 800; cursor: pointer; }
+  .ph-range button.on { background: #0891b2; color: #fff; }
+  .ph-title { font-size: 15px; font-weight: 800; line-height: 1.8; color: #0f172a; }
+  .ph-key { font-size: 11px; color: #94a3b8; direction: ltr; text-align: right; word-break: break-all; }
+  .ph-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 8px 0; }
+  .ph-stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 8px; font-size: 12px; color: #475569; }
+  .ph-stat b { display: block; font-size: 14px; color: #0f172a; }
+  .ph-up { color: #b91c1c !important; } .ph-down { color: #15803d !important; }
+  .ph-chart { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 6px; }
+  .ph-chart svg { display: block; width: 100%; height: auto; }
+  .ph-pts { margin-top: 10px; width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+  .ph-pts th, .ph-pts td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: right; }
+  .ph-pts a { color: #0369a1; }
+</style>
+<section id="screen-parthist" class="screen">
+  <div class="top">
+    <div class="top-row">
+      <div>
+        <button class="back" type="button" onclick="event.preventDefault(); triggerAppBack();">بازگشت</button>
+        <h1>تاریخچهٔ قیمت قطعات</h1>
+        <div class="meta" id="ph-meta">از تب «price material history»</div>
+      </div>
+      <div class="date-badge" data-date-slot></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="ph-list-view">
+      <form class="ph-search" onsubmit="event.preventDefault(); phSearch();">
+        <input id="ph-q" type="search" placeholder="نام، برند یا مدل؛ مثلاً «موتور ایتال 8»" autocomplete="off">
+        <button class="btn btn-main" type="submit">جستجو</button>
+      </form>
+      <div class="ph-list" id="ph-list"></div>
+    </div>
+    <div id="ph-item-view" hidden>
+      <div class="ph-title" id="ph-title"></div>
+      <div class="ph-key" id="ph-key"></div>
+      <div class="ph-range">
+        <button type="button" data-m="12" onclick="phSetMonths(12)">یک سال</button>
+        <button type="button" data-m="24" onclick="phSetMonths(24)">دو سال</button>
+      </div>
+      <div class="ph-stats" id="ph-stats"></div>
+      <div class="ph-chart" id="ph-chart"></div>
+      <table class="ph-pts" id="ph-pts"></table>
+    </div>
+  </div>
+</section>
+<script>
+  var phState = { q: '', items: null, item: null, months: 24, data: null, busy: false };
+  function phEl(id) { return document.getElementById(id); }
+  function phMoney(n) { return puFa(Math.round(Number(n) || 0).toLocaleString('en-US')); }
+  function openPartHistory() {
+    setHeaderDates(todayJalali());
+    showScreen('screen-parthist');
+    phBackToList();
+    if (!phState.items) phSearch();
+  }
+  function phBackToList() {
+    phState.item = null;
+    phEl('ph-item-view').hidden = true;
+    phEl('ph-list-view').hidden = false;
+  }
+  function phSearch() {
+    var q = phEl('ph-q').value.trim();
+    phState.q = q;
+    phEl('ph-list').innerHTML = '<div class="empty">در حال جستجو...</div>';
+    runGas('getPartPriceHistory', { q: q }).then(function (d) {
+      if (!d || !d.ok) throw new Error((d && d.error) || 'خوانده نشد');
+      phState.items = d.items || [];
+      phEl('ph-list').innerHTML = phState.items.length ? phState.items.map(function (it, i) {
+        return '<button type="button" class="ph-item" onclick="phOpen(' + i + ')"><b>' + escapeHtml(it.title || it.key) + '</b><span>' +
+          puFa(it.count) + ' قیمت ثبت‌شده · آخرین: ' + phMoney(it.last) + ' تومان (' + escapeHtml(puFa(it.lastDay)) + ')</span></button>';
+      }).join('') + (d.more ? '<div class="empty">نتیجه‌های بیشتری هست؛ جستجو را دقیق‌تر کنید.</div>' : '')
+        : '<div class="empty">قطعه‌ای با قیمت ثبت‌شده پیدا نشد.</div>';
+    }).catch(function (e) { phEl('ph-list').innerHTML = '<div class="empty">' + escapeHtml((e && e.message) || 'خطا') + '</div>'; });
+  }
+  function phOpen(i) {
+    var it = phState.items && phState.items[i];
+    if (!it) return;
+    phState.item = it;
+    phEl('ph-list-view').hidden = true;
+    phEl('ph-item-view').hidden = false;
+    phEl('ph-title').textContent = it.title || it.key;
+    phEl('ph-key').textContent = it.key;
+    phLoad();
+  }
+  function phSetMonths(m) { phState.months = m; phLoad(); }
+  function phLoad() {
+    if (!phState.item) return;
+    document.querySelectorAll('#ph-item-view .ph-range button').forEach(function (b) { b.classList.toggle('on', Number(b.getAttribute('data-m')) === phState.months); });
+    phEl('ph-chart').innerHTML = '<div class="empty">در حال خواندن...</div>';
+    phEl('ph-stats').innerHTML = ''; phEl('ph-pts').innerHTML = '';
+    var want = phState.item;
+    runGas('getPartPriceHistory', { id: want.key, months: phState.months }).then(function (d) {
+      if (phState.item !== want) return;
+      if (!d || !d.ok) throw new Error((d && d.error) || 'خوانده نشد');
+      phState.data = d;
+      phRender(d);
+    }).catch(function (e) { phEl('ph-chart').innerHTML = '<div class="empty">' + escapeHtml((e && e.message) || 'خطا') + '</div>'; });
+  }
+  function phRender(d) {
+    var pts = d.points || [], st = d.stats;
+    if (!pts.length) {
+      phEl('ph-chart').innerHTML = '<div class="empty">در این بازه قیمتی ثبت نشده' + (d.total ? ' (' + puFa(d.total) + ' قیمت قدیمی‌تر هست)' : '') + '.</div>';
+      return;
+    }
+    var cls = st.changePct > 0 ? 'ph-up' : st.changePct < 0 ? 'ph-down' : '';
+    phEl('ph-stats').innerHTML =
+      '<div class="ph-stat">اولین (' + escapeHtml(puFa(st.from)) + ')<b>' + phMoney(st.first) + '</b></div>' +
+      '<div class="ph-stat">آخرین (' + escapeHtml(puFa(st.to)) + ')<b>' + phMoney(st.last) + '</b></div>' +
+      '<div class="ph-stat">تغییر<b class="' + cls + '">' + (st.changePct > 0 ? '+' : '') + puFa(st.changePct) + '٪</b></div>' +
+      '<div class="ph-stat">کمترین / بیشترین<b>' + phMoney(st.min) + ' / ' + phMoney(st.max) + '</b></div>';
+    phEl('ph-chart').innerHTML = phSvg(pts, st);
+    phEl('ph-pts').innerHTML = '<tr><th>تاریخ</th><th>قیمت (تومان)</th><th>منبع</th></tr>' + pts.slice().reverse().map(function (p) {
+      var link = (/https?:\/\/\S+/.exec(p.note || '') || [])[0];
+      var src = String(p.note || '').split('\n')[0];
+      return '<tr><td>' + escapeHtml(puFa(p.day + (p.time ? ' ' + p.time : ''))) + '</td><td>' + phMoney(p.price) + '</td><td>' +
+        (link ? '<a href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(src || 'فایل') + '</a>' : escapeHtml(src)) + '</td></tr>';
+    }).join('');
+  }
+  // محور افقی بر اساس فاصلهٔ واقعی روزها (شمسی تقریبی: ماه ۳۰ روز)
+  function phDayNum(day) { var p = String(day).split('/').map(Number); return p[0] * 365 + (p[1] - 1) * 30.5 + p[2]; }
+  function phSvg(pts, st) {
+    var W = 640, H = 340, L = 120, R = 24, T = 20, B = 52, FS = 20;
+    var x0 = phDayNum(pts[0].day), x1 = phDayNum(pts[pts.length - 1].day);
+    if (x1 === x0) { x0 -= 15; x1 += 15; }
+    var lo = st.min, hi = st.max;
+    if (hi === lo) { lo = lo * 0.95; hi = hi * 1.05; }
+    var pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+    var X = function (d) { return L + (phDayNum(d) - x0) / (x1 - x0) * (W - L - R); };
+    var Y = function (v) { return T + (1 - (v - lo) / (hi - lo)) * (H - T - B); };
+    var g = '';
+    for (var i = 0; i <= 4; i++) {
+      var v = lo + (hi - lo) * i / 4, y = Y(v);
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e2e8f0"/>' +
+        '<text x="' + (L - 10) + '" y="' + (y + 7) + '" font-size="' + FS + '" fill="#64748b" text-anchor="end">' + phShort(v) + '</text>';
+    }
+    // برچسب تاریخ: اول و آخر، و وسطی فقط اگر از هر دو دور باشد (روی هم نیفتند)
+    var xs = [{ p: pts[0], a: 'start' }, { p: pts[pts.length - 1], a: 'end' }];
+    var mid = pts[Math.floor(pts.length / 2)], mx = X(mid.day);
+    if (pts.length > 2 && mx - X(pts[0].day) > 150 && X(pts[pts.length - 1].day) - mx > 150) xs.push({ p: mid, a: 'middle' });
+    if (pts.length === 1) xs = [{ p: pts[0], a: 'middle' }];
+    xs.forEach(function (o) {
+      g += '<text x="' + X(o.p.day) + '" y="' + (H - 16) + '" font-size="' + FS + '" fill="#64748b" text-anchor="' + o.a + '">' + escapeHtml(puFa(o.p.day)) + '</text>';
+    });
+    // پله‌ای: قیمت تا ثبت بعدی همان می‌ماند
+    var d = 'M' + X(pts[0].day) + ',' + Y(pts[0].price);
+    for (var k = 1; k < pts.length; k++) d += ' H' + X(pts[k].day) + ' V' + Y(pts[k].price);
+    var dots = pts.map(function (p) {
+      return '<circle cx="' + X(p.day) + '" cy="' + Y(p.price) + '" r="6" fill="#0891b2"><title>' + escapeHtml(puFa(p.day)) + ' — ' + phMoney(p.price) + '</title></circle>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" direction="ltr" role="img" aria-label="نمودار تغییر قیمت">' + g +
+      '<path d="' + d + '" fill="none" stroke="#0891b2" stroke-width="3.5"/>' + dots + '</svg>';
+  }
+  function phShort(v) {
+    v = Number(v) || 0;
+    if (v >= 1e9) return puFa((v / 1e9).toFixed(2)) + ' میلیارد';
+    if (v >= 1e6) return puFa((v / 1e6).toFixed(v >= 1e8 ? 0 : 1)) + ' م';
+    if (v >= 1e3) return puFa(Math.round(v / 1e3)) + ' هزار';
+    return puFa(Math.round(v));
+  }
 </script>
 
 <script>
