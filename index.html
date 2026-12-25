@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261225183252">
+  <meta name="x-build" content="20261225183755">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -288,7 +288,7 @@
 (function () {
   var GAS = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
   var SERVER = "https://api.hlift.ir/rpc";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","startPriceFinderHistory","stopPriceFinderHistory","getPartPriceHistory","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","getSalesPlanB","saveSalesPlanB","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","startPriceFinderHistory","stopPriceFinderHistory","getPartPriceHistory","hubServicemanPass","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","getSalesPlanB","saveSalesPlanB","listPriceSources"];
   var TTL = { getPriceEngineData: 600, getFastLayerConfig: 3600 };
   var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPartPriceHistory":true,"getPriceForecast":true,"getItemForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPriceFinderResult":true,"getPackageWatch":true,"getSalesPlanB":true,"listPriceSources":true};
   // هر اپ کلید خودش را دارد: باز کردن لینک بازاریاب در مرورگر مدیر، کلید مدیر را عوض نمی‌کند (1405/10/02).
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225183252" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225183755" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -12840,11 +12840,11 @@
   /* زیر جعبهٔ تیکت (90)، پیام کوتاه (95) و پرسش هشدار قیمت (400): آن‌ها روی اپِ باز هم دیده می‌شوند */
   #hub-layer { display: none; position: fixed; inset: 0; z-index: 86; background: #f8fafc; flex-direction: column; font-family: Vazirmatn, Tahoma, sans-serif; color: #0f172a; }
   #hub-layer.on { display: flex; }
-  #hub-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; padding-top: calc(6px + env(safe-area-inset-top, 0px)); background: #0f172a; color: #fff; }
-  #hub-bar button { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  #hub-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; padding-top: calc(6px + env(safe-area-inset-top, 0px)); background: #e8f0fa; color: #0f2a4a; border-bottom: 1px solid #c9d8ec; } /* تیکت ۵۶۴: کادر بالا روشن مثل تم روشن اپ مدیر، بدون مشکی/سرمه‌ای */
+  #hub-bar button { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid #a9c2e2; border-radius: 10px; background: #d7e5f6; color: inherit; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   #hub-status { flex: 1; min-width: 0; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.6; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  #hub-bar.busy { background: #b8892a; }
-  #hub-bar.bad { background: #b91c1c; }
+  #hub-bar.busy { background: #fff3d6; color: #7a5a0c; }
+  #hub-bar.bad { background: #fee2e2; color: #991b1b; }
   #hub-body { flex: 1; min-height: 0; position: relative; }
   #hub-list { position: absolute; inset: 0; overflow: auto; padding: 14px; }
   #hub-list .hub-in { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
@@ -12876,7 +12876,7 @@
     { id: 'crmdash', name: 'داشبورد فروش', source: 'وب اپ داشبورد فروش', url: 'https://script.google.com/macros/s/AKfycbx2-RqwLpi9JB6wspeh7En82CQxmkB6WFUsnHqq_idHmhXvyVZVa6up95vOu3AExokBgw/exec?app=dashboard' },
     { id: 'dashboard', name: 'داشبورد مرکزی', source: 'وب اپ داشبورد مرکزی', url: 'https://script.google.com/macros/s/AKfycbyd2r6ePfpm0__JtiCc_zqyR2xSoec_AhUhkKGTfonHrVEx6pXUbtcG78QUetT1WTMV/exec' }
   ];
-  var hub = { app: null, problem: '', done: 0, ownSource: '' };
+  var hub = { app: null, problem: '', done: 0, ownSource: '', seq: 0, mgr: null };
   function hubEl(id) { return document.getElementById(id); }
   function hubFa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
   function hubIsOpen() { return hubEl('hub-layer').classList.contains('on'); }
@@ -12962,8 +12962,19 @@
     f.title = hub.app.name;
     f.setAttribute('allow', 'geolocation; clipboard-write; camera; microphone');
     f.onload = function () { hubEl('hub-wait').textContent = ''; };
-    f.src = hub.app.url;
-    hubEl('hub-body').appendChild(f);
+    var app = hub.app, seq = ++hub.seq;
+    function put(url) {
+      if (seq !== hub.seq || hub.app !== app) return; // در این فاصله اپ دیگری باز شد یا «تازه» زده شد
+      f.src = url;
+      hubEl('hub-body').appendChild(f);
+    }
+    // تیکت ۵۶۳: سرویس‌کار برای مدیر بدون پین؛ گذر ۱۲ ساعته از سرور (HubPass.js) و تا ۱۱ ساعت همین‌جا نگه داشته می‌شود
+    if (app.id !== 'serviceman') { put(app.url); return; }
+    if (hub.mgr && Date.now() - hub.mgr.at < 11 * 3600 * 1000) { put(app.url + '?mgr=' + encodeURIComponent(hub.mgr.t)); return; }
+    runGas('hubServicemanPass').then(function (t) {
+      hub.mgr = { t: String(t || ''), at: Date.now() };
+      put(app.url + (t ? '?mgr=' + encodeURIComponent(t) : ''));
+    }).catch(function () { put(app.url); });
   }
   function hubReload() { if (hub.app) hubFrame(); }
   // برگشت: یک‌راست به صف صدور (تیکت ۵۵۶: فهرست جدای اپ‌ها دیگر سر راه نیست). اپ باز در پس‌زمینه می‌ماند.
