@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261225184026">
+  <meta name="x-build" content="20261225184419">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225184026" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225184419" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -10434,6 +10434,15 @@
       if (manualPriceOf('transport') != null) state.manualPrices.transport = null;
     }
 
+    // صدور با «دارد» بدون مبلغ: خالی = بدون هزینه، ولی چون مبلغ دستی با نشستن کارت دیگر روی فرم پاک می‌شود، پیش از صدور پرسیده می‌شود.
+    function transportIssueOk_() {
+      var el = document.getElementById('f-transport');
+      if (!el || el.value !== 'دارد' || manualPriceOf('transport') > 0) return true;
+      if (!confirm('«حمل و نقل» روی «دارد» است ولی مبلغی نوشته نشده.\nبدون هزینهٔ حمل صادر شود؟')) { openManualPrice('transport'); return false; }
+      (state.manualPrices = state.manualPrices || {}).transport = null;
+      return true;
+    }
+
     // کشوی «اینکودر» (دارد/ندارد) وابسته به نوع موتور و برند (1405/09/15؛ گیرلس و هیدرولیک فقط «دارد»).
     function applyModelList(values) {
       var b = state.bootstrap || {};
@@ -11692,6 +11701,7 @@
       if (!pkgEl || !String(pkgEl.value || '').trim()) return toast('پکیج را انتخاب کنید', true);
       if (pendingIssueJob(currentIssueKey())) return toast('این کارت هم‌اکنون در صف صدور است', true);
       if (state.issueConfirming) return;
+      if (!transportIssueOk_()) return;
       var payload = collectPayload();
       var isCustom = !!state.customNew;
       if (isCustom) {
