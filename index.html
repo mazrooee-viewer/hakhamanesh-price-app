@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261225120054">
+  <meta name="x-build" content="20261225121110">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225120054" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225121110" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1679,6 +1679,11 @@
         </button>
 
         <!-- دکمهٔ «مسیر کوتاه» حذف شد (تیکت ۴۴۱، 1405/09/10): ثبت قیمت و «تعویض کالا» در زبانهٔ روزانهٔ «به روز رسانی قیمت ها» است -->
+        <!-- فقط روی دستگاه مدیر دیده می‌شود (AppsHub.html) -->
+        <button class="home-btn home-apps" type="button" onclick="hubOpen()" hidden>
+          اپ‌ها
+          <span class="count">بررسی اپ‌های دیگر بدون توقف صف صدور</span>
+        </button>
         <button class="home-btn home-tables" type="button" onclick="openPriceTables()">
           جداول قیمت
           <span class="count">موتور، تابلو، درب، ریل، کابین و … — ویرایش همهٔ جداول</span>
@@ -4267,7 +4272,7 @@
       try { if (g) g.push({ plBack: 1 }); else window.history.pushState({ plBack: 1 }, ''); phoneBack_.armed = true; } catch (e) {}
     }
     function phoneBackSync_(id) {
-      if (id !== 'screen-home') {
+      if (id !== 'screen-home' || (typeof hubIsOpen === 'function' && hubIsOpen())) {
         if (!phoneBack_.armed && !phoneBack_.inPop) phoneBackPush_();
       } else if (phoneBack_.armed && !phoneBack_.inPop) {
         phoneBack_.armed = false;
@@ -4289,11 +4294,12 @@
         if (tb && tb.classList.contains('on') && typeof ticketBoxClose === 'function') ticketBoxClose();
         else if (opIsOpen_()) opClose_();
         else if (document.getElementById('fd-result')) fdCloseResult();
+        else if (typeof hubIsOpen === 'function' && hubIsOpen()) hubBack();
         else if (active && active.id !== 'screen-home') triggerAppBack();
       } catch (e) {}
       phoneBack_.inPop = false;
       var now2 = document.querySelector('.screen.active');
-      if (now2 && now2.id !== 'screen-home') phoneBackPush_();
+      if ((now2 && now2.id !== 'screen-home') || (typeof hubIsOpen === 'function' && hubIsOpen())) phoneBackPush_();
     }
     // ---- روشن ماندن صفحهٔ گوشی تا وقتی اپ جلوی صفحه است (تیکت ۴۵۰؛ تصمیم مدیر 1405/09/11: همیشه روشن) ----
     // قابلیت روشن نگه‌داشتن صفحهٔ مرورگر؛ با رفتن به برنامهٔ دیگر خودش آزاد می‌شود و با برگشت دوباره گرفته می‌شود.
@@ -11183,6 +11189,7 @@
     // تأیید نشدن هشدار قیمت و لغو از صف. دلیل در ابتدای متن می‌آید تا روی کارت هم مشخص باشد.
     function recordIssueFailureFor(job, message, reason) {
       var p = job.payload || {};
+      if (typeof hubIssueProblem === 'function' && reason !== 'هشدار قیمت تأیید نشد') hubIssueProblem(job.label); // «نه» خود مدیر مشکل نیست
       reason = ISSUE_REASONS.indexOf(String(reason || '')) >= 0 ? String(reason) : '';
       var msg = String(message == null ? '' : message).replace(/\s+/g, ' ').trim() || 'صدور لیست قیمت انجام نشد';
       var sp = p.salesperson;
@@ -11231,6 +11238,7 @@
         (dropped.length ? (' و ' + dropped.length + ' مورد داخل صف لغو شد') : '') +
         (job.custom ? ' — کارت ذخیره شد؛ بعد از اصلاح شیت از لیست بازش کنید' : ''), true);
       recordDroppedJobs(dropped, job.label || '');
+      if (typeof hubIssueProblem === 'function') hubIssueProblem(job.label);
       loadInbox(true);
     }
 
@@ -11238,6 +11246,7 @@
       var chip = document.getElementById('issue-queue-chip');
       if (!chip) return;
       var jobs = state.issueJobs;
+      if (typeof hubSync === 'function') hubSync();
       if (!jobs.length) { chip.style.display = 'none'; chip.textContent = ''; return; }
       var running = jobs[0].running ? jobs[0] : null;
       var waiting = jobs.length - (running ? 1 : 0);
@@ -11320,6 +11329,7 @@
       var same = issueFormIsOpen(job.key);
       removeIssueJob(job);
       if (!err) {
+        if (typeof hubIssueDone === 'function') hubIssueDone();
         setCardSheetMismatch(job.payload.salesperson, job.payload.row, '');
         setCardIssueError(job.payload.salesperson, job.payload.row, '');
       } else {
@@ -12674,6 +12684,153 @@
 </script>
 
 
+
+  <!-- «اپ‌ها» (درخواست مدیر 1405/10/04): اپ‌های واقعی دیگر داخل اپ صف صدور باز می‌شوند تا مدیر هنگام صدور آن‌ها را بررسی کند.
+     اپ در قاب جدا باز می‌شود و همین صفحه بسته نمی‌شود، پس صف صدور ادامه دارد. نسخهٔ جدا از اپ‌ها ساخته نمی‌شود.
+     دکمه فقط روی دستگاهی دیده می‌شود که پنج بار پشت سر هم روی عنوان «صف استعلام قیمت» زده باشد. -->
+<style>
+  .home-apps { background: #e0f2fe; color: #0c3a57; border-color: #0369a1; }
+  .home-apps[hidden] { display: none; }
+  /* زیر جعبهٔ تیکت (90)، پیام کوتاه (95) و پرسش هشدار قیمت (400): آن‌ها روی اپِ باز هم دیده می‌شوند */
+  #hub-layer { display: none; position: fixed; inset: 0; z-index: 86; background: #f8fafc; flex-direction: column; font-family: Vazirmatn, Tahoma, sans-serif; color: #0f172a; }
+  #hub-layer.on { display: flex; }
+  #hub-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; padding-top: calc(6px + env(safe-area-inset-top, 0px)); background: #0f172a; color: #fff; }
+  #hub-bar button { flex: none; min-height: 40px; padding: 0 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  #hub-status { flex: 1; min-width: 0; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.6; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #hub-bar.busy { background: #b8892a; }
+  #hub-bar.bad { background: #b91c1c; }
+  #hub-body { flex: 1; min-height: 0; position: relative; }
+  #hub-list { position: absolute; inset: 0; overflow: auto; padding: 14px; }
+  #hub-list .hub-in { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  #hub-list .hub-note { text-align: center; font-size: 13px; line-height: 1.9; color: #64748b; }
+  #hub-wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 14px; }
+  #hub-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+  #hub-layer.list #hub-body iframe, #hub-layer.list #hub-wait, #hub-layer.list .hub-app-only, #hub-layer:not(.list) #hub-list { display: none; }
+</style>
+<div id="hub-layer" class="list" dir="rtl">
+  <div id="hub-bar">
+    <button type="button" onclick="hubBack()">برگشت</button>
+    <div id="hub-status"></div>
+    <button type="button" class="hub-app-only" onclick="hubReload()">تازه</button>
+    <button type="button" class="hub-app-only" onclick="hubTicket()">ثبت مشکل</button>
+  </div>
+  <div id="hub-body">
+    <div id="hub-list"><div class="hub-in" id="hub-items"></div></div>
+    <div id="hub-wait"></div>
+  </div>
+</div>
+<script>
+  // لینک‌های ثابت وب‌اپ‌ها (همان‌های pwa/apps.json). source همان نام منبع تیکت خود آن اپ است.
+  var HUB_APPS = [
+    { id: 'serviceman', name: 'سرویس‌کار', source: 'وب اپ سرویس‌کار', url: 'https://script.google.com/macros/s/AKfycbw2h21bhgg2oVVukdxB2cXS7CdHegRu-caiK8TgQZD9IVQIuQ4g1H20o6MXL2KjT4u4mw/exec' },
+    { id: 'board', name: 'بورد فنی', source: 'وب اپ بورد فنی', url: 'https://script.google.com/macros/s/AKfycbzQdaCesIqrwM_-ykYF6knzQoaGA7Bx4OvMzf-ZdjFNsfzKoI6MlfVtePL-ItzgNaz4Tg/exec' },
+    { id: 'crm', name: 'مدیر فروش', source: 'وب اپ مدیر فروش', url: 'https://script.google.com/macros/s/AKfycbx2-RqwLpi9JB6wspeh7En82CQxmkB6WFUsnHqq_idHmhXvyVZVa6up95vOu3AExokBgw/exec' },
+    { id: 'sales', name: 'بازاریاب', source: 'وب اپ بازاریاب', url: 'https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec?app=sales' },
+    { id: 'chaichi', name: 'پیامک چایچی', source: 'وب اپ پیامک چایچی', url: 'https://script.google.com/macros/s/AKfycbw2h21bhgg2oVVukdxB2cXS7CdHegRu-caiK8TgQZD9IVQIuQ4g1H20o6MXL2KjT4u4mw/exec?app=chaichi' },
+    { id: 'crmdash', name: 'داشبورد فروش', source: 'وب اپ داشبورد فروش', url: 'https://script.google.com/macros/s/AKfycbx2-RqwLpi9JB6wspeh7En82CQxmkB6WFUsnHqq_idHmhXvyVZVa6up95vOu3AExokBgw/exec?app=dashboard' },
+    { id: 'dashboard', name: 'داشبورد مرکزی', source: 'وب اپ داشبورد مرکزی', url: 'https://script.google.com/macros/s/AKfycbyd2r6ePfpm0__JtiCc_zqyR2xSoec_AhUhkKGTfonHrVEx6pXUbtcG78QUetT1WTMV/exec' }
+  ];
+  var hub = { app: null, problem: '', done: 0, ownSource: '' };
+  function hubEl(id) { return document.getElementById(id); }
+  function hubFa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+  function hubIsOpen() { return hubEl('hub-layer').classList.contains('on'); }
+  function hubInApp() { return hubIsOpen() && !hubEl('hub-layer').classList.contains('list'); }
+
+  function hubAllowed() { try { return localStorage.getItem('plAppsHub') === '1'; } catch (e) { return false; } }
+  function hubShowButton() { var b = document.querySelector('.home-apps'); if (b) b.hidden = !hubAllowed(); }
+  (function () {
+    var h = document.querySelector('#screen-home h1'), n = 0, last = 0;
+    if (h) h.addEventListener('click', function () {
+      var now = Date.now();
+      n = now - last < 700 ? n + 1 : 1; last = now;
+      if (n < 5) return;
+      n = 0;
+      var on = !hubAllowed();
+      try { if (on) localStorage.setItem('plAppsHub', '1'); else localStorage.removeItem('plAppsHub'); } catch (e) {}
+      hubShowButton();
+      toast(on ? 'دکمهٔ «اپ‌ها» روی این دستگاه روشن شد' : 'دکمهٔ «اپ‌ها» روی این دستگاه خاموش شد');
+    });
+    hubShowButton();
+  })();
+
+  function hubOpen() {
+    hub.problem = ''; hub.done = 0;
+    hubShowList();
+    hubEl('hub-layer').classList.add('on');
+    phoneBackSync_('hub');
+    hubSync();
+  }
+  function hubShowList() {
+    var box = hubEl('hub-items'); box.innerHTML = '';
+    HUB_APPS.forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'home-btn home-apps';
+      b.textContent = a.name;
+      if (hub.app === a) { var s = document.createElement('span'); s.className = 'count'; s.textContent = 'باز است؛ ادامه'; b.appendChild(s); }
+      b.onclick = function () { hubOpenApp(a); };
+      box.appendChild(b);
+    });
+    var note = document.createElement('div'); note.className = 'hub-note';
+    note.textContent = 'این‌ها اپ‌های واقعی‌اند؛ هر چه ثبت کنید در شیت واقعی ثبت می‌شود.';
+    box.appendChild(note);
+    hubEl('hub-layer').classList.add('list');
+    hubSource(null);
+  }
+  // تیکتی که از نوار بالا ثبت می‌شود منبعش همان اپ باز است؛ بیرون از قاب، منبع خود این اپ
+  function hubSource(app) {
+    if (app) { if (!hub.ownSource) hub.ownSource = window.__ticketSource; window.__ticketSource = app.source; }
+    else if (hub.ownSource) { window.__ticketSource = hub.ownSource; hub.ownSource = ''; }
+  }
+  // هر بار فقط یک قاب: باز کردن اپ دیگر قبلی را می‌بندد؛ همان اپ از همان‌جا ادامه پیدا می‌کند
+  function hubOpenApp(a) {
+    if (hub.app !== a) { hub.app = a; hubFrame(); }
+    hubEl('hub-layer').classList.remove('list');
+    hubSource(a);
+    hubSync();
+  }
+  function hubFrame() {
+    var old = document.querySelector('#hub-body iframe');
+    if (old) old.remove();
+    hubEl('hub-wait').textContent = 'در حال باز شدن «' + hub.app.name + '»…';
+    // نشانی قبل از گذاشتن در صفحه داده می‌شود تا ورودی اضافه در تاریخچهٔ مرورگر (دکمهٔ برگشت گوشی) نسازد
+    var f = document.createElement('iframe');
+    f.title = hub.app.name;
+    f.setAttribute('allow', 'geolocation; clipboard-write; camera; microphone');
+    f.onload = function () { hubEl('hub-wait').textContent = ''; };
+    f.src = hub.app.url;
+    hubEl('hub-body').appendChild(f);
+  }
+  function hubReload() { if (hub.app) hubFrame(); }
+  // برگشت: از اپ به فهرست اپ‌ها، از فهرست به صف صدور. اگر صدور مشکل داشته، یک‌راست به صف صدور.
+  function hubBack() {
+    if (hubInApp() && !hub.problem) { hubShowList(); return; }
+    hubSource(null);
+    hubEl('hub-layer').classList.remove('on');
+    hub.problem = '';
+    var active = document.querySelector('.screen.active');
+    phoneBackSync_(active ? active.id : 'screen-home');
+  }
+  // تصویر قاب اپ دیگر از بیرون گرفتنی نیست؛ برای تیکت با تصویر، دکمهٔ «تیکت» خود آن اپ هست.
+  function hubTicket() {
+    if (!hub.app) return;
+    ticketBoxOpenFormWith({ subject: 'تیکت ' + hub.app.name + ' — ' + ticketBoxToday(), context: 'اپ: ' + hub.app.name + ' (ثبت از نوار «اپ‌ها» در اپ مدیر قیمت)' });
+    tbShot.seq++; tbShot.data = ''; tbShot.page = ''; tbShot.promise = null;
+    ticketBoxEl('tb-shot-on').checked = false; ticketBoxShotToggle();
+    ticketBoxShotUi('برای تیکت با تصویر، دکمهٔ «تیکت» داخل خود اپ را بزنید', '');
+  }
+
+  // وضعیت صف صدور روی نوار (از renderIssueQueueChip، completeIssueJob و خطاهای صدور صدا زده می‌شود)
+  function hubSync() {
+    if (!hubIsOpen()) return;
+    var n = state.issueJobs.length, bar = hubEl('hub-bar');
+    bar.className = hub.problem ? 'bad' : n ? 'busy' : '';
+    hubEl('hub-status').textContent = hub.problem ? hub.problem
+      : n ? hubFa(n) + ' لیست مانده' + (hub.done ? ' — ' + hubFa(hub.done) + ' صادر شد' : '')
+      : hub.done ? 'صف تمام شد — ' + hubFa(hub.done) + ' لیست صادر شد' : 'صف صدور خالی است';
+  }
+  function hubIssueDone() { if (hubIsOpen()) { hub.done++; hubSync(); } }
+  function hubIssueProblem(label) { if (hubIsOpen()) { hub.problem = 'صدور «' + (label || '') + '» مشکل دارد؛ برگشت را بزنید'; hubSync(); } }
+</script>
 
 <script>
 if ("serviceWorker" in navigator) {
