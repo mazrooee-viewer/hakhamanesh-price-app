@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261225182727">
+  <meta name="x-build" content="20261225183252">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225182727" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225183252" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3200,6 +3200,12 @@
     white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext;
   }
   #tb-layer .tb-ctx[hidden] { display: none; }
+  /* تیکت ۵۷۲: قوانین ثبت تیکت + چک‌باکس تأیید */
+  #tb-layer .tb-rules { text-align: right; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: 12.5px; line-height: 1.9; color: #334155; max-height: 220px; overflow-y: auto; }
+  #tb-layer .tb-rules b { color: #0f172a; }
+  #tb-layer .tb-rules p { margin: 0 0 6px; }
+  #tb-layer .tb-agree { display: flex; align-items: center; gap: 8px; justify-content: flex-start; text-align: right; margin-top: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  #tb-layer .tb-agree input { width: 20px; height: 20px; flex: 0 0 auto; margin: 0; }
 </style>
 <button id="tb-fab" type="button" onclick="ticketBoxOpenForm()">تیکت</button>
 <div id="tb-layer" dir="rtl">
@@ -3216,6 +3222,14 @@
         <div class="tb-muted" id="tb-shot-msg" style="margin-top:6px"></div>
         <img id="tb-shot-img" alt="تصویر صفحه">
       </div>
+      <div class="tb-rules" id="tb-rules">
+        <p><b>قوانین ثبت تیکت</b></p>
+        <p>• تیکت باید شامل نام ارسال کننده، موضوع و شرح باشد.</p>
+        <p>• شرح تیکت باید کامل و با ذکر جزئیات و در صورت لزوم دارای مثال باشد.</p>
+        <p><b>نمونه یک تیکت صحیح برای CRM:</b> من یک مشتری به نام محمدی به شماره تلفن ۰۹۱۳۵۶۸۷۳۴۳ را تبدیل به ناموفق کردم ولی میخواهم بابت پروژه جدیدی که دارد، یک ردیف جدا بسازم ولی متأسفانه هشدار «این شماره جزو شماره های شرکتی میباشد» و اجازه ثبت این مشتری را به من نمی‌دهد، لطفا پیگیری کنید.</p>
+        <p><b>نمونه یک تیکت صحیح برای شیت سرویس و نگهداری:</b> من یک مشتری به اسم محمدی به شماره ۰۹۱۳۵۶۸۷۳۴۳ را ثبت تایید سرویس زدم ولی متأسفانه ثبت نشد و مجددا به حالت ثبت نشده برگشت، لطفا پیگیری کنید.</p>
+      </div>
+      <label class="tb-agree"><input type="checkbox" id="tb-agree"> قوانین را مطالعه کردم و طبق قوانین عمل کردم</label>
       <div class="tb-err" id="tb-err"></div>
       <button class="tb-btn tb-main" id="tb-send" type="button" onclick="ticketBoxSend()">ارسال تیکت</button>
       <button class="tb-btn tb-ghost" type="button" onclick="ticketBoxClose()">بستن</button>
@@ -3377,6 +3391,7 @@
     el.hidden = !tbContext;
   }
   function ticketBoxOpenForm() {
+    var tbAgree = ticketBoxEl('tb-agree'); if (tbAgree) tbAgree.checked = false;
     var fromPage = !ticketBoxEl('tb-layer').classList.contains('on');
     ticketBoxSetContext('');
     ticketBoxEl('tb-err').textContent = '';
@@ -3447,6 +3462,13 @@
     var ctx = tbContext;
     var btn = ticketBoxEl('tb-send');
     err.textContent = '';
+    // تیکت ۵۷۲ (تصمیم مدیر 1405/10/04): بدون تیک قوانین، ارسال نمی‌شود
+    var agree = ticketBoxEl('tb-agree');
+    if (agree && !agree.checked) {
+      err.textContent = 'لطفا چک باکس قوانین را تیک بزنید';
+      try { window.alert('لطفا چک باکس قوانین را تیک بزنید'); } catch (eAl) {}
+      return;
+    }
     if (!detail) {
       err.textContent = 'شرح تیکت را بنویسید';
       return;
