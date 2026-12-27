@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227201140">
+  <meta name="x-build" content="20261227202310">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227201140" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227202310" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -854,7 +854,9 @@
     .home-reset-hp { background: #fde8e8; color: #6b1d1d; border-color: #b91c1c; }
     .home-hp-ex { background: #fef3c7; color: #5b3a06; border-color: #b45309; }
     .home-nr { background: #ecfeff; color: #164e63; border-color: #0e7490; }
-    .home-ft, .home-fp, .home-bt { background: #f5f3ff; color: #3b0764; border-color: #7c3aed; }
+    .home-ft { background: #f5f3ff; color: #3b0764; border-color: #7c3aed; }
+    .home-fp { background: #fff1e6; color: #6b2a06; border-color: #c2410c; }
+    .home-bt { background: #eef9ea; color: #1f4d1a; border-color: #4d7c0f; }
     /* جداول برندهای آینده (FutureTables.js، 1405/09/19) */
     .ft-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
     .ft-tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 13px; cursor: pointer; }
@@ -892,7 +894,7 @@
     .fp-chev { font-size: 12px; color: #2563eb; font-weight: 700; }
     .fp-tbl th.fp-h { cursor: pointer; text-decoration: underline dotted; }
     /* قیمت سایت‌ها (SiteCrawler.js، 1405/09/22) */
-    .home-sc { background: #fdf4ff; color: #701a75; border-color: #a21caf; }
+    .home-sc { background: #eff6ff; color: #1e3a8a; border-color: #2563eb; }
     .sc-site { border-top: 1px dashed var(--line); padding: 8px 0; display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
     .sc-site.off { opacity: .55; }
     .sc-site .sc-info { flex: 1; line-height: 1.8; min-width: 0; }
@@ -1692,8 +1694,11 @@
     #screen-home .home-reset-hp { background: #f5d9d9; border-color: #b68383; }
     #screen-home .home-hp-ex { background: #f5e4ce; border-color: #b4957e; }
     #screen-home .home-nr { background: #d8ebf0; border-color: #7f9fa9; }
-    #screen-home .home-ft, #screen-home .home-fp, #screen-home .home-bt { background: #eae0fd; border-color: #a28dc6; }
-    #screen-home .home-sc { background: #f1ddf4; border-color: #ae83b2; }
+    /* چهار کاشی پشت سر هم، چهار رنگ جدا (تصمیم مدیر 1405/10/06) */
+    #screen-home .home-ft { background: #eae0fd; border-color: #a28dc6; }
+    #screen-home .home-fp { background: #fae3d3; border-color: #bf9a80; }
+    #screen-home .home-bt { background: #dcefd8; border-color: #8fae88; }
+    #screen-home .home-sc { background: #d9e6fb; border-color: #8a9fc6; }
     #screen-home .home-ct { background: #daebe9; border-color: #7fa09e; }
     #screen-home .home-tickets { background: #d7f0e7; border-color: #7caa9c; }
     #screen-home .home-do { background: #ddddf8; border-color: #908cbb; }
