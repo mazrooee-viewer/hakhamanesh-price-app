@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227112247">
+  <meta name="x-build" content="20261227113326">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227112247" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227113326" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -865,6 +865,15 @@
     .ft-row { border-top: 1px dashed var(--line); padding: 8px 0; }
     .ft-row.ft-partial .nr-key { color: #b45309; }
     .ft-row.ft-moved { opacity: .6; }
+    /* تیکت ۵۸۶: جدول برند در جداول قطعات آینده (برند با دو ردیف یا بیشتر) */
+    .fp-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fp-tbl { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 520px; }
+    .fp-tbl th, .fp-tbl td { border: 1px solid var(--line); padding: 6px 8px; text-align: right; vertical-align: top; }
+    .fp-tbl th { background: #f1f5f9; color: var(--navy); font-weight: 800; white-space: nowrap; }
+    .fp-tbl td.fp-num { white-space: nowrap; direction: ltr; text-align: left; }
+    .fp-tbl tr[data-fp-open] { cursor: pointer; }
+    .fp-tbl tr[data-fp-open]:hover td, .fp-tbl tr.on td { background: #eef4fb; }
+    .fp-tbl td.fp-edit { background: #fff; padding: 4px 10px; }
     /* قیمت سایت‌ها (SiteCrawler.js، 1405/09/22) */
     .home-sc { background: #fdf4ff; color: #701a75; border-color: #a21caf; }
     .sc-site { border-top: 1px dashed var(--line); padding: 8px 0; display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
@@ -8845,7 +8854,7 @@
     });
 
     // ===== جداول قطعات آینده (سرور: FutureParts.js؛ 1405/09/25) =====
-    var fpState = { data: null, type: '', busy: false, adding: false };
+    var fpState = { data: null, type: '', busy: false, adding: false, edit: '' };
     function openFutureParts() {
       setHeaderDates(todayJalali());
       showScreen('screen-fp');
@@ -8900,8 +8909,43 @@
       var vis = ltApply_('fp', t.rows);
       if (!t.rows.length) html += '<div class="empty">هنوز قیمتی برای «' + nrEsc(t.type) + '» نیامده است.</div>';
       else if (!vis.length) html += '<div class="empty">ردیفی با این فیلترها نیست.</div>';
-      else html += '<div class="ft-brand">' + vis.map(fpRowHtml).join('') + '</div>';
+      else html += fpBrandBlocks_(t, vis);
       document.getElementById('fp-body').innerHTML = html;
+    }
+    // تیکت ۵۸۶ (تصمیم مدیر 1405/10/06): برندی که دو ردیف یا بیشتر دارد یک جدول به نام برند می‌گیرد؛ سر ردیف = نام کامل قطعه همراه برند،
+    // ستون‌ها = ویژگی‌های همان نوع قطعه + قیمت + قیمت ویژه + تاریخ. زدن ردیف همان کادر ویرایش را زیرش باز می‌کند. برند تک‌ردیفی کارت می‌ماند.
+    function fpFullName_(r) {
+      var n = String(r.name || '').trim(), b = String(r.brand || '').trim();
+      if (!b || n.replace(/\s+/g, '').indexOf(b.replace(/\s+/g, '')) >= 0) return n || b;
+      return (n ? n + ' ' : '') + b;
+    }
+    function fpBrandBlocks_(t, rows) {
+      var order = [], by = {};
+      rows.forEach(function (r) {
+        var b = String(r.brand || '').trim() || 'بی‌برند';
+        if (!by[b]) { by[b] = []; order.push(b); }
+        by[b].push(r);
+      });
+      var singles = [], html = '';
+      order.forEach(function (b) {
+        var list = by[b];
+        if (list.length < 2) { singles = singles.concat(list); return; }
+        var specs = t.specs || [];
+        var cols = specs.length + 4;
+        html += '<div class="ft-brand"><div class="ft-brand-head"><b>' + nrEsc(b) + '</b><span class="nr-meta">' + puFa(list.length) + ' ردیف</span></div>' +
+          '<div class="fp-tbl-wrap"><table class="fp-tbl"><thead><tr><th>نام کامل</th>' + specs.map(function (h) { return '<th>' + nrEsc(h) + '</th>'; }).join('') +
+          '<th>قیمت (تومان)</th><th>قیمت ویژه</th><th>تاریخ</th></tr></thead><tbody>';
+        list.forEach(function (r) {
+          var on = fpState.edit && fpState.edit === r.id;
+          html += '<tr data-fp-open="' + nrEsc(r.id || '') + '"' + (on ? ' class="on"' : '') + '><td>' + nrEsc(fpFullName_(r)) + '</td>' +
+            specs.map(function (h) { return '<td>' + nrEsc((r.specs || {})[h] || '') + '</td>'; }).join('') +
+            '<td class="fp-num">' + fpMoney(r.price) + '</td><td class="fp-num">' + fpMoney(r.special) + '</td><td class="fp-num">' + nrEsc(r.date || '') + '</td></tr>';
+          if (on) html += '<tr><td class="fp-edit" colspan="' + cols + '">' + fpRowHtml(r) + '</td></tr>';
+        });
+        html += '</tbody></table></div></div>';
+      });
+      if (singles.length) html += '<div class="ft-brand">' + singles.map(fpRowHtml).join('') + '</div>';
+      return html;
     }
     function fpSave(btn) {
       var row = btn.closest('.ft-row');
@@ -8915,6 +8959,7 @@
         fpState.busy = false;
         if (!r || !r.ok) throw new Error((r && r.error) || 'ذخیره نشد');
         fpState.adding = false;
+        fpState.edit = '';
         toast('ذخیره شد');
         fpLoad();
       }).catch(function (e) { fpState.busy = false; btn.disabled = false; toast(e.message || String(e)); });
@@ -8932,7 +8977,9 @@
       var t = ev.target;
       if (!t || !t.closest || !t.closest('#screen-fp')) return;
       var tab = t.closest('[data-fp-tab]');
-      if (tab) { fpState.type = tab.getAttribute('data-fp-tab'); fpState.adding = false; fpRender(); return; }
+      if (tab) { fpState.type = tab.getAttribute('data-fp-tab'); fpState.adding = false; fpState.edit = ''; fpRender(); return; }
+      var open = t.closest('tr[data-fp-open]');
+      if (open) { var oid = open.getAttribute('data-fp-open'); fpState.edit = fpState.edit === oid ? '' : oid; fpRender(); return; }
       if (t.closest('[data-fp-new]')) { fpState.adding = true; fpRender(); return; }
       if (t.closest('[data-fp-save]')) fpSave(t.closest('[data-fp-save]'));
       else if (t.closest('[data-fp-del]')) fpDelete(t.closest('[data-fp-del]'));
