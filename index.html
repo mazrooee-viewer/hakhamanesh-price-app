@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227194152">
+  <meta name="x-build" content="20261227194623">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227194152" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227194623" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1680,30 +1680,30 @@
     /* تیکت ۵۹۰ (تصمیم مدیر 1405/10/06): کاشی‌های صفحهٔ اول کمرنگ؛ زمینهٔ خیلی روشن و قاب نازک، رنگ متن همان */
     #screen-home .home-btn { border-width: 1px; border-bottom-width: 2px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
     #screen-home .home-btn:active { border-bottom-width: 1px; }
-    #screen-home .home-queue { background: #faf3e3; border-color: #e3d0aa; }
-    #screen-home .home-issued { background: #ecf6ee; border-color: #b1caba; }
-    #screen-home .home-bad { background: #f9eeee; border-color: #dab7b7; }
-    #screen-home .home-fail { background: #fdf4ec; border-color: #e7b39e; }
-    #screen-home .home-hold { background: #f3f6f9; border-color: #c1c7d1; }
-    #screen-home .home-custom { background: #f1f7ff; border-color: #a8c1f7; }
-    #screen-home .home-short { background: #eff4fa; border-color: #b1c3d0; }
-    #screen-home .home-pkg { background: #f9f5fc; border-color: #c4b7d7; }
-    #screen-home .home-reset-hp { background: #fef6f6; border-color: #e3a4a4; }
-    #screen-home .home-hp-ex { background: #fffae9; border-color: #e1ba9d; }
-    #screen-home .home-nr { background: #f7ffff; border-color: #9fc7d3; }
-    #screen-home .home-ft, #screen-home .home-fp, #screen-home .home-bt { background: #fbfaff; border-color: #cbb0f8; }
-    #screen-home .home-sc { background: #fefbff; border-color: #daa4df; }
-    #screen-home .home-ct { background: #f9fefd; border-color: #9fc8c5; }
-    #screen-home .home-tickets { background: #f7fefb; border-color: #9bd5c3; }
-    #screen-home .home-do { background: #f3f5ff; border-color: #b4afea; }
-    #screen-home .home-sheets { background: #f3faff; border-color: #9ac3d9; }
-    #screen-home .home-upload { background: #fffbef; border-color: #e9daa9; }
-    #screen-home .home-finder { background: #f5fbf9; border-color: #9fc8c5; }
-    #screen-home .home-pkgwatch { background: #fff9fa; border-color: #f3a5b6; }
-    #screen-home .home-planb { background: #fbfaff; border-color: #cbb0f8; }
-    #screen-home .home-forecast { background: #f8f6ff; border-color: #cbb0f8; }
-    #screen-home .home-tables { background: #f3faf9; border-color: #9fc8c5; }
-    #screen-home .home-prices { background: #f4f8fd; border-color: #e9dcae; }
+    #screen-home .home-queue { background: #f2e7cf; border-color: #b6a688; }
+    #screen-home .home-issued { background: #d7e7dc; border-color: #8ea295; }
+    #screen-home .home-bad { background: #eedbdb; border-color: #ae9292; }
+    #screen-home .home-fail { background: #f5ddd1; border-color: #b98f7e; }
+    #screen-home .home-hold { background: #e2e6eb; border-color: #9a9fa7; }
+    #screen-home .home-custom { background: #d7e4fc; border-color: #869ac6; }
+    #screen-home .home-short { background: #d9e3eb; border-color: #8e9ca6; }
+    #screen-home .home-pkg { background: #e6dfef; border-color: #9d92ac; }
+    #screen-home .home-reset-hp { background: #f5d9d9; border-color: #b68383; }
+    #screen-home .home-hp-ex { background: #f5e4ce; border-color: #b4957e; }
+    #screen-home .home-nr { background: #d8ebf0; border-color: #7f9fa9; }
+    #screen-home .home-ft, #screen-home .home-fp, #screen-home .home-bt { background: #eae0fd; border-color: #a28dc6; }
+    #screen-home .home-sc { background: #f1ddf4; border-color: #ae83b2; }
+    #screen-home .home-ct { background: #daebe9; border-color: #7fa09e; }
+    #screen-home .home-tickets { background: #d7f0e7; border-color: #7caa9c; }
+    #screen-home .home-do { background: #ddddf8; border-color: #908cbb; }
+    #screen-home .home-sheets { background: #d4e7f2; border-color: #7b9cae; }
+    #screen-home .home-upload { background: #f7efd7; border-color: #baae87; }
+    #screen-home .home-finder { background: #d7e9e7; border-color: #7fa09e; }
+    #screen-home .home-pkgwatch { background: #fbdce2; border-color: #c28492; }
+    #screen-home .home-planb { background: #eae0fd; border-color: #a28dc6; }
+    #screen-home .home-forecast { background: #e8defd; border-color: #a28dc6; }
+    #screen-home .home-tables { background: #d6e9e7; border-color: #7fa09e; }
+    #screen-home .home-prices { background: #f0eee1; border-color: #bab08b; }
     .fd-chip.on b, .pt-tab.on small { color: #475569; }
     .pu-chip.on .pu-chip-n { color: #334155; }
     .age-src { background: #e2e8f0; color: var(--btn-fg); }
