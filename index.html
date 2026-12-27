@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227101729">
+  <meta name="x-build" content="20261227112247">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227101729" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227112247" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3037,6 +3037,7 @@
       var floor = String(values.floorDoor || '').trim();
       var brand = String(values.doorBrand || '').trim();
       if (!brand || (floor !== 'تمام اتوماتیک' && floor !== 'تمام اتوماتیک شیشه ای')) return floor;
+      if (floor !== 'تمام اتوماتیک' && brand.indexOf('شرکت') === 0) return floor; // مارال و کهکشان جدول شیشه‌ای ندارند (تیکت ۵۸۰)
       var own = (eng.doors || []).some(function (d) { return eq(d.floorType, brand); });
       return own ? brand : floor;
     }
@@ -3055,7 +3056,13 @@
       var open = String(values.cabinDoorOpen || '').trim();
       if (!open || open === 'لولایی') open = 'تلسکوپی';
       var size = doorWidthNum(values.doorSize) + ' دولته';
-      var row = null;
+      var row = null, brand = String(values.doorBrand || '').trim();
+      // نیمه‌اتوماتیک خود برند مقدم است (تیکت ۵۸۰؛ همان IFNA فرم محاسبه!D30)
+      if (brand && open === 'تلسکوپی') (eng.doors || []).some(function (d) {
+        if (eq(d.floorType, brand) && eq(d.open, 'نیمه اتوماتیک') && eq(d.size, size)) { row = d; return true; }
+        return false;
+      });
+      if (row) return row;
       (eng.doors || []).some(function (d) {
         if (eq(d.floorType, 'نیمه اتوماتیک') && eq(d.open, open) && eq(d.size, size)) { row = d; return true; }
         return false;
@@ -3065,11 +3072,20 @@
     // قیمت درب کابین = قاعدهٔ فرم محاسبه!D30 شیت (تصمیم مدیر 1405/09/17، دنبالهٔ تیکت ۴۸۴): ردیف «درب و کابین» با
     // نوع درب کابین + بازشوی درب کابین + سایز درب (ستون E). قبلاً اپ ردیف درب طبقه را (با بازشوی درب طبقه) می‌گرفت
     // و اگر بازشوی طبقه و کابین فرق می‌کرد، صدور «مغایرت قیمت» می‌خورد (کارت ۱۳۷).
-    // استثناها مثل شیت: برند دارای ردیف خودش (_Calc!B58=1) همان ردیف درب طبقه؛ درب طبقهٔ لولایی → hingedCabinDoorRow.
+    // استثناها مثل شیت: برند دارای ردیف خودش (_Calc!B58=1) ردیف همان برند با بازشوی درب کابین (تیکت ۵۸۰)؛ درب طبقهٔ لولایی → hingedCabinDoorRow.
     function cabinDoorRowFor(values, eng, floorRow, rowType) {
       var floor = String(values.floorDoor || '').trim();
       if (eq(rowType, 'لولایی')) return hingedCabinDoorRow(values, eng);
-      if (rowType && !eq(rowType, floor)) return floorRow;
+      if (rowType && !eq(rowType, floor)) {
+        var openB = String(values.cabinDoorOpen || '').trim();
+        if (!openB || (floorRow && eq(floorRow.open, openB))) return floorRow;
+        var own = null;
+        (eng.doors || []).some(function (d) {
+          if (eq(d.floorType, rowType) && eq(d.open, openB) && eq(d.size, values.doorSize)) { own = d; return true; }
+          return false;
+        });
+        return own || floorRow; // برند آن بازشو را ندارد → ردیف درب طبقه، مثل قبل
+      }
       var type = String(values.cabinDoor || '').trim() || floor;
       if (type !== 'تمام اتوماتیک' && type !== 'تمام اتوماتیک شیشه ای' && type !== 'نیمه اتوماتیک') return null;
       // بازشوی خالی (کارت ناقص قدیمی): همان بازشوی درب طبقه
@@ -5990,11 +6006,11 @@
       if (t.cat === 'تابلو فرمان') { // گزینه = «برند درایو» و قسمت اول کلید ردیف‌ها
         t.brands.forEach(function (b) { if (b.rows.some(function (r) { return ptNorm(String(r.k).split('/')[0]) === v; })) out.open.push(b.brand); });
         if (out.open.length) out.q = String(want).trim();
-      } else if (t.cat === 'درب') { // «شرکت مارال» → گروه «مارال/بیابانی/…»؛ «سایر برند های معتبر» همان گروه عمومی
+      } else if (t.cat === 'درب') { // «شرکت مارال» جدول خودش؛ «شرکت بیابانی» و «سایر برند های معتبر» → «بیابانی (و سایر برندهای معتبر)» (تیکت ۵۸۰)
         out.open = by(function (n) { return n === v; });
         var w = v.replace(/^شرکت /, '').split(/[ (]/)[0];
-        if (!out.open.length) out.open = by(function (n) { return n.split('/').indexOf(w) >= 0; });
-        if (!out.open.length && v.indexOf('سایر') === 0) out.open = by(function (n) { return n.split('/').indexOf('مارال') >= 0; });
+        if (!out.open.length) out.open = by(function (n) { return n.split(/[\/ ]/).indexOf(w) >= 0; });
+        if (!out.open.length && v.indexOf('سایر') === 0) out.open = by(function (n) { return n.indexOf('بیابانی') >= 0; });
       } else if (t.group === 'type') { // کابین، خرده‌ریز، دستمزد: گروه = نوع آسانسور فرم
         var s = ptNorm(vals.system).replace(/ /g, '');
         out.open = by(function (n) { return n.replace(/ /g, '').split('=').indexOf(s) >= 0; });
@@ -12953,6 +12969,15 @@
      دکمه‌ها فقط روی دستگاهی دیده می‌شوند که پنج بار پشت سر هم روی عنوان «صف استعلام قیمت» زده باشد. -->
 <style>
   .home-apps { background: #e0f2fe; color: #0c3a57; border-color: #0369a1; }
+  /* تیکت ۵۸۴ (تصمیم مدیر 1405/10/06): زمینهٔ صفحهٔ اول سفید و هر کارت یک رنگ روشن جدا */
+  body:has(#screen-home.active) { background: #ffffff; }
+  .home-app-serviceman { background: #fff1d6; color: #6b3f00; border-color: #d97706; }
+  .home-app-board { background: #dcfce7; color: #14532d; border-color: #16a34a; }
+  .home-app-crm { background: #fce7f3; color: #831843; border-color: #db2777; }
+  .home-app-sales { background: #e0e7ff; color: #312e81; border-color: #6366f1; }
+  .home-app-chaichi { background: #ccfbf1; color: #134e4a; border-color: #0d9488; }
+  .home-app-crmdash { background: #ffe4dc; color: #7c2d12; border-color: #ea580c; }
+  .home-app-dashboard { background: #f3e8ff; color: #581c87; border-color: #9333ea; }
   .home-apps[hidden] { display: none; }
   /* زیر جعبهٔ تیکت (90)، پیام کوتاه (95) و پرسش هشدار قیمت (400): آن‌ها روی اپِ باز هم دیده می‌شوند */
   #hub-layer { display: none; position: fixed; inset: 0; z-index: 86; background: #f8fafc; flex-direction: column; font-family: Vazirmatn, Tahoma, sans-serif; color: #0f172a; }
@@ -13046,7 +13071,7 @@
     var box = hubEl('hub-items'); box.innerHTML = '';
     HUB_APPS.forEach(function (a) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'home-btn home-apps';
+      b.type = 'button'; b.className = 'home-btn home-apps home-app-' + a.id;
       b.textContent = a.name;
       if (hub.app === a) { var s = document.createElement('span'); s.className = 'count'; s.textContent = 'باز است؛ ادامه'; b.appendChild(s); }
       b.onclick = function () { hubOpenApp(a); };
