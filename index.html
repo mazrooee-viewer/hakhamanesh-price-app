@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261225184419">
+  <meta name="x-build" content="20261227101729">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -288,9 +288,9 @@
 (function () {
   var GAS = "https://script.google.com/macros/s/AKfycbzifEJPIIfzedIdg1i58q5Bphu_iGb-_mMRZCO2ZMR2su7qvXNMTL_nol8fmAikr7szKg/exec";
   var SERVER = "https://api.hlift.ir/rpc";
-  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","startPriceFinderHistory","stopPriceFinderHistory","getPartPriceHistory","hubServicemanPass","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","getSalesPlanB","saveSalesPlanB","listPriceSources"];
+  var FNS = ["getUsdRates","getSalesBootstrap","getPriceEngineData","getMazroueiInbox","getMazroueiInquiry","previewMazroueiTotals","getInquiryDescRows","issuePriceList","issueCustomInquiry","recordIssueFailure","finishInquiry","suspendInquiry","resumeSuspendedInquiry","markInquiryIncomplete","revokeOfferInquiry","reopenInquiryToQueue","removeInquiryPdf","submitInquiry","getSalespersonCards","getSalespersonInquiry","updateSalespersonInquiry","deleteSalespersonInquiry","getShortPathTable","saveShortPathPrices","previewPackageForm","issuePackagePrice","packageIssueStatus","queuePackagePrice","cancelPackageQueue","issueJobStatus","cancelIssueRun","getPackageCatalog","archiveBasePrice","getBasePriceLists","getPackageProfitTable","savePackageProfitTable","getBasePriceHistory","startBasePriceHistoryArchive","getBasePriceHistoryStatus","saveWageTable","getNotifyStatus","getPendingAppNotices","getPriceTickets","webListProblemTickets","webSubmitProblemTicket","getFastLayerConfig","getPriceUpdateBoard","savePriceUpdateDaily","confirmPriceUpdateGroup","getPriceUpdateGroupRows","savePriceUpdateWeeklyRow","markPriceUpdateGroupNa","saveBrandSourceLink","removeBrandSourceLink","getHomeOrder","saveHomeOrder","getPriceTables","savePriceTables","saveWageTable","saveRailCountry","replaceShortPathItem","myPriceOutbox","getNewRowProposals","approveNewRowProposal","rejectNewRowProposal","queueNewRowProposal","cancelNewRowQueue","newRowQueueStatus","runNewRowQueue","getNewRowHeaders","approveNewRowDraft","recheckNewRowProposals","getFutureTables","saveFutureRow","deleteFutureRow","transferFutureBrand","getFutureParts","saveFuturePart","deleteFuturePart","saveFuturePartsFromUploader","getCatalogs","importCatalog","deleteCatalogRow","getSiteCrawl","crawlSiteNow","saveCrawlSite","resetHavePriceRows","getHavePriceExceptionsTable","saveHavePriceExceptionsTable","getHavePriceMatrix","saveHavePriceMatrix","getDataOffersTables","saveDataOffersTable","getPriceFinderBoard","getPriceFinderBadge","savePriceFinderChannel","savePriceFinderSettings","runPriceFinderNow","startPriceFinderHistory","stopPriceFinderHistory","getPartPriceHistory","getPriceRowDoc","hubServicemanPass","savePriceFinderRubikaSession","removePriceFinderRubikaSession","testPriceFinderRubika","savePriceFinderRubikaRelay","testPriceFinderRubikaRelay","getPriceForecast","getItemForecast","applyPriceForecast","revertPriceForecast","getOutputSheetsView","getUploaderPage","previewImageCatalog","listCatalogBrands","commitMatchedCatalogPrices","saveUploaderReviewImage","listUploaderReviewImages","removeUploaderReviewImage","findLiveRowsForDelete","deleteLiveSourceRow","getUploaderReviewImageData","setUploaderReviewStatus","recordUploaderReviewRetest","getPriceFinderReviewData","closePriceFinderReview","setPriceFinderFindStatus","getPriceFinderResult","getPackageWatch","runPackageWatchNow","getSalesPlanB","saveSalesPlanB","listPriceSources"];
   var TTL = { getPriceEngineData: 600, getFastLayerConfig: 3600 };
-  var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPartPriceHistory":true,"getPriceForecast":true,"getItemForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPriceFinderResult":true,"getPackageWatch":true,"getSalesPlanB":true,"listPriceSources":true};
+  var READS = {"getUsdRates":true,"getSalesBootstrap":true,"getPriceEngineData":true,"getMazroueiInbox":true,"getMazroueiInquiry":true,"previewMazroueiTotals":true,"getInquiryDescRows":true,"getSalespersonCards":true,"getSalespersonInquiry":true,"getShortPathTable":true,"previewPackageForm":true,"getPackageCatalog":true,"getBasePriceLists":true,"getPackageProfitTable":true,"getBasePriceHistory":true,"getBasePriceHistoryStatus":true,"getNotifyStatus":true,"getPendingAppNotices":true,"getPriceTickets":true,"webListProblemTickets":true,"getFastLayerConfig":true,"getPriceUpdateBoard":true,"getPriceUpdateGroupRows":true,"getHomeOrder":true,"getPriceTables":true,"myPriceOutbox":true,"getNewRowProposals":true,"getNewRowHeaders":true,"getFutureTables":true,"getFutureParts":true,"getCatalogs":true,"getSiteCrawl":true,"getHavePriceExceptionsTable":true,"getHavePriceMatrix":true,"getDataOffersTables":true,"getPriceFinderBoard":true,"getPriceFinderBadge":true,"getPartPriceHistory":true,"getPriceRowDoc":true,"getPriceForecast":true,"getItemForecast":true,"getOutputSheetsView":true,"getUploaderPage":true,"previewImageCatalog":true,"listCatalogBrands":true,"listUploaderReviewImages":true,"findLiveRowsForDelete":true,"getUploaderReviewImageData":true,"getPriceFinderReviewData":true,"getPriceFinderResult":true,"getPackageWatch":true,"getSalesPlanB":true,"listPriceSources":true};
   // هر اپ کلید خودش را دارد: باز کردن لینک بازاریاب در مرورگر مدیر، کلید مدیر را عوض نمی‌کند (1405/10/02).
   var SALES_PAGE = false, MANAGER_KEY = "plApiToken", SALES_KEY = "plApiTokenSales";
   var KEY_STORE = SALES_PAGE ? SALES_KEY : MANAGER_KEY;
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261225184419" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227101729" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1623,6 +1623,19 @@
     .pt-bhead small { font-size: 11px; font-weight: 700; color: var(--muted); margin-inline-start: 6px; }
     .pt-row.ro input { background: #eef2f7; color: var(--muted); }
 
+    /* تیکت ۵۷۴: دکمهٔ صدور در حال کار = «توقف صدور» */
+    #issue.issue-stop { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    /* تیکت ۵۷۸: کادر سند ردیف جداول قیمت (نگه‌داشتن ردیف) */
+    #pt-doc { position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, .35); display: flex; align-items: center; justify-content: center; padding: 18px; }
+    #pt-doc .pt-doc-box { background: #fff; border-radius: 14px; padding: 16px; max-width: 420px; width: 100%; text-align: right; line-height: 1.9; font-size: 14px; box-shadow: 0 10px 30px rgba(15, 23, 42, .2); }
+    #pt-doc .pt-doc-t { font-weight: 800; color: #0f2a4a; margin-bottom: 6px; word-break: break-word; }
+    #pt-doc .pt-doc-d { color: #475569; font-size: 12.5px; }
+    #pt-doc .pt-doc-act { display: flex; gap: 8px; margin-top: 12px; }
+    #pt-doc .pt-doc-act a, #pt-doc .pt-doc-act button { flex: 1; text-align: center; border-radius: 10px; padding: 9px 10px; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; }
+    #pt-doc .pt-doc-open { background: #d7e5f6; color: #0f2a4a; border: 1px solid #a9c2e2; }
+    #pt-doc .pt-doc-x { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    #screen-tables .pt-row { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    #screen-tables .pt-row input { -webkit-user-select: text; user-select: text; }
     /* ---- تم روشن (درخواست مدیر 1405/09/12: «مشکی چشم را اذیت می‌کند») ----
        همهٔ نوارها و دکمه‌هایی که زمینهٔ سرمه‌ای تیره (--navy) داشتند روشن می‌شوند؛ متن همان سرمه‌ای می‌ماند.
        برای برگرداندن، کل این بلوک را حذف کنید. */
@@ -6290,6 +6303,59 @@
         toast((err && err.message) || 'حذف انجام نشد', true);
       }).then(done, done);
     }
+
+    // ---- تیکت ۵۷۸ (1405/10/06): نگه‌داشتن ردیف جداول قیمت ← جدیدترین سند همان قطعه (getPriceRowDoc در PartPriceHistory.js) ----
+    var PT_DOC_HOLD_MS_ = 550, ptDocPress_ = null, ptDocHeld_ = 0;
+    function ptDocEnd_() { if (ptDocPress_) { clearTimeout(ptDocPress_.t); ptDocPress_ = null; } }
+    function ptDocClose_() { var el = document.getElementById('pt-doc'); if (el) el.remove(); }
+    function ptDocOpen_(row) {
+      var id = row.getAttribute('data-pt-id') || '';
+      var key = id.slice(id.indexOf('|') + 1);
+      var nm = row.querySelector('.pt-name');
+      var title = (nm && nm.textContent) || key;
+      if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} }
+      ptDocClose_();
+      var el = document.createElement('div');
+      el.id = 'pt-doc';
+      el.innerHTML = '<div class="pt-doc-box" dir="rtl"><div class="pt-doc-t"></div><div class="pt-doc-b">در حال یافتن سند…</div>' +
+        '<div class="pt-doc-act"><button type="button" class="pt-doc-x">بستن</button></div></div>';
+      el.querySelector('.pt-doc-t').textContent = title;
+      el.addEventListener('click', function (ev) { if (ev.target === el || (ev.target.closest && ev.target.closest('.pt-doc-x'))) ptDocClose_(); });
+      document.body.appendChild(el);
+      runGas('getPriceRowDoc', key).then(function (r) {
+        var b = el.querySelector('.pt-doc-b');
+        if (!b) return;
+        if (!r || !r.ok) { b.textContent = (r && r.error) || 'سند خوانده نشد'; return; }
+        var html = '';
+        if (r.latest) {
+          html += '<div>جدیدترین سند: <b>' + escapeHtml(r.latest.source || 'منبع نامعلوم') + '</b></div><div class="pt-doc-d">' + escapeHtml(r.latest.day || '') +
+            (r.latest.price ? ' — ' + escapeHtml(formatShortPathPrice(r.latest.price)) + ' تومان' : '') + '</div>';
+          var a = '<a class="pt-doc-open" target="_blank" rel="noopener" href="' + escapeHtml(r.latest.doc) + '">باز کردن سند</a>';
+          el.querySelector('.pt-doc-act').insertAdjacentHTML('afterbegin', a);
+        } else html += '<div>برای این قطعه سندی ثبت نشده است.</div>';
+        if (r.current && (!r.latest || r.current.source !== r.latest.source || r.current.day !== String(r.latest.day || '').slice(0, 10))) {
+          html += '<div class="pt-doc-d">منبع آخرین قیمت: ' + escapeHtml(r.current.source || '—') + (r.current.day ? ' (' + escapeHtml(r.current.day) + ')' : '') + '</div>';
+        }
+        b.innerHTML = html;
+      }).catch(function (err) {
+        var b = el.querySelector('.pt-doc-b');
+        if (b) b.textContent = (err && err.message) || 'سند خوانده نشد';
+      });
+    }
+    document.addEventListener('pointerdown', function (e) {
+      ptDocEnd_();
+      var row = e.target.closest && e.target.closest('#screen-tables .pt-row');
+      if (!row || e.target.closest('input,button,a,select,textarea')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      ptDocPress_ = { x: e.clientX, y: e.clientY, t: setTimeout(function () { ptDocPress_ = null; ptDocHeld_ = Date.now(); ptDocOpen_(row); }, PT_DOC_HOLD_MS_) };
+    });
+    document.addEventListener('pointermove', function (e) {
+      var p = ptDocPress_;
+      if (p && (Math.abs(e.clientX - p.x) > 10 || Math.abs(e.clientY - p.y) > 10)) ptDocEnd_();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, ptDocEnd_); });
+    document.addEventListener('scroll', ptDocEnd_, true);
+    document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#screen-tables .pt-row')) e.preventDefault(); });
 
     document.addEventListener('click', function (e) {
       var del = e.target.closest && e.target.closest('[data-pt-del]');
@@ -11393,8 +11459,10 @@
       state.issuing = !!job;
       var btn = document.getElementById('issue');
       if (btn) {
-        btn.disabled = !!job;
-        btn.textContent = job ? (job.running ? 'در حال صدور...' : 'در صف صدور...') : 'صدور لیست قیمت';
+        // تیکت ۵۷۴: کارت در صف یا در حال صدور = همین دکمه «توقف صدور» است (توقف آنی، مثلاً اگر دست اشتباهی خورد)
+        btn.disabled = false;
+        if (btn.classList && btn.classList.toggle) btn.classList.toggle('issue-stop', !!job);
+        btn.textContent = job ? (job.running ? 'توقف صدور' : 'لغو از صف صدور') : 'صدور لیست قیمت';
       }
       renderIssueQueueChip();
       var inbox = document.getElementById('screen-inbox');
@@ -11442,6 +11510,44 @@
       recordIssueFailureFor(job, message || 'صدور از صف لغو شد', reason || 'لغو از صف');
       toast('صدور متوقف شد');
       processIssueQueue();
+    }
+
+    // تیکت ۵۷۴: توقف به خواست مدیر خطا نیست؛ ستون «خطای صدور»، «صادر نشد» و تیکت ثبت نمی‌شود و کارت همان‌جا که بود می‌ماند.
+    function stopIssueJob(job) {
+      var wasRunning = !!job.running, att = job.att;
+      if (wasRunning && att) {
+        att.settled = true; // جواب دیرِ سرور دیگر کارت را صادرشده نشان نمی‌دهد
+        if (att.timer) clearTimeout(att.timer);
+        var told = false;
+        var tellIssued = function () {
+          if (told) return;
+          told = true;
+          toast('صدور پیش از توقف تمام شده بود؛ لیست قیمت صادر شد', true);
+          loadInbox(true);
+        };
+        runGasQuiet('cancelIssueRun', att.token).then(function (r) { if (r && r.finished) tellIssued(); }).catch(function () {});
+        // اگر سرور در همان لحظه فایل را ذخیره کرده بود، صدور تمام می‌شود؛ یک بار دیگر وضعیت پرسیده می‌شود
+        setTimeout(function () {
+          runGasQuiet('issueJobStatus', att.token).then(function (r) {
+            var st = r && r.status;
+            if (st && st.state === 'done' && st.res && st.res.ok) tellIssued();
+          }).catch(function () {});
+        }, 25000);
+      }
+      var same = issueFormIsOpen(job.key);
+      state.issueJobs = state.issueJobs.filter(function (j) { return j !== job; });
+      if (wasRunning) state.issueRunning = false;
+      if (same) {
+        state.finishQueued = false;
+        var finish = document.getElementById('finish');
+        if (finish) {
+          finish.disabled = false;
+          finish.textContent = state.cardStatus === 'تعلیق شده' ? 'بازگشت به صف' : 'تعلیق';
+        }
+      }
+      syncIssueState();
+      toast(wasRunning ? 'صدور متوقف شد؛ لیست قیمت صادر نشد' : 'کارت از صف صدور بیرون آمد');
+      if (wasRunning) processIssueQueue();
     }
 
     function finishInBackground(job) {
@@ -11699,7 +11805,8 @@
       if (!state.outSheet) return toast('شیت لیست قیمت را انتخاب کنید', true);
       var pkgEl = document.getElementById('inquiry-package');
       if (!pkgEl || !String(pkgEl.value || '').trim()) return toast('پکیج را انتخاب کنید', true);
-      if (pendingIssueJob(currentIssueKey())) return toast('این کارت هم‌اکنون در صف صدور است', true);
+      var curJob = pendingIssueJob(currentIssueKey());
+      if (curJob) return stopIssueJob(curJob);
       if (state.issueConfirming) return;
       if (!transportIssueOk_()) return;
       var payload = collectPayload();
