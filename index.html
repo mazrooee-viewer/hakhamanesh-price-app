@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227194623">
+  <meta name="x-build" content="20261227194754">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227194623" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227194754" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1374,6 +1374,7 @@
     .fd-find-time { font-size: 11px; color: var(--muted); direction: rtl; }
     .fd-st { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
     .fd-st.done { background: #dcfce7; color: #166534; }
+    .fd-st.allok { background: #bbf7d0; color: #14532d; font-weight: 800; } /* همه موارد صحیح (تیکت ۵۹۵) */
     .fd-st.review { background: #fef3c7; color: #92400e; }
     .fd-st.partial { background: #fef9c3; color: #854d0e; } /* ثبت غیر کامل: زرد (1405/09/19) */
     .fd-st.error { background: #fee2e2; color: #991b1b; }
@@ -6711,7 +6712,7 @@
       if (f && f.id && f.status !== 'در صف') return '<button type="button" class="fd-st fd-st-btn ' + l.cls + '" title="تغییر وضعیت" onclick="event.stopPropagation(); fdStMenu(' + escapeHtml(JSON.stringify(String(f.id))) + ', this)">' + escapeHtml(l.text) + ' ▾</button>';
       return '<span class="fd-st ' + l.cls + '">' + escapeHtml(l.text) + '</span>';
     }
-    var FD_ST_LIST_ = ['ثبت کامل', 'ثبت غیر کامل', 'نیاز به بررسی', 'تعیین تکلیف شد', 'برند آینده', 'قطعات آینده', 'کاتالوگ', 'لیست قیمت نبود', 'تکراری', 'خطا']; // همان PF_MANUAL_STATUSES_ سرور
+    var FD_ST_LIST_ = ['همه موارد صحیح', 'ثبت کامل', 'ثبت غیر کامل', 'نیاز به بررسی', 'تعیین تکلیف شد', 'برند آینده', 'قطعات آینده', 'کاتالوگ', 'لیست قیمت نبود', 'تکراری', 'خطا']; // همان PF_MANUAL_STATUSES_ سرور
     function fdStMenuClose() { var m = document.getElementById('fd-st-menu'); if (m) m.remove(); }
     function fdStMenu(id, btn) {
       var had = document.getElementById('fd-st-menu');
@@ -6747,6 +6748,7 @@
     document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('#fd-st-menu')) fdStMenuClose(); });
     window.addEventListener('scroll', fdStMenuClose, true);
     function fdStClass(st) {
+      if (st === 'همه موارد صحیح') return 'allok'; // تیکت ۵۹۵
       return st === 'ثبت شد' || st === 'ثبت کامل' || st === 'تعیین تکلیف شد' ? 'done' : st === 'ثبت غیر کامل' ? 'partial' : st === 'نیاز به بررسی' ? 'review' : st === 'خطا' ? 'error' : st === 'در صف' ? 'queued' : st === 'تکراری' ? 'dup' : 'muted'; // «برند آینده»، «قطعات آینده»، «کاتالوگ»: muted
     }
     function fdRender() {
