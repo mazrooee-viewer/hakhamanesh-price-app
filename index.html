@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227194754">
+  <meta name="x-build" content="20261227195955">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227194754" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227195955" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3211,6 +3211,7 @@
       if (cw === 'پیش فرض') cw = d.length > 1 ? d[0] : 'ندارد';
       var cwBrand = t(values.cwRail) || t(values.rail);
       if (cwBrand === 'ندارد') cw = 'ندارد';
+      if (t(values.rail) === 'ندارد') cab = 'ندارد';
       return { cab: cab, cw: cw, cabBrand: t(values.rail), cwBrand: cwBrand };
     }
     function railDefaultSize(values, eng) {
@@ -10608,6 +10609,7 @@
       setPrices(data.prices || {});
       applySystemLists(document.getElementById('f-system').value, data.values || {});
       applyCabinOpenDefault(true);
+      applyRailNone(true);
       bindPriceRecalc();
       // پیش‌نمایش پکیج همیشه مثل حالت دستی است (قفل فیلدها و جدول شرطی حالت اتومات روی آن اعمال نمی‌شود).
       var autoLocked = calcModeIsAuto() && !data.preview;
@@ -10743,6 +10745,18 @@
       });
     }
 
+    // سازندهٔ ریل «ندارد» → سایز همان ریل «ندارد»؛ برگشت از «ندارد» = «پیش فرض» (همان railSizeForMaker_ سرور، 1405/10/07)
+    function applyRailNone(onlyNone) {
+      [['rail', 'requestedRail'], ['cwRail', 'cwRequestedRail']].forEach(function (p) {
+        var m = document.getElementById('f-' + p[0]), s = document.getElementById('f-' + p[1]);
+        if (!m || !s) return;
+        var maker = String(m.value || '').trim(), size = String(s.value || '').trim(), next = size;
+        if (maker === 'ندارد') next = 'ندارد';
+        else if (!onlyNone && maker && (size === 'ندارد' || !size)) next = 'پیش فرض';
+        if (next === size) return;
+        if (Array.prototype.some.call(s.options || [], function (o) { return o.value === next; })) s.value = next;
+      });
+    }
     // قانون مدیر (1405/09/17): درب طبقهٔ تمام اتوماتیک (یا تمام اتوماتیک شیشه ای) → پیش‌فرض بازشوی درب کابین = بازشوی درب طبقه
     // (همان cabinOpenFollowsFloor_ سرور). با عوض شدن نوع یا بازشوی درب طبقه همان می‌شود؛ بعد می‌شود جدا عوضش کرد.
     // onlyEmpty: در باز کردن کارت فقط بازشوی کابین خالی پر می‌شود.
@@ -10769,6 +10783,7 @@
           if (TRAVEL_RESET_KEYS_[f.key]) applyTravel({});
           if (f.key === 'transport') onTransportChange_(this.value);
           if (f.key === 'floorDoor' || f.key === 'floorDoorOpen') applyCabinOpenDefault(false);
+          if (f.key === 'rail' || f.key === 'cwRail') applyRailNone(false);
           applyConditionTable();
           if (state.engine) applyLocalCalc();
           else applyPriceHighlight(currentFormValues());
