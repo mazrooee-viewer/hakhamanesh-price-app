@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227113326">
+  <meta name="x-build" content="20261227121206">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227113326" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227121206" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3132,6 +3132,20 @@
       return motorKind(values).indexOf('هیدرولیک') >= 0;
     }
     // «پیش فرض» ریل درخواستی = سایز جدول «تعداد ریل» برای نوع، توقف و ظرفیت (همان '_Calc'!B38 شیت؛ railDefaultPick_ در RailTypes.js)
+    // تیکت ۵۸۹ (همان railRowSizes_ در RailSplit.js): ترکیب قدیمی «T5 T9» = قاب وزنه T5 + کابین T9؛ برند قاب وزنهٔ خالی = برند کابین؛
+    // «پیش فرض» کابین = بخش آخر سایز جدول، قاب وزنه = بخش اول (سایز تکی هیدرولیک = قاب وزنه ندارد)
+    function railRowSizes(values, defSize) {
+      var t = function (x) { return String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); };
+      var req = t(values.requestedRail), cwReq = t(values.cwRequestedRail), cab = req, cw = cwReq;
+      if (req && req !== 'پیش فرض' && req.indexOf(' ') > 0) { var p = req.split(' '); cab = p[p.length - 1]; if (!cw) cw = p[0]; }
+      else if (!cw && req) cw = req === 'پیش فرض' ? 'پیش فرض' : 'ندارد';
+      var d = t(defSize).split(' ').filter(function (x) { return x; });
+      if (cab === 'پیش فرض') cab = d.length ? d[d.length - 1] : '';
+      if (cw === 'پیش فرض') cw = d.length > 1 ? d[0] : 'ندارد';
+      var cwBrand = t(values.cwRail) || t(values.rail);
+      if (cwBrand === 'ندارد') cw = 'ندارد';
+      return { cab: cab, cw: cw, cabBrand: t(values.rail), cwBrand: cwBrand };
+    }
     function railDefaultSize(values, eng) {
       var hyd = String(values.system || '').trim() === 'هیدرولیک', cap = Number(values.caps) || 0;
       var list = (eng.railDefaults || {})[(hyd ? 'هیدرولیک' : 'سایر') + '|' + String(values.stop || '').trim()] || [], up = null, down = null;
@@ -3757,24 +3771,27 @@
     // پایه را اپ از جدول ریل حساب می‌کند و ۷٪ را همین‌جا اضافه می‌کند، حتی اگر مکعب ورودی railBracket داشته باشد؛
     // عدد مکعب ممکن است درصد را نداشته باشد و اتکا به آن قیمت ریل را بدون ۷٪ نشان می‌داد.
     // ردیف railBracket فقط انتخاب «دارد/ندارد» است و خودش قیمت نمی‌گیرد.
-    function railBracketInCube() {
+    function railBracketInCube(key) {
       var cube = state.engine && state.engine.priceCube;
-      var spec = cube && cube.fields && cube.fields.rail;
+      var spec = cube && cube.fields && cube.fields[key || 'rail'];
       return !!(spec && spec.inputs && spec.inputs.indexOf('railBracket') >= 0);
     }
+    // تیکت ۵۸۹: ریل کابین (rail) و ریل قاب وزنه (cwRail) هر کدام ۷٪ براکت خودشان را می‌گیرند
     function applyRailBracketOntoRail(values, prices) {
-      var local = parseNum(prices._railBase);
-      delete prices._railBase;
       prices.railBracket = '';
-      var base = local > 0 ? local : parseNum(prices.rail);
-      if (!(base > 0)) return prices;
-      if (String(values.railBracket || '').trim() !== 'دارد') {
-        if (local > 0) prices.rail = fmtPrice(base);
-        return prices;
-      }
-      if (!(local > 0) && railBracketInCube()) return prices;
-      var extra = Math.round(base * RAIL_BRACKET_PCT);
-      if (extra > 0) prices.rail = fmtPrice(base + extra);
+      [['rail', '_railBase'], ['cwRail', '_cwRailBase']].forEach(function (x) {
+        var key = x[0], local = parseNum(prices[x[1]]);
+        delete prices[x[1]];
+        var base = local > 0 ? local : parseNum(prices[key]);
+        if (!(base > 0)) return;
+        if (String(values.railBracket || '').trim() !== 'دارد') {
+          if (local > 0) prices[key] = fmtPrice(base);
+          return;
+        }
+        if (!(local > 0) && railBracketInCube(key)) return;
+        var extra = Math.round(base * RAIL_BRACKET_PCT);
+        if (extra > 0) prices[key] = fmtPrice(base + extra);
+      });
       return prices;
     }
     // === DOOR_HEIGHT_GRID_START ===
@@ -3916,19 +3933,22 @@
       prices.carSling = fmtPrice(roundToman(carSlingForCabin(values, eng)));
       if (parseNum(prices.carSling) > 0) markFresh_('carSling', carSlingFreshKey_(values));
 
-      var railSize = values.requestedRail === 'پیش فرض' ? railDefaultSize(values, eng) : values.requestedRail;
-      var rail = null;
-      (eng.rails || []).some(function (r) {
-        if (eq(r.name, values.rail)) { rail = r; return true; }
-        return false;
-      });
-      if (rail) {
-        var unit = rail.sizes[railSize] || 0;
+      // تیکت ۵۸۹: ریل کابین و ریل قاب وزنه دو ردیف با برند و سایز تکی خودشان؛ قیمت = قیمت تکی × تعداد ریل
+      var railRows = railRowSizes(values, railDefaultSize(values, eng));
+      [['rail', railRows.cabBrand, railRows.cab, '_railBase'], ['cwRail', railRows.cwBrand, railRows.cw, '_cwRailBase']].forEach(function (x) {
+        if (!x[2] || x[2] === 'ندارد' || String(x[1] || '').trim() === 'ندارد') { if (x[0] === 'cwRail') prices.cwRail = ''; return; }
+        var rail = null;
+        (eng.rails || []).some(function (r) {
+          if (eq(r.name, x[1])) { rail = r; return true; }
+          return false;
+        });
+        if (!rail) return;
+        var unit = rail.sizes[x[2]] || 0;
         var qty = eng.railStops[String(values.stop)] || 0;
-        prices.rail = fmtPrice(roundToman(unit * qty));
-        prices._railBase = prices.rail;
-        if (railSize) markFresh_('rail', rail.name + '/' + railSize);
-      }
+        prices[x[0]] = fmtPrice(roundToman(unit * qty));
+        prices[x[3]] = prices[x[0]];
+        markFresh_(x[0], rail.name + '/' + x[2]);
+      });
 
       if (values.smallParts === 'دارد') {
         var part = null;
@@ -5993,7 +6013,7 @@
     var OP_CATS_ = {
       motorBrand: ['موتور'], model: ['موتور'], motorType: ['موتور'], panelBrand: ['تابلو فرمان'], ups: ['UPS'],
       doorBrand: ['درب'], floorDoor: ['درب'], cabinDoor: ['درب'], doorSize: ['درب'], floorDoorOpen: ['درب'], cabinDoorOpen: ['درب'],
-      doorCover: ['روکش درب'], doorHeight: ['ارتفاع درب'], rail: ['ریل'], requestedRail: ['ریل'],
+      doorCover: ['روکش درب'], doorHeight: ['ارتفاع درب'], rail: ['ریل'], requestedRail: ['ریل'], cwRail: ['ریل'], cwRequestedRail: ['ریل'],
       cabin: ['کابین'], cabinHeight: ['ارتفاع کابین'], carSling: ['کارسلینگ'], wireRope: ['سیم بکسل'], weight: ['وزنه'],
       pulley: ['فلکه هرزگرد'], travelCable: ['تراول کابل'], photocell: ['قیمت ثابت'], installIron: ['قیمت ثابت'],
       smallParts: ['خرده‌ریز'], installDoor: ['دستمزد نصب'], installMech: ['دستمزد نصب']
@@ -6010,6 +6030,7 @@
       var want = value;
       if (key === 'model' || key === 'motorType') want = vals.motorBrand;
       else if (key === 'requestedRail') want = vals.rail;
+      else if (key === 'cwRequestedRail') want = vals.cwRail || vals.rail;
       else if (t.cat === 'درب') want = vals.doorBrand && key !== 'doorBrand' ? vals.doorBrand : value;
       var v = ptNorm(want);
       if (t.cat === 'تابلو فرمان') { // گزینه = «برند درایو» و قسمت اول کلید ردیف‌ها
