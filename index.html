@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261227202310">
+  <meta name="x-build" content="20261228133127">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261227202310" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261228133127" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3136,7 +3136,8 @@
     function hingedCabinDoorRow(values, eng) {
       var open = String(values.cabinDoorOpen || '').trim();
       if (!open || open === 'لولایی') open = 'تلسکوپی';
-      var size = doorWidthNum(values.doorSize) + ' دولته';
+      var size = String(values.doorSize || '').trim();
+      if (size.indexOf('دولته') < 0) size += ' دولته'; // «سه لته» نیمه‌اتوماتیک ندارد (مثل شیت)
       var row = null, brand = String(values.doorBrand || '').trim();
       // نیمه‌اتوماتیک خود برند مقدم است (تیکت ۵۸۰؛ همان IFNA فرم محاسبه!D30)
       if (brand && open === 'تلسکوپی') (eng.doors || []).some(function (d) {
@@ -3156,7 +3157,9 @@
     // استثناها مثل شیت: برند دارای ردیف خودش (_Calc!B58=1) ردیف همان برند با بازشوی درب کابین (تیکت ۵۸۰)؛ درب طبقهٔ لولایی → hingedCabinDoorRow.
     function cabinDoorRowFor(values, eng, floorRow, rowType) {
       var floor = String(values.floorDoor || '').trim();
-      if (eq(rowType, 'لولایی')) return hingedCabinDoorRow(values, eng);
+      // درب کابینِ «تمام اتوماتیک» با درب طبقهٔ لولایی: شیت ردیف خود همان نوع را می‌گیرد، نه نیمه‌اتوماتیک
+      var semi = String(values.cabinDoor || '').trim();
+      if (eq(rowType, 'لولایی') && (!semi || semi === 'نیمه اتوماتیک')) return hingedCabinDoorRow(values, eng);
       if (rowType && !eq(rowType, floor)) {
         var openB = String(values.cabinDoorOpen || '').trim();
         if (!openB || (floorRow && eq(floorRow.open, openB))) return floorRow;
