@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261228133127">
+  <meta name="x-build" content="20261228135147">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261228133127" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261228135147" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1376,6 +1376,9 @@
     .fd-find-time { font-size: 11px; color: var(--muted); direction: rtl; }
     .fd-st { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 10px; white-space: nowrap; }
     .fd-st.done { background: #dcfce7; color: #166534; }
+    .pb-sec-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; } /* تیکت ۶۰۴ */
+    .pb-edit label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .pb-edit input, .pb-edit textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-weight: 400; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
     .fd-st.allok { background: #bbf7d0; color: #14532d; font-weight: 800; } /* همه موارد صحیح (تیکت ۵۹۵) */
     .fd-st.review { background: #fef3c7; color: #92400e; }
     .fd-st.partial { background: #fef9c3; color: #854d0e; } /* ثبت غیر کامل: زرد (1405/09/19) */
@@ -1680,35 +1683,36 @@
     .pt-pct button { border: 1px solid var(--btn-line); }
     .home-prices { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--gold); }
     .home-prices .count { color: #7a5a0c; }
-    /* تیکت ۵۹۰ (تصمیم مدیر 1405/10/06): کاشی‌های صفحهٔ اول کمرنگ؛ زمینهٔ خیلی روشن و قاب نازک، رنگ متن همان */
+    /* تیکت ۵۹۰ (تصمیم مدیر 1405/10/06): کاشی‌های صفحهٔ اول کمرنگ؛ قاب نازک، رنگ متن همان.
+       تیکت ۶۰۳ (تصمیم مدیر 1405/10/07): «کمی پررنگ‌تر»؛ هر رنگ میانهٔ رنگ اصلی کاشی و رنگ کمرنگ روز قبل. */
     #screen-home .home-btn { border-width: 1px; border-bottom-width: 2px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
     #screen-home .home-btn:active { border-bottom-width: 1px; }
-    #screen-home .home-queue { background: #f2e7cf; border-color: #b6a688; }
-    #screen-home .home-issued { background: #d7e7dc; border-color: #8ea295; }
-    #screen-home .home-bad { background: #eedbdb; border-color: #ae9292; }
-    #screen-home .home-fail { background: #f5ddd1; border-color: #b98f7e; }
-    #screen-home .home-hold { background: #e2e6eb; border-color: #9a9fa7; }
-    #screen-home .home-custom { background: #d7e4fc; border-color: #869ac6; }
-    #screen-home .home-short { background: #d9e3eb; border-color: #8e9ca6; }
-    #screen-home .home-pkg { background: #e6dfef; border-color: #9d92ac; }
-    #screen-home .home-reset-hp { background: #f5d9d9; border-color: #b68383; }
-    #screen-home .home-hp-ex { background: #f5e4ce; border-color: #b4957e; }
-    #screen-home .home-nr { background: #d8ebf0; border-color: #7f9fa9; }
+    #screen-home .home-queue { background: #f2e4c4; border-color: #b79859; }
+    #screen-home .home-issued { background: #d3e8d8; border-color: #668e74; }
+    #screen-home .home-bad { background: #efd8d8; border-color: #a86e6e; }
+    #screen-home .home-fail { background: #f8e0d0; border-color: #be6845; }
+    #screen-home .home-hold { background: #e2e7ee; border-color: #7f8a99; }
+    #screen-home .home-custom { background: #d9e7fd; border-color: #567ed8; }
+    #screen-home .home-short { background: #d8e4ee; border-color: #668398; }
+    #screen-home .home-pkg { background: #eae3f4; border-color: #846fa3; }
+    #screen-home .home-reset-hp { background: #f9e0e0; border-color: #b85050; }
+    #screen-home .home-hp-ex { background: #faecca; border-color: #b47444; }
+    #screen-home .home-nr { background: #e2f4f8; border-color: #468a9c; }
     /* چهار کاشی پشت سر هم، چهار رنگ جدا (تصمیم مدیر 1405/10/06) */
-    #screen-home .home-ft { background: #eae0fd; border-color: #a28dc6; }
-    #screen-home .home-fp { background: #fae3d3; border-color: #bf9a80; }
-    #screen-home .home-bt { background: #dcefd8; border-color: #8fae88; }
-    #screen-home .home-sc { background: #d9e6fb; border-color: #8a9fc6; }
-    #screen-home .home-ct { background: #daebe9; border-color: #7fa09e; }
-    #screen-home .home-tickets { background: #d7f0e7; border-color: #7caa9c; }
-    #screen-home .home-do { background: #ddddf8; border-color: #908cbb; }
-    #screen-home .home-sheets { background: #d4e7f2; border-color: #7b9cae; }
+    #screen-home .home-ft { background: #f0eafe; border-color: #8f64da; }
+    #screen-home .home-fp { background: #fceadc; border-color: #c06e46; }
+    #screen-home .home-bt { background: #e5f4e1; border-color: #6e954c; }
+    #screen-home .home-sc { background: #e4eefd; border-color: #5881d8; }
+    #screen-home .home-ct { background: #e5f4f2; border-color: #478b86; }
+    #screen-home .home-tickets { background: #e2f6ee; border-color: #40a082; }
+    #screen-home .home-do { background: #dee2fc; border-color: #6a62c2; }
+    #screen-home .home-sheets { background: #daecf8; border-color: #3f82a8; }
     #screen-home .home-upload { background: #f7efd7; border-color: #baae87; }
-    #screen-home .home-finder { background: #d7e9e7; border-color: #7fa09e; }
-    #screen-home .home-pkgwatch { background: #fbdce2; border-color: #c28492; }
-    #screen-home .home-planb { background: #eae0fd; border-color: #a28dc6; }
-    #screen-home .home-forecast { background: #e8defd; border-color: #a28dc6; }
-    #screen-home .home-tables { background: #d6e9e7; border-color: #7fa09e; }
+    #screen-home .home-finder { background: #deeeec; border-color: #478b86; }
+    #screen-home .home-pkgwatch { background: #fde6ea; border-color: #d2506d; }
+    #screen-home .home-planb { background: #f0eafe; border-color: #8f64da; }
+    #screen-home .home-forecast { background: #eae4fe; border-color: #8f64da; }
+    #screen-home .home-tables { background: #dbeeec; border-color: #478b86; }
     #screen-home .home-prices { background: #f0eee1; border-color: #bab08b; }
     .fd-chip.on b, .pt-tab.on small { color: #475569; }
     .pu-chip.on .pu-chip-n { color: #334155; }
@@ -5218,7 +5222,7 @@
     });
 
     // ===== سرور: PlanB.js (تیکت ۵۶۷). همهٔ متن‌ها فقط با کلید مدیر از سرور می‌آید؛ این فایل عمومی است، متن اینجا ننویسید. =====
-    var pbState = { data: null, timer: null };
+    var pbState = { data: null, timer: null, edit: null };
     function pbPoll() {
       if (puPricesOnly() || pbState.data) return;
       runGasQuiet('getSalesPlanB').then(function (d) {
@@ -5261,17 +5265,60 @@
       });
       h += '</tbody></table></div><div class="hint">' + escapeHtml(d.labels.hint) + '</div>' +
         '<div style="margin-top:8px"><button class="btn btn-ghost" type="button" onclick="pbResetPct()">برگشت درصدها به پیشنهاد اولیه</button></div>';
+      // تیکت ۶۰۴: هر بخش دکمهٔ «ویرایش» دارد؛ در حالت ویرایش عنوان، بندها (هر سطر یک بند) و پیام‌ها در کادر عوض و ذخیره می‌شوند
       d.sections.forEach(function (s, si) {
-        h += '<div class="pkw-h">' + escapeHtml(s.h) + '</div>';
+        if (pbState.edit === si) { h += pbEditHtml_(s, si); return; }
+        h += '<div class="pkw-h pb-sec-h"><span>' + escapeHtml(s.h) + '</span><button class="pkw-btn" type="button" style="margin:0" onclick="pbEdit(' + si + ')">ویرایش</button></div>';
         if (s.items) h += '<div class="pkw-card"><ul class="pb-list">' + s.items.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>';
         (s.msgs || []).forEach(function (m, mi) {
           h += '<div class="pb-msg"><b><span>' + escapeHtml(m.t) + '</span><button class="pkw-btn" type="button" style="margin:0" onclick="pbCopy(' + si + ',' + mi + ')">کپی متن</button></b>' + escapeHtml(m.x) + '</div>';
         });
       });
+      if (d.textEdited) h += '<div style="margin-top:12px"><button class="btn btn-ghost" type="button" onclick="pbResetText()">برگشت متن‌ها به متن اولیه</button></div>';
       var body = document.getElementById('pb-body');
       body.innerHTML = h;
       body.oninput = pbInput_;
       pbFill_();
+    }
+    function pbEditHtml_(s, si) {
+      var h = '<div class="pkw-card pb-edit" data-pb-edit="' + si + '"><label>عنوان بخش<input type="text" data-pb-e="h" value="' + escapeHtml(s.h) + '"></label>';
+      if (s.msgs) {
+        s.msgs.forEach(function (m, mi) {
+          h += '<label>عنوان پیام ' + puFa(mi + 1) + '<input type="text" data-pb-e="t" value="' + escapeHtml(m.t) + '"></label>' +
+            '<label>متن پیام ' + puFa(mi + 1) + '<textarea rows="6" data-pb-e="x">' + escapeHtml(m.x) + '</textarea></label>';
+        });
+        h += '<div class="hint">عنوان و متن پیامی را که خالی کنید حذف می‌شود.</div>';
+      } else {
+        h += '<label>بندها (هر سطر یک بند)<textarea rows="' + Math.min(14, (s.items || []).length * 2 + 2) + '" data-pb-e="items">' + escapeHtml((s.items || []).join('\n')) + '</textarea></label>';
+      }
+      return h + '<div class="nr-actions"><button class="btn btn-main" type="button" onclick="pbSaveText(this)">ذخیره</button><button class="btn btn-ghost" type="button" onclick="pbEdit(-1)">انصراف</button></div></div>';
+    }
+    function pbEdit(si) {
+      if (si >= 0 && pbState.edit != null && pbState.edit >= 0 && pbState.edit !== si && !confirm('ویرایش بخش دیگر ذخیره نشده؛ کنار گذاشته شود؟')) return;
+      pbState.edit = si >= 0 ? si : null; pbRender();
+      var el = document.querySelector('#pb-body [data-pb-edit] [data-pb-e]'); if (el) el.focus();
+    }
+    function pbSaveText(btn) {
+      var d = pbState.data, si = pbState.edit, box = document.querySelector('#pb-body [data-pb-edit]');
+      if (si == null || !box) return;
+      var val = function (k) { return Array.prototype.map.call(box.querySelectorAll('[data-pb-e="' + k + '"]'), function (e) { return e.value; }); };
+      var s = { h: val('h')[0].trim() };
+      if (!s.h) { toast('عنوان بخش خالی است', true); return; }
+      if (d.sections[si].msgs) { var t = val('t'), x = val('x'); s.msgs = t.map(function (tt, i) { return { t: tt.trim(), x: x[i].trim() }; }).filter(function (m) { return m.t || m.x; }); }
+      else s.items = val('items')[0].split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l; });
+      var next = d.sections.slice(); next[si] = s;
+      btn.disabled = true; btn.textContent = 'در حال ذخیره...';
+      runGas('saveSalesPlanB', { sections: next }).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'ذخیره نشد');
+        d.sections = r.sections; d.textEdited = r.textEdited; pbState.edit = null; pbRender(); toast('متن ذخیره شد');
+      }).catch(function (err) { btn.disabled = false; btn.textContent = 'ذخیره'; toast((err && err.message) || 'ذخیره نشد', true); });
+    }
+    function pbResetText() {
+      if (!confirm('همهٔ متن‌های ویرایش‌شده به متن اولیه برگردد؟')) return;
+      runGas('saveSalesPlanB', { resetText: true }).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'انجام نشد');
+        pbState.data.sections = r.sections; pbState.data.textEdited = false; pbState.edit = null; pbRender(); toast('متن‌ها به متن اولیه برگشت');
+      }).catch(function (err) { toast((err && err.message) || 'انجام نشد', true); });
     }
     function pbFill_() {
       var d = pbState.data;
