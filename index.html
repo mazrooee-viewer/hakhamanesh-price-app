@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261229163928">
+  <meta name="x-build" content="20261229175745">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261229163928" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261229175745" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1785,7 +1785,8 @@
           تعلیق شده
           <span class="count" id="count-hold">—</span>
         </button>
-        <button class="home-btn home-custom" type="button" onclick="openCustomInquiry()">
+        <!-- تیکت ۶۲۱ (1405/10/08): دکمهٔ «استعلام دلخواه» حالا فهرست دلخواه‌های گذشته (و پی‌دی‌افشان) را باز می‌کند؛ ایجاد تازه با دکمهٔ بالای فهرست -->
+        <button class="home-btn home-custom" type="button" onclick="openFilter('استعلام دلخواه')">
           استعلام دلخواه
           <span class="count" id="count-custom">—</span>
         </button>
@@ -4956,15 +4957,22 @@
       if (customEl) customEl.textContent = custom + ' مورد';
     }
 
+    // تیکت ۶۲۱ (1405/10/08): دکمهٔ «ایجاد استعلام دلخواه تازه» بالای فهرست «استعلام دلخواه»،
+    // تا مدیر هم کارت‌های دلخواه گذشته و پی‌دی‌افشان را ببیند و هم بتواند مورد تازه بسازد.
+    function customNewBtnHtml_() {
+      if (state.filter !== 'استعلام دلخواه') return '';
+      return '<div style="margin:8px 0 12px;"><button type="button" class="btn btn-main" onclick="openCustomInquiry()" style="width:100%;border-radius:10px;padding:10px;font-weight:800;">ایجاد استعلام دلخواه تازه</button></div>';
+    }
+
     function renderInboxList() {
       var box = document.getElementById('list');
       var cards = cardsByFilter(state.filter);
       document.getElementById('inbox-title').textContent = state.filter;
       if (!cards.length) {
-        box.innerHTML = '<div class="empty">موردی در این وضعیت نیست.</div>';
+        box.innerHTML = customNewBtnHtml_() + '<div class="empty">موردی در این وضعیت نیست.</div>';
         return;
       }
-      box.innerHTML = cards.map(function (c) {
+      box.innerHTML = customNewBtnHtml_() + cards.map(function (c) {
         var attach = c.attachment
           ? '<a class="attach" href="' + escapeHtml(c.attachment) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">مشاهده پیوست</a>'
           : '';
