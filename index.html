@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261229181801">
+  <meta name="x-build" content="20261229184728">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261229181801" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261229184728" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3060,6 +3060,7 @@
     if (h.travel) v.travel = h.travel(v);
     if (h.codesByBrand && (h.codesByBrand[v.cabinBrand] || []).indexOf(v.cabinCode) < 0) v.cabinCode = '';
     if (!v.cabinDoorOpen && /^تماماتوماتیک(شیشهای)?$/.test(specNorm(v.floorDoor))) v.cabinDoorOpen = v.floorDoorOpen;
+    ['doorBrand', 'doorCover'].forEach(function (k) { if (!v[k + 'Cabin']) v[k + 'Cabin'] = v[k]; }); // تیکت ۶۲۳
     if (!v.installCity && h.textDef) v.installCity = h.textDef;
     if (h.rules) {
       var patch = conditionPatch(h.rules, v, pkg && pkg.packageName);
@@ -3182,6 +3183,10 @@
       var own = (eng.doors || []).some(function (d) { return eq(d.floorType, brand); });
       return own ? brand : floor;
     }
+    // تیکت ۶۲۳: برند درب کابین جدا از برند درب طبقه است؛ خالی (کارت قدیمی) = همان طبقه
+    function doorCabinBrand(values) {
+      return String(values.doorBrandCabin || '').trim() || String(values.doorBrand || '').trim();
+    }
     // درب لولایی در «درب و کابین» بازشوی «لولایی» و عرض بدون «دولته» دارد (۶۰/۷۰/۸۰/۹۰)؛ فرم «تلسکوپی» و «80 دولته» می‌فرستد.
     // پس برای لولایی بازشو نادیده گرفته و فقط عدد عرض مقایسه می‌شود (همان قاعدهٔ getOptionsList_Fast در Auto pdf.js).
     function doorWidthNum(s) {
@@ -3198,7 +3203,7 @@
       if (!open || open === 'لولایی') open = 'تلسکوپی';
       var size = String(values.doorSize || '').trim();
       if (size.indexOf('دولته') < 0) size += ' دولته'; // «سه لته» نیمه‌اتوماتیک ندارد (مثل شیت)
-      var row = null, brand = String(values.doorBrand || '').trim();
+      var row = null, brand = doorCabinBrand(values);
       // نیمه‌اتوماتیک خود برند مقدم است (تیکت ۵۸۰؛ همان IFNA فرم محاسبه!D30)
       if (brand && open === 'تلسکوپی') (eng.doors || []).some(function (d) {
         if (eq(d.floorType, brand) && eq(d.open, 'نیمه اتوماتیک') && eq(d.size, size)) { row = d; return true; }
@@ -3560,9 +3565,11 @@
       var cube = state.engine && state.engine.priceCube;
       if (!cube || !cube.fields) return prices;
       Object.keys(cube.fields).forEach(function (key) {
-        if (key === 'doorCover' || key === 'wireRope') return; // سیم بکسل: تیکت ۶۲۰، سمت اپ با موتور حساب می‌شود
+        if (key === 'doorCover' || key === 'doorCoverCabin' || key === 'wireRope') return; // سیم بکسل: تیکت ۶۲۰، سمت اپ با موتور حساب می‌شود
         var spec = cube.fields[key];
         if (!spec || !spec.inputs || !spec.map) return;
+        // مکعبی که پیش از جدا شدن برند درب کابین ساخته شده، برای دو برند متفاوت جواب ندارد (تیکت ۶۲۳)
+        if (key === 'cabinDoor' && spec.inputs.indexOf('doorBrandCabin') < 0 && !eq(doorCabinBrand(values), values.doorBrand)) return;
         var hasPrice = false;
         for (var mk in spec.map) { hasPrice = true; break; }
         if (!hasPrice) return;
@@ -4106,7 +4113,10 @@
       }
       if (values.cabinDoor === 'ندارد') { if (door) prices.cabinDoor = ''; }
       else {
-        var cabinRow = cabinDoorRowFor(values, eng, door, doorRowType);
+        // درب کابین با برند خودش (تیکت ۶۲۳)؛ همان قاعدهٔ _Calc!B62/B63 و فرم محاسبه
+        var cabinType = doorRowTypeFor({ floorDoor: values.floorDoor, doorBrand: doorCabinBrand(values) }, eng);
+        var cabinBase = eq(cabinType, doorRowType) ? door : (eng.doors || []).filter(function (d) { return doorRowMatches(d, values, cabinType); })[0] || null;
+        var cabinRow = cabinDoorRowFor(values, eng, cabinBase, cabinType);
         if (door || cabinRow) {
           prices.cabinDoor = fmtPrice(Math.round((cabinRow ? cabinRow.cabinPrice : 0) * doorMul));
           if (cabinRow) markFresh_('cabinDoor', cabinRow.cabinKey);
@@ -4196,11 +4206,18 @@
       var doorMul = values.input === 'ساده' ? (stops + 1) : (stops + 2);
 
       // «ندارد» / پیش‌فرض باید مبلغ را صفر کند؛ وگرنه مبلغ قبلی (state.lastPrices) می‌ماند.
-      if (values.doorCover && values.doorCover !== 'ندارد') {
-         var dc = lux.doorCovers[values.doorCover] || 0;
-         prices.doorCover = fmtPrice(roundToman(dc * doorMul * doorCoverFactor(values, lux)));
-         if (dc) markFresh_('doorCover', 'روکش درب/' + String(values.doorCover).trim() + '/80/200');
-      } else if (values.doorCover) prices.doorCover = '0';
+      // دو روکش (تیکت ۶۲۳): طبقه × توقف، کابین × ۱ یا ۲. روکش یکسان = دقیقاً جمع قبلی (کابین = کل گردشده − سهم طبقهٔ گردشده؛ مثل فرم محاسبه)
+      var coverFloor = String(values.doorCover || '').trim(), coverCabin = String(values.doorCoverCabin || '').trim() || coverFloor;
+      var coverPrice = function (name, count) { return roundToman((lux.doorCovers[name] || 0) * count * doorCoverFactor(values, lux)); };
+      [['doorCover', coverFloor], ['doorCoverCabin', coverCabin]].forEach(function (x) {
+        var name = x[1];
+        if (!name) return;
+        if (name === 'ندارد') { prices[x[0]] = '0'; return; }
+        var n = x[0] === 'doorCover' ? coverPrice(name, stops)
+          : name === coverFloor ? Math.round(coverPrice(name, doorMul) - coverPrice(name, stops)) : coverPrice(name, doorMul - stops);
+        prices[x[0]] = fmtPrice(n);
+        if (lux.doorCovers[name]) markFresh_(x[0], 'روکش درب/' + name + '/80/200');
+      });
 
       // مشخصه‌های تکمیلی (سیم بکسل، وزنه، فلکه، تراول، ارتفاع کابین/درب): جدول قیمت با ستون «مدل» (همان فرمول ستون D فرم)
       if (lux.specTables) {
@@ -6349,8 +6366,8 @@
     // ردیف فرم → زبانهٔ «جداول قیمت»؛ ردیف بی‌جدول (نوع آسانسور، ظرفیت، سایز و …) نگه‌داشتن ندارد.
     var OP_CATS_ = {
       motorBrand: ['موتور'], model: ['موتور'], motorType: ['موتور'], panelBrand: ['تابلو فرمان'], ups: ['UPS'],
-      doorBrand: ['درب'], floorDoor: ['درب'], cabinDoor: ['درب'], doorSize: ['درب'], floorDoorOpen: ['درب'], cabinDoorOpen: ['درب'],
-      doorCover: ['روکش درب'], doorHeight: ['ارتفاع درب'], rail: ['ریل'], requestedRail: ['ریل'], cwRail: ['ریل'], cwRequestedRail: ['ریل'],
+      doorBrand: ['درب'], doorBrandCabin: ['درب'], floorDoor: ['درب'], cabinDoor: ['درب'], doorSize: ['درب'], floorDoorOpen: ['درب'], cabinDoorOpen: ['درب'],
+      doorCover: ['روکش درب'], doorCoverCabin: ['روکش درب'], doorHeight: ['ارتفاع درب'], rail: ['ریل'], requestedRail: ['ریل'], cwRail: ['ریل'], cwRequestedRail: ['ریل'],
       cabin: ['کابین'], cabinHeight: ['ارتفاع کابین'], carSling: ['کارسلینگ'], wireRope: ['سیم بکسل'], weight: ['وزنه'],
       pulley: ['فلکه هرزگرد'], travelCable: ['تراول کابل'], photocell: ['قیمت ثابت'], installIron: ['قیمت ثابت'],
       smallParts: ['خرده‌ریز'], installDoor: ['دستمزد نصب'], installMech: ['دستمزد نصب']
@@ -6368,7 +6385,7 @@
       if (key === 'model' || key === 'motorType') want = vals.motorBrand;
       else if (key === 'requestedRail') want = vals.rail;
       else if (key === 'cwRequestedRail') want = vals.cwRail || vals.rail;
-      else if (t.cat === 'درب') want = vals.doorBrand && key !== 'doorBrand' ? vals.doorBrand : value;
+      else if (t.cat === 'درب' && key !== 'doorBrand' && key !== 'doorBrandCabin') want = (key.indexOf('cabin') === 0 && vals.doorBrandCabin) || vals.doorBrand || value;
       var v = ptNorm(want);
       if (t.cat === 'تابلو فرمان') { // گزینه = «برند درایو» و قسمت اول کلید ردیف‌ها
         t.brands.forEach(function (b) { if (b.rows.some(function (r) { return ptNorm(String(r.k).split('/')[0]) === v; })) out.open.push(b.brand); });
@@ -10875,6 +10892,7 @@
         }
         var initial = (data.values && data.values[f.key]) || '';
         if (f.key === 'model') initial = canonMotorModel(initial);
+        if (!initial && (f.key === 'doorBrandCabin' || f.key === 'doorCoverCabin')) initial = (data.values && data.values[f.key.replace('Cabin', '')]) || ''; // کارت قدیمی
         if (f.text && !initial) initial = textFieldDef(f);
         fillSelect('f-' + f.key, opts, initial);
       });
@@ -11030,6 +11048,12 @@
         if (Array.prototype.some.call(s.options || [], function (o) { return o.value === next; })) s.value = next;
       });
     }
+    // تیکت ۶۲۳: انتخاب برند یا روکش درب طبقه، کشوی خالی درب کابین را هم با همان پر می‌کند؛ انتخاب جدا دست نمی‌خورد
+    function applyDoorCabinDefault(key) {
+      var a = document.getElementById('f-' + key), b = document.getElementById('f-' + key + 'Cabin');
+      if (!a || !b || !a.value || String(b.value || '').trim()) return;
+      if (Array.prototype.some.call(b.options || [], function (o) { return o.value === a.value; })) b.value = a.value;
+    }
     // قانون مدیر (1405/09/17): درب طبقهٔ تمام اتوماتیک (یا تمام اتوماتیک شیشه ای) → پیش‌فرض بازشوی درب کابین = بازشوی درب طبقه
     // (همان cabinOpenFollowsFloor_ سرور). با عوض شدن نوع یا بازشوی درب طبقه همان می‌شود؛ بعد می‌شود جدا عوضش کرد.
     // onlyEmpty: در باز کردن کارت فقط بازشوی کابین خالی پر می‌شود.
@@ -11057,6 +11081,7 @@
           if (f.key === 'transport') onTransportChange_(this.value);
           if (f.key === 'floorDoor' || f.key === 'floorDoorOpen') applyCabinOpenDefault(false);
           if (f.key === 'rail' || f.key === 'cwRail') applyRailNone(false);
+          if (f.key === 'doorBrand' || f.key === 'doorCover') applyDoorCabinDefault(f.key);
           applyConditionTable();
           if (state.engine) applyLocalCalc();
           else applyPriceHighlight(currentFormValues());

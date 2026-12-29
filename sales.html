@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261229181801">
+  <meta name="x-build" content="20261229184728">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261229181801" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261229184728" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1138,6 +1138,7 @@
     if (h.travel) v.travel = h.travel(v);
     if (h.codesByBrand && (h.codesByBrand[v.cabinBrand] || []).indexOf(v.cabinCode) < 0) v.cabinCode = '';
     if (!v.cabinDoorOpen && /^تماماتوماتیک(شیشهای)?$/.test(specNorm(v.floorDoor))) v.cabinDoorOpen = v.floorDoorOpen;
+    ['doorBrand', 'doorCover'].forEach(function (k) { if (!v[k + 'Cabin']) v[k + 'Cabin'] = v[k]; }); // تیکت ۶۲۳
     if (!v.installCity && h.textDef) v.installCity = h.textDef;
     if (h.rules) {
       var patch = conditionPatch(h.rules, v, pkg && pkg.packageName);
@@ -2491,7 +2492,7 @@
         if (HIDDEN_KEYS.indexOf(f.key) >= 0) return;
         var opts = b.options[f.key] || [];
         if (f.key === 'caps' && pkg && pkg.caps && pkg.caps.length) opts = pkg.caps;
-        fillSelect('f-' + f.key, opts, selected[f.key] || (f.text ? textFieldDef(f) : ''));
+        fillSelect('f-' + f.key, opts, selected[f.key] || (f.text ? textFieldDef(f) : f.key === 'doorBrandCabin' || f.key === 'doorCoverCabin' ? selected[f.key.replace('Cabin', '')] || '' : ''));
       });
       applySystemLists((document.getElementById('f-system') && document.getElementById('f-system').value) || selected.system || '', selected);
       applyCabinOpenDefault(true);
@@ -2513,6 +2514,7 @@
           if (TRAVEL_RESET_KEYS_[f.key]) applyTravel({});
           if (f.key === 'floorDoor' || f.key === 'floorDoorOpen') applyCabinOpenDefault(false);
           if (f.key === 'rail' || f.key === 'cwRail') applyRailNone(false);
+          if (f.key === 'doorBrand' || f.key === 'doorCover') applyDoorCabinDefault(f.key);
           applySalesConditions();
           applySalesHighlight();
         };
@@ -2532,6 +2534,12 @@
         if (next === size) return;
         if (Array.prototype.some.call(s.options || [], function (o) { return o.value === next; })) s.value = next;
       });
+    }
+    // تیکت ۶۲۳: انتخاب برند یا روکش درب طبقه، کشوی خالی درب کابین را هم با همان پر می‌کند؛ انتخاب جدا دست نمی‌خورد
+    function applyDoorCabinDefault(key) {
+      var a = document.getElementById('f-' + key), b = document.getElementById('f-' + key + 'Cabin');
+      if (!a || !b || !a.value || String(b.value || '').trim()) return;
+      if (Array.prototype.some.call(b.options || [], function (o) { return o.value === a.value; })) b.value = a.value;
     }
     // قانون مدیر (1405/09/17): درب طبقهٔ تمام اتوماتیک (یا تمام اتوماتیک شیشه ای) → پیش‌فرض بازشوی درب کابین = بازشوی درب طبقه
     // (همان cabinOpenFollowsFloor_ سرور). با عوض شدن نوع یا بازشوی درب طبقه همان می‌شود؛ بعد می‌شود جدا عوضش کرد.
