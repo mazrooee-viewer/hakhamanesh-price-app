@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261230182557">
+  <meta name="x-build" content="20261230185423">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261230182557" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261230185423" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3485,11 +3485,20 @@
   }
   function ticketBoxShowList(items) {
     var box = ticketBoxEl('tb-cards');
-    if (!items || !items.length) {
+    // تیکت‌های ۶۳۲ و ۶۳۳ (تصمیم مدیر 1405/10/09): در اپ مدیر انجام‌شده‌ها این‌جا نمی‌آیند؛ بخش «تیکت‌ها»ی صفحهٔ اول همه را دارد
+    var doneNote = '';
+    if (typeof window.openTickets === 'function' && items && items.length) {
+      var open = items.filter(function (t) { return ticketBoxStClass(t.status) !== 'done'; });
+      if (open.length < items.length) doneNote = '<div class="tb-muted" style="margin:4px 0 10px">' + (open.length ? '' : 'تیکت بازی نیست. ') + 'تیکت‌های انجام‌شده در بخش «تیکت‌ها»ی صفحهٔ اول است.</div>';
+      items = open;
+    }
+    if (doneNote && !items.length) {
+      box.innerHTML = doneNote;
+    } else if (!items || !items.length) {
       var mine = ['مهندس مزروعی', 'مدیر فروش', 'داشبورد'].indexOf(window.__ticketReporter || '') < 0;
       box.innerHTML = '<div class="tb-muted">' + (mine ? 'هنوز تیکتی از طرف شما ثبت نشده است.' : 'هنوز تیکتی ثبت نشده است.') + '</div>';
     } else {
-      box.innerHTML = items.map(function (t) {
+      box.innerHTML = doneNote + items.map(function (t) {
         return '<div class="tb-card">' +
           '<div style="font-weight:800">' + ticketBoxEsc(t.subject) + '</div>' +
           '<div class="tb-muted" style="margin-top:6px">' + ticketBoxEsc(t.detail) + '</div>' +
