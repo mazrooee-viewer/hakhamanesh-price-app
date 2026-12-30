@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261230185423">
+  <meta name="x-build" content="20261230194030">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261230185423" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261230194030" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -3157,6 +3157,8 @@
       var n = parseFloat(String(v == null ? '' : v).replace(/[,،\s]/g, ''));
       return isNaN(n) ? 0 : n;
     }
+    // اینجا می‌ماند: موتور قیمت سرور از همین بخش ساخته می‌شود و یادداشت سیم بکسل به آن نیاز دارد
+    function puFa(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
     function roundToman(v) {
       if (!v) return 0;
       return Math.round(v / 10000000 * 10) / 10 * 10000000;
@@ -6901,7 +6903,6 @@
     var puState = { board: null, tab: 'daily', editing: 0, err: {}, busy: {}, mism: {}, linkEdit: {}, queue: Promise.resolve(),
       open: {}, rows: {}, rowsLoading: {}, rowEdit: '', rowErr: {}, rowBusy: {}, shown: {}, pick: {} };
     function puPricesOnly() { return document.body.getAttribute('data-prices-only') === '1'; }
-    function puFa(v) { return String(v == null ? '' : v).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
     function puMoney(v) { return (v === '' || v == null) ? 'بدون قیمت' : puFa(formatShortPathPrice(v)); }
     function puAge(date, today) {
       if (!date) return '<span class="age age-none">بدون تاریخ</span>';
