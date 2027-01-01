@@ -1,6 +1,6 @@
 {
-  "name": "صف استعلام — مهندس مزروعی",
-  "short_name": "صف استعلام",
+  "name": "سوپر اپلیکیشن",
+  "short_name": "سوپر اپ",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
