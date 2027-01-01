@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20261230194030">
+  <meta name="x-build" content="20270101172622">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20261230194030" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20270101172622" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1134,7 +1134,7 @@
     if (h.canonModel) v.model = h.canonModel(v.model);
     var list = h.modelsByBrand && h.modelsByBrand[v.motorType + '|' + v.motorBrand];
     if (list && list.length && list.indexOf(v.model) < 0) v.model = list[0];
-    if (h.carSling) v.carSling = h.carSling(v.system, v.input);
+    if (h.carSling) v.carSling = h.carSling(v.system, v.input, v.railInstall);
     if (h.travel) v.travel = h.travel(v);
     if (h.codesByBrand && (h.codesByBrand[v.cabinBrand] || []).indexOf(v.cabinCode) < 0) v.cabinCode = '';
     if (!v.cabinDoorOpen && /^تماماتوماتیک(شیشهای)?$/.test(specNorm(v.floorDoor))) v.cabinDoorOpen = v.floorDoorOpen;
@@ -1158,7 +1158,38 @@
     return out;
   }
 
+  // درب طبقهٔ لولایی (تیکت‌های ۶۳۴ و ۶۳۵؛ همان hingedDoorFormTargets_ سرور): درب کابین نیمه اتوماتیک («ندارد» دست نمی‌خورد)،
+  // بازشوی طبقه لولایی و سایز فقط عدد عرض؛ با برگشت از لولایی: تمام اتوماتیک، تلسکوپی و «… دولته». خروجی: فقط خانه‌هایی که باید عوض شوند.
+  function hingedDoor(v) {
+    var s = function (k) { return String(v[k] == null ? '' : v[k]).trim(); };
+    var out = {}, cabin = s('cabinDoor'), size = s('doorSize'), open = s('floorDoorOpen'), w = (size.match(/\d+/) || [''])[0];
+    if (s('floorDoor') === 'لولایی') {
+      if (cabin !== 'ندارد' && cabin !== 'نیمه اتوماتیک') out.cabinDoor = 'نیمه اتوماتیک';
+      if (open !== 'لولایی') out.floorDoorOpen = 'لولایی';
+      if (w && size !== w) out.doorSize = w;
+    } else {
+      if (cabin === 'نیمه اتوماتیک') out.cabinDoor = 'تمام اتوماتیک';
+      if (open === 'لولایی') out.floorDoorOpen = 'تلسکوپی';
+      if (w && size === w) out.doorSize = w + ' دولته';
+    }
+    return out;
+  }
+  var HINGED_KEYS = { floorDoor: 1, cabinDoor: 1, floorDoorOpen: 1, doorSize: 1 };
+  // بعد از عوض شدن یکی از چهار کشوی درب؛ گزینه‌ای که در کشو نیست نوشته نمی‌شود
+  function applyHingedDoor(key, doc) {
+    if (!HINGED_KEYS[key]) return;
+    var v = {};
+    Object.keys(HINGED_KEYS).forEach(function (k) { v[k] = (doc.getElementById('f-' + k) || {}).value; });
+    var t = hingedDoor(v);
+    Object.keys(t).forEach(function (k) {
+      var el = doc.getElementById('f-' + k);
+      if (el && Array.prototype.some.call(el.options || [], function (o) { return o.value === t[k]; })) el.value = t[k];
+    });
+  }
+
   global.PriceFast = {
+    hingedDoor: hingedDoor,
+    applyHingedDoor: applyHingedDoor,
     packageBaseline: packageBaseline,
     packageDiff: packageDiff,
     INBOX_KEY: INBOX_KEY,
@@ -2326,8 +2357,8 @@
     }
     var TRAVEL_RESET_KEYS_ = { caps: 1, stop: 1, motorBrand: 1, motorType: 1 };
 
-    function carSlingChoice(system, input) {
-      return (String(system || '').trim() === 'هیدرولیک' || String(input || '').trim() === 'دو درب مجانب') ? 'دارد' : 'ندارد';
+    function carSlingChoice(system, input, railInstall) {
+      return (String(system || '').trim() === 'هیدرولیک' || String(input || '').trim() === 'دو درب مجانب' || String(railInstall || '').trim() === 'معکوس') ? 'دارد' : 'ندارد';
     }
 
     function applyCarSling() {
@@ -2336,7 +2367,7 @@
       var system = (document.getElementById('f-system') || {}).value || '';
       var input = (document.getElementById('f-input') || {}).value || '';
       var opts = (state.bootstrap && state.bootstrap.options && state.bootstrap.options.carSling) || ['ندارد', 'دارد'];
-      fillSelect('f-carSling', opts, carSlingChoice(system, input));
+      fillSelect('f-carSling', opts, carSlingChoice(system, input, (document.getElementById('f-railInstall') || {}).value));
       el.disabled = true;
     }
 
@@ -2509,9 +2540,10 @@
         el.onchange = function () {
           if (f.key === 'system') applySystemLists(this.value, {});
           else if (f.key === 'motorType' || f.key === 'motorBrand') { applyModelList({}); }
-          else if (f.key === 'input') applyCarSling();
+          else if (f.key === 'input' || f.key === 'railInstall') applyCarSling();
           else if (f.key === 'cabinBrand') applyCabinCodeList({});
           if (TRAVEL_RESET_KEYS_[f.key]) applyTravel({});
+          if (window.PriceFast && PriceFast.applyHingedDoor) PriceFast.applyHingedDoor(f.key, document);
           if (f.key === 'floorDoor' || f.key === 'floorDoorOpen') applyCabinOpenDefault(false);
           if (f.key === 'rail' || f.key === 'cwRail') applyRailNone(false);
           if (f.key === 'doorBrand' || f.key === 'doorCover') applyDoorCabinDefault(f.key);
