@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png">
-  <meta name="x-build" content="20270101173628">
+  <meta name="x-build" content="20270101174145">
   <script>(function () {
     if (location.hostname !== "app.hlift.ir") return;
     var I = "./assets/iran-logo-", q = function (s) { return document.querySelector(s); };
@@ -344,7 +344,7 @@
   }
   HliftClient.installScriptRunShim(client, FNS, window);
   window.__FAST_LAYER__ = window.__FAST_LAYER__ || {};
-  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20270101173628" };
+  window.__GAS_RPC__ = { call: client.call, cachedCall: client.cachedCall, api: GAS, servers: client.servers, activeServer: client.activeServer, build: "20270101174145" };
   // تنظیمات لایهٔ سریع (Supabase) در پس‌زمینه؛ FastLayerClient هر بار window.__FAST_LAYER__ را می‌خواند
   client.cachedCall("getFastLayerConfig", []).then(function (cfg) {
     if (cfg && typeof cfg === "object") Object.assign(window.__FAST_LAYER__, cfg);
@@ -1311,14 +1311,13 @@
     .pb-in label { font-size: 12px; font-weight: 800; color: #475569; }
     .pb-in input, .pb-tbl input { width: 100%; box-sizing: border-box; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; font-family: inherit; font-weight: 800; font-size: 14px; text-align: center; background: #fff; }
     .pb-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
-    .pb-tbl { border-collapse: collapse; font-size: 12.5px; min-width: 760px; width: 100%; }
+    .pb-tbl { border-collapse: collapse; font-size: 12.5px; min-width: 600px; width: 100%; }
     .pb-tbl th, .pb-tbl td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: center; white-space: nowrap; }
     .pb-tbl th { background: #f1f5f9; font-size: 11.5px; color: #334155; white-space: normal; }
     .pb-tbl th:first-child, .pb-tbl td:first-child { position: sticky; inset-inline-start: 0; background: #fff; text-align: start; white-space: normal; width: 140px; min-width: 140px; z-index: 1; box-shadow: -1px 0 0 #e2e8f0; }
     .pb-tbl th:first-child { background: #f1f5f9; }
     .pb-tbl td:first-child b { display: block; } .pb-tbl td:first-child small { color: #64748b; }
     .pb-tbl input { width: 58px; margin: 0; padding: 5px; }
-    .pb-tbl .pb-floor { color: #b45309; font-weight: 800; }
     .pb-list { margin: 0; padding-inline-start: 18px; font-size: 13.5px; line-height: 1.9; } .pb-list li { margin-bottom: 4px; }
     .pb-msg { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.9; }
     .pb-msg b { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -5694,12 +5693,12 @@
         document.querySelector('.home-planb').hidden = false;
       }).catch(function () {});
     }
-    // خالص: یک پله → عددها. pay هیچ‌وقت زیر floor نمی‌رود و از salary هم بیشتر نمی‌شود.
+    // خالص: یک وضعیت → عددها. pct.lead فقط ماه یک‌قراردادی: یک نفر (نویسندهٔ قرارداد) با lead، بقیه با fixed (تیکت ۶۴۹).
     function pbCalc_(inp, pct) {
-      var salary = Number(inp.salary) || 0, floor = Math.min(Number(inp.floor) || 0, salary);
-      var want = Math.round(salary * (Number(pct.fixed) || 0) / 100), pay = Math.max(want, floor), n = Number(inp.people) || 0;
-      var rate = (Number(inp.commPct) || 0) * (Number(pct.comm) || 0) / 100;
-      return { pay: pay, held: salary - pay, floored: pay > want, team: pay * n, teamHeld: (salary - pay) * n, rate: rate, comm: Math.round((Number(inp.cost) || 0) * rate / 100) };
+      var salary = Number(inp.salary) || 0, n = Number(inp.people) || 0, hasLead = pct.lead !== undefined && n > 0;
+      var pay = Math.round(salary * (Number(pct.fixed) || 0) / 100), lead = pct.lead !== undefined ? Math.round(salary * (Number(pct.lead) || 0) / 100) : null;
+      var team = hasLead ? lead + pay * (n - 1) : pay * n;
+      return { lead: lead, pay: pay, team: team, cut: salary * n - team };
     }
     function pbNum_(v) { return Number(String(v == null ? '' : v).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/٫/g, '.').replace(/[^0-9.]/g, '')) || 0; }
     function pbMoney_(n) { return n ? puFa(Math.round(n).toLocaleString('en-US')) : '—'; }
@@ -5715,14 +5714,14 @@
       document.getElementById('pb-meta').textContent = d.sub;
       h += '<div class="pb-in">' + d.labels.inputs.map(function (f) {
         var v = d.inputs[f[0]];
-        return '<label>' + f[1] + '<input type="text" inputmode="decimal" data-pb-in="' + f[0] + '" value="' + (v ? escapeHtml(f[0] === 'commPct' ? String(v) : Number(v).toLocaleString('en-US')) : '') + '"></label>';
+        return '<label>' + f[1] + '<input type="text" inputmode="decimal" data-pb-in="' + f[0] + '" value="' + (v ? escapeHtml(Number(v).toLocaleString('en-US')) : '') + '"></label>';
       }).join('') + '</div>';
       h += '<div class="pkw-h">' + escapeHtml(d.labels.table) + '</div><div class="pb-scroll"><table class="pb-tbl"><thead><tr>' + d.labels.cols.map(function (c) { return '<th>' + escapeHtml(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
       d.rows.forEach(function (r) {
         var p = d.pct[r.id];
         h += '<tr data-pb-row="' + r.id + '"><td><b>' + escapeHtml(r.name) + '</b><small>' + escapeHtml(r.note) + '</small></td>' +
-          ['fixed', 'comm'].map(function (k) { return '<td><input type="text" inputmode="numeric" data-pb-pct="' + k + '" value="' + escapeHtml(String(p[k])) + '"></td>'; }).join('') +
-          ['pay', 'held', 'team', 'teamHeld', 'rate', 'comm'].map(function (k) { return '<td data-pb-out="' + k + '"></td>'; }).join('') + '</tr>';
+          ['lead', 'fixed'].map(function (k) { return p[k] === undefined ? '<td>—</td>' : '<td><input type="text" inputmode="numeric" data-pb-pct="' + k + '" value="' + escapeHtml(String(p[k])) + '"></td>'; }).join('') +
+          ['lead', 'pay', 'team', 'cut'].map(function (k) { return '<td data-pb-out="' + k + '"></td>'; }).join('') + '</tr>';
       });
       h += '</tbody></table></div><div class="hint">' + escapeHtml(d.labels.hint) + '</div>' +
         '<div style="margin-top:8px"><button class="btn btn-ghost" type="button" onclick="pbResetPct()">برگشت درصدها به پیشنهاد اولیه</button></div>';
@@ -5851,8 +5850,7 @@
         var c = pbCalc_(d.inputs, d.pct[tr.getAttribute('data-pb-row')]);
         Array.prototype.forEach.call(tr.querySelectorAll('[data-pb-out]'), function (td) {
           var k = td.getAttribute('data-pb-out');
-          td.textContent = k === 'rate' ? puFa(String(Math.round(c.rate * 100) / 100).replace('.', '٫')) + '٪' : pbMoney_(c[k]);
-          td.classList.toggle('pb-floor', k === 'pay' && c.floored);
+          td.textContent = c[k] === 0 && d.inputs.salary && d.inputs.people ? '۰' : pbMoney_(c[k]);
         });
       });
     }
@@ -5860,7 +5858,7 @@
       var el = ev.target, d = pbState.data, key = el.getAttribute('data-pb-in'), pk = el.getAttribute('data-pb-pct');
       if (key) {
         d.inputs[key] = pbNum_(el.value);
-        if (key !== 'commPct') el.value = d.inputs[key] ? Number(d.inputs[key]).toLocaleString('en-US') : '';
+        el.value = d.inputs[key] ? Number(d.inputs[key]).toLocaleString('en-US') : '';
       } else if (pk) {
         d.pct[el.closest('tr').getAttribute('data-pb-row')][pk] = Math.min(100, pbNum_(el.value));
       } else return;
@@ -5875,7 +5873,7 @@
     }
     function pbResetPct() {
       var d = pbState.data;
-      d.rows.forEach(function (r) { d.pct[r.id] = { fixed: r.fixed, comm: r.comm }; });
+      d.rows.forEach(function (r) { d.pct[r.id] = { fixed: r.fixed }; if (r.lead !== undefined) d.pct[r.id].lead = r.lead; });
       pbRender(); pbSaveSoon_(); toast('درصدها به پیشنهاد اولیه برگشت');
     }
     function pbCopy(si, mi) {
